@@ -123,9 +123,8 @@ function CreateSlider(args: {
     url,
   );
 
-  const save = (input: number) => {
+  const save = (sliderValue: number) => {
     moved.current = false;
-    const sliderValue = input / factor;
     if (sliderValue === currentSliderValue) return;
     const updatedConfiguration = {
       [url]:
@@ -151,7 +150,7 @@ function CreateSlider(args: {
   };
 
   const commit = () => {
-    if (moved.current) save(localValue);
+    if (moved.current) save(localValue / factor);
   };
 
   return (
@@ -196,7 +195,7 @@ function CreateSlider(args: {
           onTouchEnd: commit,
           onKeyUp: commit,
         }}
-        onNumber={(input) => save(input * factor)}
+        onNumber={save}
       />
     </div>
   );

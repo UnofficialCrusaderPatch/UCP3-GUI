@@ -69,7 +69,9 @@
   width: 0;
   height: 100%;
 }
+/* Fixed before Popper's first measurement too, so the body portal never adds page height. */
 .qualifier-reset-overlay {
+  position: fixed;
   z-index: 1030;
   width: 1.125rem;
 }

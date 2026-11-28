@@ -8,6 +8,7 @@ import sanitizeID from '../sanitize-id';
 import Message from '../../../../general/message';
 import { SearchBox } from './sections/SearchBox';
 import { LOCALIZED_UI_HIERARCHICAL_ATOM } from './sections/filter';
+import { useOpenSection } from './sections/expansion';
 
 function CreateSectionsNav() {
   const spec = useAtomValue(LOCALIZED_UI_HIERARCHICAL_ATOM);
@@ -21,11 +22,13 @@ function CreateSectionsNav() {
         header={key}
         href={id}
         depth={1}
+        parents={[]}
       />
     );
   });
 
   const [searchToggle, setSearchToggle] = useState(true);
+  const openSection = useOpenSection();
 
   return (
     <div className="config-navbar ui-element">
@@ -43,9 +46,18 @@ function CreateSectionsNav() {
       <nav className="outline-border config-navbar__nav">
         {level1.length > 0 ? (
           <>
-            <a className="config-navbar__link" href="#config-general">
-              <Message message="config.general" />
-            </a>
+            {spec.elements.length > 0 && (
+              <a
+                className="config-navbar__link"
+                href="#config-general"
+                onClick={(event) => {
+                  event.preventDefault();
+                  openSection(['config-general']);
+                }}
+              >
+                <Message message="config.general" />
+              </a>
+            )}
             {level1}
           </>
         ) : null}

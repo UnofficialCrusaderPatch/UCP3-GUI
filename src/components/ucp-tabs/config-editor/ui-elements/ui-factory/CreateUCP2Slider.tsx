@@ -1,7 +1,5 @@
 import 'components/ucp-tabs/config-editor/ui-elements/ui-factory/specified/specified.css';
-import { Accordion, Form } from 'react-bootstrap';
-
-import 'react-bootstrap-range-slider/dist/react-bootstrap-range-slider.css';
+import { Accordion } from 'react-bootstrap';
 
 import { useMemo, useRef, useState } from 'react';
 
@@ -30,6 +28,7 @@ import {
   CONFIGURATION_SUGGESTIONS_REDUCER_ATOM,
 } from '../../../../../function/configuration/derived-state';
 import { createSpecifiedStyleIfSpecifiedAndTouched } from './specified/SpecifiedStyle';
+import UCPRange from './UCPRange';
 
 const LOGGER = new Logger('CreateUCP2Slider.tsx');
 
@@ -196,103 +195,68 @@ function CreateUCP2Slider(args: {
             {text}
           </label>
         </div>
-        <div className="row">
-          <div className="col-auto">
-            <Form.Label>{min}</Form.Label>
-          </div>
-          <div className="col col-6">
-            <Form.Range
-              bsPrefix="ucp-slider"
-              className="ucp-slider"
-              min={min * factor}
-              max={max * factor}
-              step={step * factor}
-              id={`${url}-slider`}
-              // size="sm"
-              value={localValue}
-              // tooltipLabel={(currentValue) => (currentValue / factor).toString()}
-              onMouseUp={() => {
-                const newValue = {
-                  ...value,
-                };
-                newValue.sliderValue = localValue / factor;
-                setUserConfiguration({
-                  type: 'set-multiple',
-                  value: Object.fromEntries([[url, newValue]]),
-                });
-                setConfiguration({
-                  type: 'set-multiple',
-                  value: Object.fromEntries([[url, newValue]]),
-                });
-                setConfigurationTouched({
-                  type: 'set-multiple',
-                  value: Object.fromEntries([[url, true]]),
-                });
-              }}
-              onChange={(event) => {
-                const newLocalValue = parseFloat(event.target.value);
-                setLocalValue(newLocalValue);
-              }}
-              disabled={
-                !isEnabled ||
-                disabled ||
-                !value.enabled ||
-                configurationLocks[url] !== undefined
-              }
-            />
-          </div>
-
-          <div className="col-auto">
-            <Form.Label>{max}</Form.Label>
-          </div>
-          <div className="col-2">
-            <Form.Control
-              className="text-light fs-7 lh-1 text-end"
-              key={`${url}-input`}
-              style={{ backgroundColor: '#ab712d' }}
-              type="number"
-              min={min}
-              max={max}
-              step={step}
-              id={`${url}-input`}
-              // Tooltip stuff
-              data-bs-toggle="tooltip"
-              data-bs-placement="top"
-              title={fullToolTip}
-              // End of tooltip stuff
-              value={localValue / factor}
-              onChange={(event) => {
-                const rawValue = parseFloat(event.target.value);
-                const newLocalValue = rawValue * factor;
-                setLocalValue(newLocalValue);
-                setConfiguration({
-                  type: 'set-multiple',
-                  value: Object.fromEntries([
-                    [
-                      url,
-                      {
-                        ...value,
-                        ...{
-                          sliderValue: rawValue,
-                        },
-                      },
-                    ],
-                  ]),
-                });
-                setConfigurationTouched({
-                  type: 'set-multiple',
-                  value: Object.fromEntries([[url, true]]),
-                });
-              }}
-              disabled={
-                !isEnabled ||
-                disabled ||
-                !value.enabled ||
-                configurationLocks[url] !== undefined
-              }
-            />
-          </div>
-        </div>
+        <UCPRange
+          url={url}
+          min={min}
+          max={max}
+          step={step}
+          factor={factor}
+          value={localValue}
+          title={fullToolTip}
+          disabled={
+            !isEnabled ||
+            disabled ||
+            !value.enabled ||
+            configurationLocks[url] !== undefined
+          }
+          rangeEvents={{
+            onMouseUp: () => {
+              const newValue = {
+                ...value,
+              };
+              newValue.sliderValue = localValue / factor;
+              setUserConfiguration({
+                type: 'set-multiple',
+                value: Object.fromEntries([[url, newValue]]),
+              });
+              setConfiguration({
+                type: 'set-multiple',
+                value: Object.fromEntries([[url, newValue]]),
+              });
+              setConfigurationTouched({
+                type: 'set-multiple',
+                value: Object.fromEntries([[url, true]]),
+              });
+            },
+            onChange: (event) => {
+              const newLocalValue = parseFloat(event.target.value);
+              setLocalValue(newLocalValue);
+            },
+          }}
+          onNumberChange={(event) => {
+            const rawValue = parseFloat(event.target.value);
+            const newLocalValue = rawValue * factor;
+            setLocalValue(newLocalValue);
+            setConfiguration({
+              type: 'set-multiple',
+              value: Object.fromEntries([
+                [
+                  url,
+                  {
+                    ...value,
+                    ...{
+                      sliderValue: rawValue,
+                    },
+                  },
+                ],
+              ]),
+            });
+            setConfigurationTouched({
+              type: 'set-multiple',
+              value: Object.fromEntries([[url, true]]),
+            });
+          }}
+        />
       </Accordion.Body>
     </Accordion>
   );

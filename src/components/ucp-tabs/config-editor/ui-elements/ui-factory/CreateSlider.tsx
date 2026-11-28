@@ -1,6 +1,4 @@
 import 'components/ucp-tabs/config-editor/ui-elements/ui-factory/specified/specified.css';
-import 'react-bootstrap-range-slider/dist/react-bootstrap-range-slider.css';
-import RangeSlider from 'react-bootstrap-range-slider';
 
 import { useEffect, useRef, useState } from 'react';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
@@ -24,6 +22,8 @@ import {
 } from '../../../../../function/configuration/derived-state';
 import Logger from '../../../../../util/scripts/logging';
 import { createSpecifiedStyleIfSpecifiedAndTouched } from './specified/SpecifiedStyle';
+import { formatToolTip } from '../tooltips';
+import UCPRange from './UCPRange';
 
 const LOGGER = new Logger('CreateSlider.tsx');
 
@@ -50,8 +50,7 @@ function CreateSlider(args: {
   );
 
   const { spec, disabled } = args;
-  // TODO: text property is unused... is that correct?
-  const { url, enabled } = spec;
+  const { url, text, tooltip, enabled } = spec;
   const { contents } = spec;
   const { min, max, step } = contents as NumberContents;
   const declaredValue = contents.value as SliderValue;
@@ -172,23 +171,35 @@ function CreateSlider(args: {
       style={(spec.style || {}).css}
     >
       <ConfigPopover show={showPopover} url={url} theRef={ref} />
-      <RangeSlider
-        className="ucp-slider"
-        min={min * factor}
-        max={max * factor}
-        step={step * factor}
-        id={`${url}-slider`}
-        size="sm"
+      {text && (
+        <div>
+          <label className="form-check-label" htmlFor={`${url}-slider`}>
+            {text}
+          </label>
+        </div>
+      )}
+      <UCPRange
+        url={url}
+        min={min}
+        max={max}
+        step={step}
+        factor={factor}
         value={localValue}
-        tooltipLabel={(currentValue) => (currentValue / factor).toString()}
-        onChange={(event) => {
-          setLocalValue(parseInt(event.target.value, 10));
-          moved.current = true;
-        }}
-        onMouseUp={commit}
-        onTouchEnd={commit}
-        onKeyUp={commit}
+        title={formatToolTip(tooltip, url)}
         disabled={isDisabled}
+        rangeEvents={{
+          onChange: (event) => {
+            setLocalValue(parseInt(event.target.value, 10));
+            moved.current = true;
+          },
+          onMouseUp: commit,
+          onTouchEnd: commit,
+          onKeyUp: commit,
+        }}
+        onNumberChange={(event) => {
+          const input = parseFloat(event.target.value);
+          if (!Number.isNaN(input)) save(input * factor);
+        }}
       />
     </div>
   );

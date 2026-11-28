@@ -21,6 +21,7 @@ import './description-pages.css';
 const PAGE_LINK = '#page:';
 const HINT_LINK = '#hint:';
 const COLOR_LINK = '#color:';
+const HINT_TEXT = '.description-hint-text';
 const COLOR = /^(#[0-9a-f]{3}|#[0-9a-f]{6}|[a-z]{3,20})$/i;
 const IMAGE_TYPES: Record<string, string> = {
   jpg: 'image/jpeg',
@@ -33,9 +34,15 @@ const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
 
 type Page = { text: string; extension: Extension };
 
-// an opened page and its opener: the opener's name, and which of the `links`
-// links to the page with that name it is
-type Opened = { key: string; name: string; link: number; links: number };
+// an opened page and its opener: the opener's data-opener value and name, and
+// which of the `links` openers with that value and name it is
+type Opened = {
+  key: string;
+  opener: string;
+  name: string;
+  link: number;
+  links: number;
+};
 
 type MarkdownNode = {
   type: string;
@@ -104,11 +111,17 @@ function linkName(link: HTMLElement) {
   return link.getAttribute('aria-label') ?? link.textContent ?? '';
 }
 
-// The page links to `key` named `name`, in document order
-function pageLinks(root: HTMLElement | null, key: string, name: string) {
+// The page links and hint buttons outside hint texts with this data-opener
+// value and name, in document order
+function openers(root: HTMLElement | null, opener: string, name: string) {
   return Array.from(
-    root?.querySelectorAll<HTMLElement>('[data-page]') ?? [],
-  ).filter((link) => link.dataset.page === key && linkName(link) === name);
+    root?.querySelectorAll<HTMLElement>('[data-opener]') ?? [],
+  ).filter(
+    (link) =>
+      link.dataset.opener === opener &&
+      linkName(link) === name &&
+      !link.closest(HINT_TEXT),
+  );
 }
 
 function toBase64(bytes: Uint8Array) {
@@ -217,8 +230,8 @@ function Paragraph(props: {
   return <p>{children}</p>;
 }
 
-function HintLink(props: { hint: Page; children: ReactNode }) {
-  const { hint, children } = props;
+function HintLink(props: { hintKey: string; hint: Page; children: ReactNode }) {
+  const { hintKey, hint, children } = props;
   const pages = useContext(PagesContext);
   const hintPages = useMemo(
     () => ({ ...pages, source: hint.extension }),
@@ -233,6 +246,7 @@ function HintLink(props: { hint: Page; children: ReactNode }) {
         className="description-page-link description-hint"
         aria-expanded={open}
         aria-controls={id}
+        data-opener={`hint:${hintKey}`}
         onClick={() => setOpen(!open)}
       >
         <HintIcon />
@@ -259,11 +273,12 @@ function PageLink(props: {
   const { href = '', children, node } = props;
   const { find, open } = useContext(PagesContext);
   if (href.startsWith(HINT_LINK)) {
-    const hint = find(href.slice(HINT_LINK.length).toLowerCase());
+    const key = href.slice(HINT_LINK.length).toLowerCase();
+    const hint = find(key);
     if (hint === undefined) return <span>{children}</span>;
     // a hint with another text starts closed
     return (
-      <HintLink key={hint.text} hint={hint}>
+      <HintLink key={hint.text} hintKey={key} hint={hint}>
         {children}
       </HintLink>
     );
@@ -288,7 +303,7 @@ function PageLink(props: {
         }
         // a picture's name, also while it loads: its alt text, else the page's title
         aria-label={image ? name : undefined}
-        data-page={key}
+        data-opener={`page:${key}`}
         onClick={(event) => open(key, event.currentTarget)}
       >
         {children}
@@ -332,7 +347,7 @@ export function DescriptionPages(props: {
     if (returned) {
       // the link that opened the closed page; this page when that link can't
       // be told apart any more
-      const links = pageLinks(top.current, returned.key, returned.name);
+      const links = openers(top.current, returned.opener, returned.name);
       const target =
         (links.length === returned.links && links[returned.link]) ||
         top.current;
@@ -377,11 +392,29 @@ export function DescriptionPages(props: {
       source: page ? page.extension : extension,
       find,
       open: (key, link) => {
-        const name = linkName(link);
-        const links = pageLinks(top.current, key, name);
+        // the page change closes all hints, so a link inside a hint returns
+        // to the button of the outermost hint around it
+        const hint = Array.from(
+          top.current?.querySelectorAll(HINT_TEXT) ?? [],
+        ).find((text) => text.contains(link));
+        const opener =
+          (hint &&
+            top.current?.querySelector<HTMLElement>(
+              `[aria-controls="${hint.id}"]`,
+            )) ||
+          link;
+        const name = linkName(opener);
+        const value = opener.dataset.opener ?? '';
+        const links = openers(top.current, value, name);
         setStack((opened) => [
           ...opened,
-          { key, name, link: links.indexOf(link), links: links.length },
+          {
+            key,
+            opener: value,
+            name,
+            link: links.indexOf(opener),
+            links: links.length,
+          },
         ]);
       },
     }),

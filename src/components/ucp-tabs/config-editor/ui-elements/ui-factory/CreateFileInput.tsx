@@ -1,6 +1,6 @@
 import 'components/ucp-tabs/config-editor/ui-elements/ui-factory/specified/specified.css';
 
-import { Button, Form } from 'react-bootstrap';
+import { Form } from 'react-bootstrap';
 import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { MouseEvent, useMemo, useRef, useState } from 'react';
 import {
@@ -25,6 +25,7 @@ import { useCurrentGameFolder } from '../../../../../function/game-folder/utils'
 
 import Logger from '../../../../../util/scripts/logging';
 import { showModalOkCancel } from '../../../../modals/modal-ok-cancel';
+import Message from '../../../../general/message';
 import { getStore } from '../../../../../hooks/jotai/base';
 import { parseEnabledLogic } from '../enabled-logic';
 import { formatToolTip } from '../tooltips';
@@ -253,13 +254,14 @@ function CreateFileInput(args: {
         {text}
       </Form.Label>
       <div className={`d-flex align-items-baseline lh-sm my-1 ${className}`}>
-        <Button
-          className="bg-dark text-light fs-7 lh-1"
+        <button
+          type="button"
+          className="ucp-button fs-7 lh-1 me-1 text-nowrap"
           onClick={onClick}
           disabled={isDisabled}
         >
-          Browse
-        </Button>
+          <Message message="select.folder.browse" />
+        </button>
         <Form.Control
           id={`${url}-input`}
           key={`${url}-input`}

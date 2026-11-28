@@ -5,7 +5,6 @@ import { settingRoots } from '../../../../../function/configuration/qualifiers';
 import type {
   DisplayConfigElement,
   SectionDescription,
-  UrlableDisplayConfigElement,
 } from '../../../../../config/ucp/common';
 
 import CreateUIElement from './CreateUIElement';
@@ -53,12 +52,10 @@ function CreateSection(args: {
         {htmlHeader}
       </div>
       <div id={bodyId} hidden={!expanded}>
-        {(contents.elements as DisplayConfigElement[]).map((el) => (
+        {(contents.elements as DisplayConfigElement[]).map((el, index) => (
           <CreateUIElement
-            key={
-              (el as UrlableDisplayConfigElement).url ||
-              `${identifier}-${el.name}`
-            }
+            // A GroupBox without url or name takes its first setting's url, so keys stay unique when search reorders.
+            key={settingRoots(el)[0] || el.name || index}
             spec={el}
             disabled={readonly}
             className="pt-1"

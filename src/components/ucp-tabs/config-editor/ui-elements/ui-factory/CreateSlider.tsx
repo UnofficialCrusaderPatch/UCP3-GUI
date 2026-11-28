@@ -196,10 +196,7 @@ function CreateSlider(args: {
           onTouchEnd: commit,
           onKeyUp: commit,
         }}
-        onNumberChange={(event) => {
-          const input = parseFloat(event.target.value);
-          if (!Number.isNaN(input)) save(input * factor);
-        }}
+        onNumber={(input) => save(input * factor)}
       />
     </div>
   );

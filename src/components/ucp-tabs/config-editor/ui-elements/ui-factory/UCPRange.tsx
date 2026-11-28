@@ -1,4 +1,4 @@
-import { ChangeEventHandler, InputHTMLAttributes } from 'react';
+import { InputHTMLAttributes, useState } from 'react';
 import { Form } from 'react-bootstrap';
 
 type RangeEvents = Pick<
@@ -19,7 +19,8 @@ function UCPRange(args: {
   title: string;
   disabled: boolean;
   rangeEvents: RangeEvents;
-  onNumberChange: ChangeEventHandler<HTMLInputElement>;
+  /** A typed value in option units, within min and max and on a step. */
+  onNumber: (input: number) => void;
 }) {
   const {
     url,
@@ -31,8 +32,16 @@ function UCPRange(args: {
     title,
     disabled,
     rangeEvents,
-    onNumberChange,
+    onNumber,
   } = args;
+  // the typed text, until it is committed on Enter or blur
+  const [draft, setDraft] = useState<string>();
+  const commitNumber = (input: HTMLInputElement) => {
+    if (draft === undefined) return;
+    setDraft(undefined);
+    if (input.value !== '' && input.validity.valid)
+      onNumber(input.valueAsNumber);
+  };
   return (
     <div className="row">
       <div className="col-auto">
@@ -67,8 +76,15 @@ function UCPRange(args: {
           data-bs-toggle="tooltip"
           data-bs-placement="top"
           title={title}
-          value={value / factor}
-          onChange={onNumberChange}
+          value={draft ?? value / factor}
+          onChange={(event) => setDraft(event.target.value)}
+          onBlur={(event) =>
+            commitNumber(event.currentTarget as HTMLInputElement)
+          }
+          onKeyDown={(event) => {
+            if (event.key === 'Enter')
+              commitNumber(event.currentTarget as HTMLInputElement);
+          }}
           disabled={disabled}
         />
       </div>

@@ -164,6 +164,22 @@ function CreateUCP2Slider(args: {
     url,
   );
 
+  const save = (sliderValue: number) => {
+    const newValue = { ...value, sliderValue };
+    setUserConfiguration({
+      type: 'set-multiple',
+      value: Object.fromEntries([[url, newValue]]),
+    });
+    setConfiguration({
+      type: 'set-multiple',
+      value: Object.fromEntries([[url, newValue]]),
+    });
+    setConfigurationTouched({
+      type: 'set-multiple',
+      value: Object.fromEntries([[url, true]]),
+    });
+  };
+
   return (
     <Accordion
       bsPrefix="ucp-accordion ui-element"
@@ -210,52 +226,13 @@ function CreateUCP2Slider(args: {
             configurationLocks[url] !== undefined
           }
           rangeEvents={{
-            onMouseUp: () => {
-              const newValue = {
-                ...value,
-              };
-              newValue.sliderValue = localValue / factor;
-              setUserConfiguration({
-                type: 'set-multiple',
-                value: Object.fromEntries([[url, newValue]]),
-              });
-              setConfiguration({
-                type: 'set-multiple',
-                value: Object.fromEntries([[url, newValue]]),
-              });
-              setConfigurationTouched({
-                type: 'set-multiple',
-                value: Object.fromEntries([[url, true]]),
-              });
-            },
+            onMouseUp: () => save(localValue / factor),
             onChange: (event) => {
               const newLocalValue = parseFloat(event.target.value);
               setLocalValue(newLocalValue);
             },
           }}
-          onNumberChange={(event) => {
-            const rawValue = parseFloat(event.target.value);
-            const newLocalValue = rawValue * factor;
-            setLocalValue(newLocalValue);
-            setConfiguration({
-              type: 'set-multiple',
-              value: Object.fromEntries([
-                [
-                  url,
-                  {
-                    ...value,
-                    ...{
-                      sliderValue: rawValue,
-                    },
-                  },
-                ],
-              ]),
-            });
-            setConfigurationTouched({
-              type: 'set-multiple',
-              value: Object.fromEntries([[url, true]]),
-            });
-          }}
+          onNumber={save}
         />
       </Accordion.Body>
     </Accordion>

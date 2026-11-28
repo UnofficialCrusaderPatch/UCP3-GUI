@@ -94,7 +94,7 @@ function collectTextFromOptionEntries(
 
       oe.id = addToCollection({
         url,
-        text: [oe.name].join('\n'),
+        text: [oe.text, oe.tooltip, oe.name].join('\n'),
       });
     }
     if (oe.display === 'Switch') {

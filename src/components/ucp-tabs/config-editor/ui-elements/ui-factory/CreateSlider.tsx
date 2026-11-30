@@ -1,8 +1,6 @@
 import 'components/ucp-tabs/config-editor/ui-elements/ui-factory/specified/specified.css';
-import 'react-bootstrap-range-slider/dist/react-bootstrap-range-slider.css';
-import RangeSlider from 'react-bootstrap-range-slider';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import {
   NumberContents,
@@ -24,8 +22,12 @@ import {
 } from '../../../../../function/configuration/derived-state';
 import Logger from '../../../../../util/scripts/logging';
 import { createSpecifiedStyleIfSpecifiedAndTouched } from './specified/SpecifiedStyle';
+import { formatToolTip } from '../tooltips';
+import UCPRange from './UCPRange';
 
 const LOGGER = new Logger('CreateSlider.tsx');
+
+type SliderValue = number | { enabled?: boolean; sliderValue: number };
 
 function CreateSlider(args: {
   spec: SliderDisplayConfigElement;
@@ -48,15 +50,15 @@ function CreateSlider(args: {
   );
 
   const { spec, disabled } = args;
-  // TODO: text property is unused... is that correct?
-  const { url, enabled } = spec;
+  const { url, text, tooltip, enabled } = spec;
   const { contents } = spec;
   const { min, max, step } = contents as NumberContents;
+  const declaredValue = contents.value as SliderValue;
   let { [url]: value } = configuration as {
-    [url: string]: { enabled: boolean; sliderValue: number };
+    [url: string]: SliderValue | undefined;
   };
   const { [url]: defaultValue } = configurationDefaults as {
-    [url: string]: { enabled: boolean; sliderValue: number };
+    [url: string]: SliderValue | undefined;
   };
 
   if (value === undefined) {
@@ -81,11 +83,11 @@ function CreateSlider(args: {
 
   // eslint-disable-next-line no-nested-ternary
   const factor = 1 / (step === undefined ? 1 : step === 0 ? 1 : step);
+  const currentSliderValue =
+    typeof value === 'number' ? value : value.sliderValue;
   // eslint-disable-next-line react-hooks/rules-of-hooks
   const [localValue, setLocalValue] = useState(
-    value.sliderValue === undefined
-      ? 0
-      : (value.sliderValue as number) * factor,
+    currentSliderValue === undefined ? 0 : currentSliderValue * factor,
   );
 
   const statusBarMessage = createStatusBarMessage(
@@ -104,6 +106,14 @@ function CreateSlider(args: {
 
   const [showPopover, setShowPopover] = useState(false);
   const ref = useRef(null);
+  const moved = useRef(false);
+
+  useEffect(() => {
+    setLocalValue(
+      currentSliderValue === undefined ? 0 : currentSliderValue * factor,
+    );
+    moved.current = false;
+  }, [currentSliderValue, factor]);
 
   const configurationTouched = useAtomValue(CONFIGURATION_TOUCHED_REDUCER_ATOM);
   const userConfiguration = useAtomValue(CONFIGURATION_USER_REDUCER_ATOM);
@@ -112,6 +122,36 @@ function CreateSlider(args: {
     configurationTouched,
     url,
   );
+
+  const save = (sliderValue: number) => {
+    moved.current = false;
+    if (sliderValue === currentSliderValue) return;
+    const updatedConfiguration = {
+      [url]:
+        typeof declaredValue === 'number'
+          ? sliderValue
+          : {
+              ...(typeof value === 'number' ? declaredValue : value),
+              sliderValue,
+            },
+    };
+    setUserConfiguration({
+      type: 'set-multiple',
+      value: updatedConfiguration,
+    });
+    setConfiguration({
+      type: 'set-multiple',
+      value: updatedConfiguration,
+    });
+    setConfigurationTouched({
+      type: 'set-multiple',
+      value: Object.fromEntries([[url, true]]),
+    });
+  };
+
+  const commit = () => {
+    if (moved.current) save(localValue / factor);
+  };
 
   return (
     <div
@@ -130,53 +170,32 @@ function CreateSlider(args: {
       style={(spec.style || {}).css}
     >
       <ConfigPopover show={showPopover} url={url} theRef={ref} />
-      <RangeSlider
-        className="ucp-slider"
-        min={min * factor}
-        max={max * factor}
-        step={step * factor}
-        id={`${url}-slider`}
-        size="sm"
+      {text && (
+        <div>
+          <label className="form-check-label" htmlFor={`${url}-slider`}>
+            {text}
+          </label>
+        </div>
+      )}
+      <UCPRange
+        url={url}
+        min={min}
+        max={max}
+        step={step}
+        factor={factor}
         value={localValue}
-        tooltipLabel={(currentValue) => (currentValue / factor).toString()}
-        onChange={(event) => {
-          setLocalValue(parseInt(event.target.value, 10));
-        }}
-        onAfterChange={(event) => {
-          setUserConfiguration({
-            type: 'set-multiple',
-            value: Object.fromEntries([
-              [
-                url,
-                {
-                  ...value,
-                  ...{
-                    sliderValue: parseInt(event.target.value, 10) / factor,
-                  },
-                },
-              ],
-            ]),
-          });
-          setConfiguration({
-            type: 'set-multiple',
-            value: Object.fromEntries([
-              [
-                url,
-                {
-                  ...value,
-                  ...{
-                    sliderValue: parseInt(event.target.value, 10) / factor,
-                  },
-                },
-              ],
-            ]),
-          });
-          setConfigurationTouched({
-            type: 'set-multiple',
-            value: Object.fromEntries([[url, true]]),
-          });
-        }}
+        title={formatToolTip(tooltip, url)}
         disabled={isDisabled}
+        rangeEvents={{
+          onChange: (event) => {
+            setLocalValue(parseInt(event.target.value, 10));
+            moved.current = true;
+          },
+          onMouseUp: commit,
+          onTouchEnd: commit,
+          onKeyUp: commit,
+        }}
+        onNumber={save}
       />
     </div>
   );

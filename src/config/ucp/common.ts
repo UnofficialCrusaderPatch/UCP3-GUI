@@ -410,7 +410,9 @@ export type RadioGroupDisplayConfigElement = BaseDisplayConfigElement &
 
 export type SliderDisplayConfigElement = BaseDisplayConfigElement &
   UrlableDisplayConfigElement &
-  EnableableDisplayConfigElement & {
+  EnableableDisplayConfigElement &
+  TextableDisplayConfigElement &
+  TooltipableDisplayConfigElement & {
     contents: NumberContents;
     display: 'Slider';
   };

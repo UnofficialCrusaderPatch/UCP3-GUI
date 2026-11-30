@@ -140,10 +140,7 @@ function CreateRadioGroup(args: {
       );
     return (
       // eslint-disable-next-line jsx-a11y/label-has-associated-control
-      <div
-        key={choice.name}
-        className={`form-check ${tableCell ? 'sword-checkbox' : ''}`}
-      >
+      <div key={choice.name} className="form-check sword-checkbox">
         <input
           type="radio"
           name={url}

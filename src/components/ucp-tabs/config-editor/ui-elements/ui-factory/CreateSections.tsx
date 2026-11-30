@@ -1,35 +1,20 @@
 import { ReactElement } from 'react';
 import { useAtomValue } from 'jotai';
-import {
-  DisplayConfigElement,
-  UrlableDisplayConfigElement,
-} from '../../../../../config/ucp/common';
-import CreateUIElement from './CreateUIElement';
 import CreateSection from './CreateSection';
 import sanitizeID from '../sanitize-id';
-import Message from '../../../../general/message';
+import { useMessage } from '../../../../general/message';
 import { LOCALIZED_UI_HIERARCHICAL_ATOM } from './sections/filter';
 import { LOCALIZED_UI_OPTION_ENTRIES_ATOM } from './sections/localized-options';
 
 function CreateSections(args: { readonly?: boolean }): ReactElement | null {
   const optionEntries = useAtomValue(LOCALIZED_UI_OPTION_ENTRIES_ATOM);
   const definition = useAtomValue(LOCALIZED_UI_HIERARCHICAL_ATOM);
+  const localize = useMessage();
   const { readonly } = args;
 
   if (optionEntries.length === 0) {
     return null;
   }
-
-  const elements = (definition.elements as DisplayConfigElement[]).map(
-    (el: DisplayConfigElement) => (
-      <CreateUIElement
-        key={(el as UrlableDisplayConfigElement).url || el.name}
-        spec={el as DisplayConfigElement}
-        disabled={readonly !== undefined && readonly === true}
-        className=""
-      />
-    ),
-  );
 
   const children = Object.keys(definition.sections).map((key) => {
     const id = sanitizeID(`config-${key}`);
@@ -55,12 +40,15 @@ function CreateSections(args: { readonly?: boolean }): ReactElement | null {
       // tabIndex={0}
       id="config-sections"
     >
-      <div id="config-general">
-        <h1>
-          <Message message="config.general" />
-        </h1>
-        {elements}
-      </div>
+      {definition.elements.length > 0 && (
+        <CreateSection
+          level={1}
+          header={localize('config.general')}
+          contents={{ elements: definition.elements, sections: {} }}
+          identifier="config-general"
+          readonly={readonly === true}
+        />
+      )}
       <div>{children}</div>
     </div>
   );

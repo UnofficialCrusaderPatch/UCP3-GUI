@@ -221,9 +221,26 @@ input[type="checkbox"]:disabled + .label:before {
 */
 
 /** sword-checkbox **/
+/* Contains the absolute input, so it scrolls with its label inside the options scroller. */
+.sword-checkbox {
+  position: relative;
+}
+
+/* The native input stays focusable over the sword drawn by its label. */
 .sword-checkbox input[type='checkbox'],
 .sword-checkbox input[type='radio'] {
-  display: none;
+  position: absolute;
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.sword-checkbox input[type='checkbox']:focus-visible + label:before,
+.sword-checkbox input[type='radio']:focus-visible + label:before {
+  outline: 2px solid #684018;
+  outline-offset: 2px;
 }
 
 .sword-checkbox input[type='checkbox'] + label,

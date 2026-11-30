@@ -58,7 +58,8 @@
 }
 
 .ucp-accordion-header.ucp-accordion-header-left-button
-  > .accordion-button::before {
+  > .accordion-button::before,
+.config-section-toggle::before {
   flex-shrink: 0;
   width: var(--bs-accordion-btn-icon-width);
   height: var(--bs-accordion-btn-icon-width);
@@ -71,7 +72,31 @@
 }
 
 .ucp-accordion-header.ucp-accordion-header-left-button
-  > .accordion-button:not(.collapsed)::before {
+  > .accordion-button:not(.collapsed)::before,
+.config-section-toggle[aria-expanded='true']::before {
   background-image: var(--bs-accordion-btn-active-icon);
   transform: var(--bs-accordion-btn-icon-transform);
+}
+
+.config-section-heading {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0.25rem;
+}
+
+.config-section-toggle {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+
+.config-section-toggle:focus-visible {
+  outline: 2px solid #684018;
+  outline-offset: 2px;
 }

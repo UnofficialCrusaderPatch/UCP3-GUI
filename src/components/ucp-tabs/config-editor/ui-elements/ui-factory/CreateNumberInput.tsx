@@ -57,7 +57,7 @@ function CreateNumberInput(args: {
   const { spec, disabled, className } = args;
   const tableCell = useContext(ConfigTableCellContext);
   const { url, text, tooltip, enabled, contents } = spec;
-  const { min, max } = contents as NumberContents;
+  const { min, max, step } = contents as NumberContents;
   let { [url]: value } = configuration;
   const { [url]: defaultValue } = configurationDefaults;
 
@@ -152,6 +152,7 @@ function CreateNumberInput(args: {
           aria-label={tableCell?.label}
           min={min as number}
           max={max as number}
+          step={step}
           id={`${url}-input`}
           // Tooltip stuff
           data-bs-toggle="tooltip"

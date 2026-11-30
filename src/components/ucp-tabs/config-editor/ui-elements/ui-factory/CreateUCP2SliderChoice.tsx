@@ -4,8 +4,6 @@ import { Accordion, Form } from 'react-bootstrap';
 
 import { useMemo, useRef, useState } from 'react';
 
-import 'react-bootstrap-range-slider/dist/react-bootstrap-range-slider.css';
-
 import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
 
 import {

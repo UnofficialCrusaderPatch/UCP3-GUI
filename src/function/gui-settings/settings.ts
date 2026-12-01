@@ -19,7 +19,10 @@ export const STORE_SHOW_ALL_EXTENSION_TYPES_ATOM = atomWithStorage(
 export const ADVANCED_MODE_ATOM = atomWithStorage('guiAdvancedMode', false);
 export const CREATOR_MODE_ATOM = atomWithStorage('guiCreatorMode', false);
 
-export const LANGUAGE_ATOM = atomWithStorage('guiLanguage', 'en'); // Any other language we support
+// Read on init: discovery reads the package locales of this language before anything mounts.
+export const LANGUAGE_ATOM = atomWithStorage('guiLanguage', 'en', undefined, {
+  getOnInit: true,
+}); // Any other language we support
 
 // From here on, I am speculating on what we could need
 export const THEME_ATOM = atomWithStorage('guiTheme', 'default'); // If we ever implement theming

@@ -8,7 +8,7 @@ import {
 } from '../state/atoms';
 import { CONTENT_TREE_ATOM } from './callbacks/dependency-management';
 import { installContentButtonCallback } from './callbacks/install-button-callback';
-import Message, { useMessage } from '../../../general/message';
+import Message from '../../../general/message';
 
 // eslint-disable-next-line import/prefer-default-export
 export function InstallButton(
@@ -37,22 +37,17 @@ export function InstallButton(
   ).length;
   const busyCount = useAtomValue(BUSY_CONTENT_ELEMENTS_ATOM).length;
 
-  const localize = useMessage();
   let enabled = true;
-  /* todo:locale: */
-  let helpText = localize('store.toolbar.install.selected');
+  let helpText = 'store.toolbar.install.selected';
   if (installedCount > 0) {
     enabled = false;
-    /* todo:locale: */
-    helpText = localize('store.toolbar.install.cannot');
+    helpText = 'store.toolbar.install.cannot';
   } else if (onlineOnlyCount === 0) {
     enabled = false;
-    /* todo:locale: */
-    helpText = localize('store.toolbar.install.noselection');
+    helpText = 'store.toolbar.install.noselection';
   } else if (busyCount > 0) {
     enabled = false;
-    /* todo:locale: */
-    helpText = localize('store.toolbar.install.notidle');
+    helpText = 'store.toolbar.install.notidle';
   }
 
   const tree = useAtomValue(CONTENT_TREE_ATOM);

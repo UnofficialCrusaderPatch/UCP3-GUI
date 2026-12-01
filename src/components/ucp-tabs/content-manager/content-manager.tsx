@@ -262,15 +262,6 @@ export function ContentManager() {
                 {selected.definition['display-name'] ||
                   selected.definition.name}{' '}
                 {selected.definition.version}
-                {!visible.some(
-                  (entry) =>
-                    createExtensionID(entry) === createExtensionID(selected),
-                ) && (
-                  <span role="status">
-                    {' '}
-                    — <Message message="discovery.hiddenSelection" />
-                  </span>
-                )}
                 {selectedRepository && (
                   <>
                     {' · '}

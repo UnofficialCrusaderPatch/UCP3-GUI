@@ -232,15 +232,15 @@ export const isContentInUseAtom = atom((get) =>
   ),
 );
 
-export const CONTENT_UNINSTALL_ERRORS_ATOM = atom((get) => {
-  const state = get(EXTENSION_STATE_INTERFACE_ATOM);
-  return Object.fromEntries(
-    state.extensions.map((ext) => {
-      const id = createExtensionID(ext);
-      return [id, uninstallErrors(state, [id])];
-    }),
-  );
-});
+/** Why the installed package `id` cannot be removed on its own; empty for other ids. */
+export const contentUninstallErrorsAtoms = atomFamily((id: string) =>
+  atom((get) => {
+    const state = get(EXTENSION_STATE_INTERFACE_ATOM);
+    return state.extensions.some((ext) => createExtensionID(ext) === id)
+      ? uninstallErrors(state, [id])
+      : [];
+  }),
+);
 
 export const SELECTED_UNINSTALL_ERRORS_ATOM = atom((get) => {
   const ids = get(CONTENT_INTERFACE_STATE_ATOM)

@@ -24,7 +24,7 @@ import Result from '../../../../../util/structs/result';
 import {
   BUSY_CONTENT_COUNT,
   CONTENT_INTERFACE_STATE_ATOM,
-  CONTENT_UNINSTALL_ERRORS_ATOM,
+  contentUninstallErrorsAtoms,
   EXTENSIONS_STATE_IS_DISK_DIRTY_ATOM,
 } from '../../state/atoms';
 import { ContentElement } from '../../../../../function/content/types/content-element';
@@ -231,13 +231,13 @@ it('validates a provider/dependent batch as a whole', () => {
 it('invalidates eligibility when installed packages change', () => {
   const store = getStore();
   store.set(EXTENSION_STATE_INTERFACE_ATOM, state([files]));
-  expect(store.get(CONTENT_UNINSTALL_ERRORS_ATOM)['Files@1.0.0']).toEqual([]);
+  expect(store.get(contentUninstallErrorsAtoms('Files@1.0.0'))).toEqual([]);
   store.set(EXTENSION_STATE_INTERFACE_ATOM, state([files, applied]));
   expect(
-    store.get(CONTENT_UNINSTALL_ERRORS_ATOM)['Files@1.0.0'].length,
+    store.get(contentUninstallErrorsAtoms('Files@1.0.0')).length,
   ).toBeGreaterThan(0);
   store.set(EXTENSION_STATE_INTERFACE_ATOM, state([files]));
-  expect(store.get(CONTENT_UNINSTALL_ERRORS_ATOM)['Files@1.0.0']).toEqual([]);
+  expect(store.get(contentUninstallErrorsAtoms('Files@1.0.0'))).toEqual([]);
 });
 it('allows selecting active rows and reviewing dependent removal for a provider', () => {
   setup();

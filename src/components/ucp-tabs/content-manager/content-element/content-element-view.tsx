@@ -14,9 +14,10 @@ import {
   contentInstallationStatusAtoms,
   filteredContentElementsAtom,
   isContentInUseAtom,
-  CONTENT_UNINSTALL_ERRORS_ATOM,
+  contentUninstallErrorsAtoms,
   LAST_CLICKED_CONTENT_ATOM,
 } from '../state/atoms';
+import { CURRENT_DISPLAYED_TAB } from '../../tabs-state';
 import { ContentElement } from '../../../../function/content/types/content-element';
 import { STATUS_BAR_MESSAGE_ATOM } from '../../../footer/footer';
 import { getStore } from '../../../../hooks/jotai/base';
@@ -25,6 +26,7 @@ import Message, { useMessage } from '../../../general/message';
 import { SimpleMessageType } from '../../../../localization/localization';
 
 const shiftSelectionStartAtom = atom<string>('');
+const NO_REMOVAL_ERRORS_ATOM = atom<string[]>([]);
 
 export type ContentElementViewProps = {
   data: ContentElement;
@@ -88,7 +90,11 @@ export function ContentElementView(props: ContentElementViewProps) {
     [data],
   );
   const isInUse = useAtomValue(isInUseAtom);
-  const removalErrors = useAtomValue(CONTENT_UNINSTALL_ERRORS_ATOM)[id] ?? [];
+  // Rows exist while the Store tab is hidden; eligibility is solved once it is shown.
+  const storeShown = useAtomValue(CURRENT_DISPLAYED_TAB) === 'content-manager';
+  const removalErrors = useAtomValue(
+    storeShown ? contentUninstallErrorsAtoms(id) : NO_REMOVAL_ERRORS_ATOM,
+  );
   const localize = useMessage();
   let removalMessage: SimpleMessageType | undefined = isInUse
     ? { key: 'store.element.activated.uninstall', args: { name } }

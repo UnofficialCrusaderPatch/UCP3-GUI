@@ -1,4 +1,5 @@
 import { atom } from 'jotai';
+import { gt, valid } from 'semver';
 import { atomWithQuery } from 'jotai-tanstack-query';
 import { atomFamily } from 'jotai/utils';
 import { DEFAULT_CONTENT_STATE } from '../../../../function/content/state/content-state';
@@ -151,6 +152,25 @@ export const CONTENT_ELEMENTS_ATOM = atom((get) => {
     ),
     ...extensionPackages,
   ]).items;
+});
+
+/** The newest Store version per installed name, when every installed version is older. */
+export const CONTENT_UPDATES_ATOM = atom((get) => {
+  const installed = get(installedExtensionsAtom);
+  const updates = new Map<string, ContentElement>();
+  get(CONTENT_ELEMENTS_ATOM).forEach((ce) => {
+    const { name, version } = ce.definition;
+    if (ce.installed || !valid(version)) return;
+    const newest = updates.get(name);
+    if (newest && !gt(version, newest.definition.version)) return;
+    const named = installed.filter((ext) => ext.name === name);
+    if (
+      named.length &&
+      named.every((ext) => valid(ext.version) && gt(version, ext.version))
+    )
+      updates.set(name, ce);
+  });
+  return updates;
 });
 
 // export const contentInstallationStatusAtoms: {

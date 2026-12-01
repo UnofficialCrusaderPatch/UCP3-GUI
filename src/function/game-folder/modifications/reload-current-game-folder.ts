@@ -6,7 +6,7 @@ import { updateCurrentGameFolder } from './update-current-game-folder';
 // eslint-disable-next-line import/prefer-default-export
 export function reloadCurrentGameFolder() {
   LOGGER.msg('reloading current game folder').debug();
-  updateCurrentGameFolder(async () => {
+  return updateCurrentGameFolder(async () => {
     const currentGameFolderString = getStore().get(GAME_FOLDER_ATOM);
     return currentGameFolderString !== undefined &&
       currentGameFolderString != null

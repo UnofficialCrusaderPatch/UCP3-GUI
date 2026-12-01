@@ -4,19 +4,27 @@ import { DependencyTree } from '../../../../../function/extensions/dependency-ma
 import { createExtensionID } from '../../../../../function/global/constants/extension-id';
 import { getStore } from '../../../../../hooks/jotai/base';
 import { showModalOk } from '../../../../modals/modal-ok';
+import { showModalOkCancel } from '../../../../modals/modal-ok-cancel';
 import {
   BUSY_CONTENT_COUNT,
+  CONTENT_ELEMENTS_ATOM,
+  CONTENT_INTERFACE_STATE_ATOM,
   EXTENSIONS_STATE_IS_DISK_DIRTY_ATOM,
 } from '../../state/atoms';
+import { CONTENT_TREE_ATOM } from './dependency-management';
+import { EXTENSION_STATE_INTERFACE_ATOM } from '../../../../../function/extensions/state/state';
+import { reloadCurrentGameFolder } from '../../../../../function/game-folder/modifications/reload-current-game-folder';
+import { PROFILE_NOT_LOADED_ATOM } from '../../../common/save-config';
+import { upgradeExtensionsCallback } from '../../../config-editor/buttons/upgrade-button';
 import { ErrorContentMutationResult } from '../../types/content-store-mutation-result';
 import { installOnlineContent } from './install-content';
 
-// eslint-disable-next-line import/prefer-default-export
+/** Installs the selection with its missing dependencies; true when all installed. */
 export async function installContentButtonCallback(
   interfaceState: ContentInterfaceState,
   contentElements: ContentElement[],
   tree: DependencyTree | undefined,
-) {
+): Promise<boolean> {
   function changeCount(value?: number) {
     const count = getStore().get(BUSY_CONTENT_COUNT);
     if (value === undefined) {
@@ -48,7 +56,7 @@ export async function installContentButtonCallback(
           },
         },
       });
-      return;
+      return false;
     }
 
     const solutionIDs = solution.packages.map((p) => p.id);
@@ -89,6 +97,7 @@ export async function installContentButtonCallback(
         },
       });
     }
+    return report.length === 0;
   } catch (err: any) {
     await showModalOk({
       /* todo:locale: */
@@ -101,7 +110,50 @@ export async function installContentButtonCallback(
         },
       },
     });
+    return false;
   } finally {
     getStore().set(BUSY_CONTENT_COUNT, 0);
   }
+}
+
+/**
+ * Installs a newer Store version with its missing dependencies. After the reload
+ * that discovers it, an active older version is upgraded in place together with
+ * the new version's dependencies; the old version stays installed.
+ */
+export async function updateContentCallback(update: ContentElement) {
+  const store = getStore();
+  const { name, version } = update.definition;
+  const wasActive = store
+    .get(EXTENSION_STATE_INTERFACE_ATOM)
+    .activeExtensions.some((ext) => ext.name === name);
+  const installed = await installContentButtonCallback(
+    { ...store.get(CONTENT_INTERFACE_STATE_ATOM), selected: [update] },
+    store.get(CONTENT_ELEMENTS_ATOM),
+    store.get(CONTENT_TREE_ATOM),
+  );
+  if (
+    !installed ||
+    !(await showModalOkCancel({
+      title: 'extensions.reload.required.title',
+      message: 'extensions.reload.required.message',
+    }))
+  )
+    return;
+  await reloadCurrentGameFolder();
+  // A profile waiting for a family choice is not loaded yet; the Upgrade button covers it.
+  if (!wasActive || store.get(PROFILE_NOT_LOADED_ATOM)) return;
+  const state = store.get(EXTENSION_STATE_INTERFACE_ATOM);
+  const current = state.activeExtensions.find((ext) => ext.name === name);
+  const next = state.extensions.find(
+    (ext) => ext.name === name && ext.version === version,
+  );
+  if (!current || !next || current === next) return;
+  const closure =
+    state.tree.copy().extensionDependenciesFor(next).extensions ?? [];
+  await upgradeExtensionsCallback(
+    [{ extension: current, upgrades: [next] }],
+    true,
+    [name, ...closure.map((ext) => ext.name)],
+  );
 }

@@ -21,9 +21,11 @@ import { saveStateChanges } from 'function/extensions/save-state';
 import { makeToast, ToastType } from 'components/toasts/toasts-display';
 import { STATUS_BAR_MESSAGE_ATOM } from 'components/footer/footer';
 
+/** `names` are resolved to their highest versions; other active versions stay. */
 async function upgradeExtensionsCallback(
   availableUpgrades: { extension: Extension; upgrades: Extension[] }[],
   interactive?: boolean,
+  names = availableUpgrades.map((au) => au.extension.name),
 ) {
   // Nothing to be done
   if (availableUpgrades.length === 0) return;
@@ -51,10 +53,13 @@ async function upgradeExtensionsCallback(
   let newState = oldState;
   try {
     // Resolve on a copy: a cancelled confirmation must not change the live graph.
-    newState = upgradeAllExtensions({
-      ...oldState,
-      tree: oldState.tree.copy(),
-    });
+    newState = upgradeAllExtensions(
+      {
+        ...oldState,
+        tree: oldState.tree.copy(),
+      },
+      names,
+    );
   } catch (err: any) {
     if (interactive) {
       await showModalOk({

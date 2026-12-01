@@ -310,6 +310,51 @@ function addExtensionToExplicityActivatedExtensions(
   return result;
 }
 
+/**
+ * Orders the resolved closure of `candidate` by the priority of the same names in
+ * `state`; `before(member)` lists extensions placed directly before that member.
+ * Dependencies still load first.
+ */
+function keepPriority(
+  state: ExtensionsState,
+  candidate: ExtensionsState,
+  before: (member: Extension) => Extension[] = () => [],
+): ExtensionsState {
+  const retained = new Map(
+    candidate.activeExtensions.map((member) => [member.name, member]),
+  );
+  const preferredOrder = state.activeExtensions.flatMap((member) => [
+    ...before(member),
+    ...(retained.has(member.name) ? [retained.get(member.name)!] : []),
+  ]);
+  const remaining = [
+    ...new Set([...preferredOrder, ...candidate.activeExtensions]),
+  ];
+  const order: Extension[] = [];
+  // Only order the already resolved closure; preserve priority unless a dependency requires a move.
+  while (remaining.length) {
+    const index = remaining.findIndex(
+      (member) =>
+        !remaining.some(
+          (dependent) => member.name in dependent.definition.dependencies,
+        ),
+    );
+    if (index < 0)
+      throw new DependencyError('Invalid resolved dependency order');
+    order.push(...remaining.splice(index, 1));
+  }
+  checkDependencyOrder(order.slice().reverse());
+  return {
+    ...candidate,
+    activeExtensions: order,
+    explicitlyActivatedExtensions: order.filter((member) =>
+      candidate.explicitlyActivatedExtensions.some(
+        (explicit) => explicit.name === member.name,
+      ),
+    ),
+  };
+}
+
 /** Replace only explicit sibling choices; ordinary dependencies remain solver-owned. */
 function selectExtensionFamilyMember(state: ExtensionsState, ext: Extension) {
   if (
@@ -346,43 +391,10 @@ function selectExtensionFamilyMember(state: ExtensionsState, ext: Extension) {
     ext,
     siblings.length > 0,
   );
-  if (siblings.length) {
-    const retained = new Map(
-      candidate.activeExtensions.map((member) => [member.name, member]),
+  if (siblings.length)
+    candidate = keepPriority(state, candidate, (member) =>
+      siblings.some((sibling) => sibling.name === member.name) ? [ext] : [],
     );
-    const preferredOrder = state.activeExtensions.flatMap((member) => [
-      ...(siblings.some((sibling) => sibling.name === member.name)
-        ? [ext]
-        : []),
-      ...(retained.has(member.name) ? [retained.get(member.name)!] : []),
-    ]);
-    const remaining = [
-      ...new Set([...preferredOrder, ...candidate.activeExtensions]),
-    ];
-    const order: Extension[] = [];
-    // Only order the already resolved closure; preserve priority unless a dependency requires a move.
-    while (remaining.length) {
-      const index = remaining.findIndex(
-        (member) =>
-          !remaining.some(
-            (dependent) => member.name in dependent.definition.dependencies,
-          ),
-      );
-      if (index < 0)
-        throw new DependencyError('Invalid resolved dependency order');
-      order.push(...remaining.splice(index, 1));
-    }
-    checkDependencyOrder(order.slice().reverse());
-    candidate = {
-      ...candidate,
-      activeExtensions: order,
-      explicitlyActivatedExtensions: order.filter((member) =>
-        candidate.explicitlyActivatedExtensions.some(
-          (explicit) => explicit.name === member.name,
-        ),
-      ),
-    };
-  }
   assertFamilyChoices(candidate);
   return candidate;
 }
@@ -525,26 +537,53 @@ function moveExtension(
   } as ExtensionsState;
 }
 
-function upgradeAllExtensions(extensionsState: ExtensionsState) {
-  const extensionNamesInLoadOrder =
-    extensionsState.explicitlyActivatedExtensions
-      .slice()
-      .reverse()
-      .map((ext) => ext.name);
-  let newState = popAllExplicitlyActivatedExtensions(extensionsState);
+/**
+ * Activates the highest installed version of each explicitly activated extension,
+ * or only of those in `names`, keeping the previous priority.
+ */
+function upgradeAllExtensions(
+  extensionsState: ExtensionsState,
+  names?: string[],
+) {
+  const extensionsInLoadOrder = extensionsState.explicitlyActivatedExtensions
+    .slice()
+    .reverse();
+  // Active extensions outside `names` keep their versions while the rest resolves again.
+  const pinned = names
+    ? extensionsState.activeExtensions.filter(
+        (ext) => !names.includes(ext.name),
+      )
+    : [];
+  const { tree } = extensionsState;
+  let newState = popAllExplicitlyActivatedExtensions({
+    ...extensionsState,
+    tree: new ExtensionDependencyTree(
+      extensionsState.extensions.filter(
+        (ext) => !pinned.some((pin) => pin.name === ext.name && pin !== ext),
+      ),
+      tree.frontendVersion,
+      tree.frameworkVersion,
+    ),
+  });
 
-  const highestExtensions = extensionNamesInLoadOrder.map(
-    (n) =>
-      extensionsState.extensions
-        .filter((ext) => ext.name === n)
-        .sort((a, b) => new SemVer(b.version).compare(a.version))[0]!, // We can be sure it exists
+  const highestExtensions = extensionsInLoadOrder.map((ext) =>
+    names && !names.includes(ext.name)
+      ? ext
+      : extensionsState.extensions
+          .filter((other) => other.name === ext.name)
+          .sort((a, b) => new SemVer(b.version).compare(a.version))[0]!,
   );
 
   highestExtensions.forEach((ext) => {
     newState = addExtensionToExplicityActivatedExtensions(newState, ext);
   });
 
-  return newState;
+  const fullTree = tree.copy();
+  const solution = fullTree.extensionDependenciesForExtensions(
+    newState.activeExtensions,
+  );
+  if (solution.status !== 'OK') throw new DependencyError(solution.message);
+  return keepPriority(extensionsState, { ...newState, tree: fullTree });
 }
 
 export {

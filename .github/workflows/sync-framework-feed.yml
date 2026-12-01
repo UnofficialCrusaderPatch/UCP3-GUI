@@ -1,0 +1,32 @@
+name: Sync framework auto-updater feed
+on:
+  workflow_dispatch:
+    inputs:
+      framework_version:
+        description: 'Framework release to publish, e.g. 3.0.8 (empty = latest full release)'
+        required: false
+        type: string
+        default: ''
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the release's latest.json
+        env:
+          VERSION: ${{ inputs.framework_version }}
+        run: |
+          if [ -n "$VERSION" ]; then
+            url="https://github.com/UnofficialCrusaderPatch/UnofficialCrusaderPatch3/releases/download/v$VERSION/latest.json"
+          else
+            url="https://github.com/UnofficialCrusaderPatch/UnofficialCrusaderPatch3/releases/latest/download/latest.json"
+          fi
+          curl -fsSL -o latest.json "$url"
+          if [ -n "$VERSION" ]; then jq -e --arg v "$VERSION" '.version == $v' latest.json; else jq -e '.version' latest.json; fi
+          cat latest.json
+      - name: Push to the framework auto-updater gist
+        uses: exuanbo/actions-deploy-gist@v1
+        with:
+          token: '${{ secrets.UCP3_MACHINE_GIST_TOKEN }}'
+          gist_id: 6a7c1de585ed6d60d9ce318c1825d9a7
+          file_path: latest.json
+          file_type: text

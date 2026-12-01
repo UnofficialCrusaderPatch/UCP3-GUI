@@ -5,6 +5,7 @@ import { afterEach, expect, test, vi } from 'vitest';
 import { exists } from '@tauri-apps/api/fs';
 import {
   cleanup,
+  fireEvent,
   render,
   RenderResult,
   screen,
@@ -190,6 +191,10 @@ test('load-extensions-state full render using getStore()', async () => {
   await waitFor(() => {
     expect(renderResult!.baseElement.textContent).toBeTruthy();
 
+    // Closed sections mount no controls.
+    renderResult!.container
+      .querySelectorAll('.config-section-toggle[aria-expanded="false"]')
+      .forEach((toggle) => fireEvent.click(toggle));
     const obj = screen.getAllByTitle('key: ucp2-legacy.ai_addattack');
 
     expect(obj.length > 0).toBe(true);

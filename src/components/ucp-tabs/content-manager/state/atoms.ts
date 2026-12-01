@@ -1,4 +1,5 @@
 import { atom } from 'jotai';
+import { gt, valid } from 'semver';
 import { atomWithQuery } from 'jotai-tanstack-query';
 import { atomFamily } from 'jotai/utils';
 import { DEFAULT_CONTENT_STATE } from '../../../../function/content/state/content-state';
@@ -55,8 +56,15 @@ export const CONTENT_STORE_ATOM = atomWithQuery((get) => ({
   // staleTime: Infinity,
 }));
 
+// The inventory depends only on the store data and the installed list, so
+// fetch status and activation changes keep the same CONTENT_ELEMENTS_ATOM value.
+const storeDataAtom = atom((get) => get(CONTENT_STORE_ATOM).data);
+const installedExtensionsAtom = atom(
+  (get) => get(EXTENSION_STATE_INTERFACE_ATOM).extensions,
+);
+
 const storePackagesAtom = atom((get) => {
-  const { data } = get(CONTENT_STORE_ATOM);
+  const data = get(storeDataAtom);
   return data === undefined
     ? []
     : data.extensions.list.map(
@@ -69,7 +77,7 @@ const spIDsAtom = atom((get) =>
 );
 
 export const CONTENT_ELEMENTS_ATOM = atom((get) => {
-  const { extensions } = get(EXTENSION_STATE_INTERFACE_ATOM);
+  const extensions = get(installedExtensionsAtom);
 
   const storePackages = get(storePackagesAtom);
   const spIDs = get(spIDsAtom);
@@ -146,6 +154,25 @@ export const CONTENT_ELEMENTS_ATOM = atom((get) => {
   ]).items;
 });
 
+/** The newest Store version per installed name, when every installed version is older. */
+export const CONTENT_UPDATES_ATOM = atom((get) => {
+  const installed = get(installedExtensionsAtom);
+  const updates = new Map<string, ContentElement>();
+  get(CONTENT_ELEMENTS_ATOM).forEach((ce) => {
+    const { name, version } = ce.definition;
+    if (ce.installed || !valid(version)) return;
+    const newest = updates.get(name);
+    if (newest && !gt(version, newest.definition.version)) return;
+    const named = installed.filter((ext) => ext.name === name);
+    if (
+      named.length &&
+      named.every((ext) => valid(ext.version) && gt(version, ext.version))
+    )
+      updates.set(name, ce);
+  });
+  return updates;
+});
+
 // export const contentInstallationStatusAtoms: {
 //   [id: string]: PrimitiveAtom<ContentInstallationStatus>;
 // } = {};
@@ -205,15 +232,15 @@ export const isContentInUseAtom = atom((get) =>
   ),
 );
 
-export const CONTENT_UNINSTALL_ERRORS_ATOM = atom((get) => {
-  const state = get(EXTENSION_STATE_INTERFACE_ATOM);
-  return Object.fromEntries(
-    state.extensions.map((ext) => {
-      const id = createExtensionID(ext);
-      return [id, uninstallErrors(state, [id])];
-    }),
-  );
-});
+/** Why the installed package `id` cannot be removed on its own; empty for other ids. */
+export const contentUninstallErrorsAtoms = atomFamily((id: string) =>
+  atom((get) => {
+    const state = get(EXTENSION_STATE_INTERFACE_ATOM);
+    return state.extensions.some((ext) => createExtensionID(ext) === id)
+      ? uninstallErrors(state, [id])
+      : [];
+  }),
+);
 
 export const SELECTED_UNINSTALL_ERRORS_ATOM = atom((get) => {
   const ids = get(CONTENT_INTERFACE_STATE_ATOM)

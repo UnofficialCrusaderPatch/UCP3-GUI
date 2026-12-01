@@ -3,7 +3,7 @@ import './extension-element.css';
 import '../../buttons/customize-extension-button.css';
 import '../../../../common/minimal.css';
 
-import { useAtom, useAtomValue } from 'jotai';
+import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { ReactNode } from 'react';
 import { ExclamationCircleFill } from 'react-bootstrap-icons';
 import {
@@ -24,6 +24,13 @@ import { MoveArrows } from './move-arrows';
 import { ArrowButton } from './arrow-button';
 import { CustomizeButton } from './customize-button';
 import { InstalledExtensionFolderButton } from './shell-open-button';
+import {
+  BUSY_CONTENT_COUNT,
+  CONTENT_UPDATES_ATOM,
+} from '../../../content-manager/state/atoms';
+import { updateContentCallback } from '../../../content-manager/buttons/callbacks/install-button-callback';
+import { STATUS_BAR_MESSAGE_ATOM } from '../../../../footer/footer';
+import Message from '../../../../general/message';
 
 // eslint-disable-next-line import/prefer-default-export
 export function ExtensionElement(props: {
@@ -120,6 +127,27 @@ export function ExtensionElement(props: {
     ? ext.version
     : (preferredVersions[name] ?? availableVersions[0]);
 
+  const update = useAtomValue(CONTENT_UPDATES_ATOM).get(name);
+  const busy = useAtomValue(BUSY_CONTENT_COUNT) > 0;
+  const setStatusBarMessage = useSetAtom(STATUS_BAR_MESSAGE_ATOM);
+  const updateButton = update ? (
+    <button
+      type="button"
+      className="fs-8 customize-extension-button"
+      disabled={busy}
+      onClick={() => updateContentCallback(update)}
+      onMouseEnter={() => setStatusBarMessage('extensions.update.statusbar')}
+      onMouseLeave={() => setStatusBarMessage(undefined)}
+    >
+      <Message
+        message={{
+          key: 'extensions.update.available',
+          args: { version: update.definition.version },
+        }}
+      />
+    </button>
+  ) : null;
+
   const versionDropdown = (
     <div>
       <select
@@ -187,6 +215,7 @@ export function ExtensionElement(props: {
         // eslint-disable-next-line react/jsx-no-useless-fragment
         <></>
       )}
+      {updateButton}
       {versionDropdown}
       {arrows}
       {enableButton}

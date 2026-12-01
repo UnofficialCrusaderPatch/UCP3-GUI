@@ -51,17 +51,20 @@ function CreateSection(args: {
         <QualifierControl roots={settingRoots(contents)} disabled={readonly} />
         {htmlHeader}
       </div>
+      {/* Controls only read configuration state, so a closed section mounts none. */}
       <div id={bodyId} hidden={!expanded}>
-        {(contents.elements as DisplayConfigElement[]).map((el, index) => (
-          <CreateUIElement
-            // A GroupBox without url or name takes its first setting's url, so keys stay unique when search reorders.
-            key={settingRoots(el)[0] || el.name || index}
-            spec={el}
-            disabled={readonly}
-            className="pt-1"
-          />
-        ))}
-        {Object.keys(contents.sections).map((key) => {
+        {(expanded ? (contents.elements as DisplayConfigElement[]) : []).map(
+          (el, index) => (
+            <CreateUIElement
+              // A GroupBox without url or name takes its first setting's url, so keys stay unique when search reorders.
+              key={settingRoots(el)[0] || el.name || index}
+              spec={el}
+              disabled={readonly}
+              className="pt-1"
+            />
+          ),
+        )}
+        {Object.keys(expanded ? contents.sections : {}).map((key) => {
           const id = sanitizeID(`${identifier}-${key}`);
           return (
             <CreateSection

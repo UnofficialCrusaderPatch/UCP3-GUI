@@ -6,7 +6,13 @@
  * not using typescript syntax (<span>{MyElement()}</span>)
  */
 
-import { waitFor, RenderResult, render, screen } from '@testing-library/react';
+import {
+  fireEvent,
+  waitFor,
+  RenderResult,
+  render,
+  screen,
+} from '@testing-library/react';
 import { Provider, createStore } from 'jotai';
 import { useHydrateAtoms } from 'jotai/utils';
 import { test, expect } from 'vitest';
@@ -62,6 +68,10 @@ test('load-extensions-state full render using TEST_STORE', async () => {
   await waitFor(() => {
     expect(renderResult!.baseElement.textContent).toBeTruthy();
 
+    // Closed sections mount no controls.
+    renderResult!.container
+      .querySelectorAll('.config-section-toggle[aria-expanded="false"]')
+      .forEach((toggle) => fireEvent.click(toggle));
     const obj = screen.getAllByTitle('key: ucp2-legacy.ai_addattack');
 
     expect(obj.length > 0).toBe(true);

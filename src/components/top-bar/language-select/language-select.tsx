@@ -6,6 +6,32 @@ import { useAtom, useAtomValue } from 'jotai';
 import SvgHelper from '../../general/svg-helper';
 import { LANGUAGE_ATOM } from '../../../function/gui-settings/settings';
 import { AVAILABLE_LANGUAGES_ATOM } from '../../../localization/localization';
+import { getStore } from '../../../hooks/jotai/base';
+import { ASYNC_GAME_FOLDER_ATOM } from '../../../function/game-folder/interface';
+import { EXTENSION_STATE_REDUCER_ATOM } from '../../../function/extensions/state/state';
+import {
+  loadExtensionLocales,
+  selectExtensionLanguage,
+} from '../../../function/extensions/discovery/discovery';
+import Logger from '../../../util/scripts/logging';
+
+const LOGGER = new Logger('language-select.tsx');
+
+async function readPackageLocales() {
+  try {
+    // A folder that is still loading was discovered without the new language.
+    await getStore().get(ASYNC_GAME_FOLDER_ATOM);
+    const { extensions, activeExtensions } = getStore().get(
+      EXTENSION_STATE_REDUCER_ATOM,
+    );
+    await loadExtensionLocales([...extensions, ...activeExtensions]);
+  } catch (e) {
+    LOGGER.msg(`Failed to read package locales: ${e}`).error();
+  }
+}
+
+// Selections apply in order, each after the package texts of its language are read.
+let switching = Promise.resolve();
 
 export default function LanguageSelect() {
   const languages = useAtomValue(AVAILABLE_LANGUAGES_ATOM);
@@ -25,11 +51,15 @@ export default function LanguageSelect() {
           value={lang}
           onChange={(event) => {
             const buttonTarget = event.target as HTMLSelectElement;
-            if (buttonTarget.value) {
-              // prevents flickering, buy updating in the background
-              startTransition(() => {
-                setLang(buttonTarget.value);
-              });
+            const language = buttonTarget.value;
+            if (language) {
+              selectExtensionLanguage(language);
+              switching = switching.then(readPackageLocales).then(() =>
+                // prevents flickering, buy updating in the background
+                startTransition(() => {
+                  setLang(language);
+                }),
+              );
             }
           }}
         >

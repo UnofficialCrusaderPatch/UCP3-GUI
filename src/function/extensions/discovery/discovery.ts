@@ -21,8 +21,54 @@ import { validateDefinition } from './components/definition';
 import { TranslationDB } from './translation';
 import { AVAILABLE_LANGUAGES_ATOM } from '../../../localization/localization';
 import { withAcceptedFamilies } from '../dependency-management/families';
+import { LANGUAGE_ATOM } from '../../gui-settings/settings';
 
 export const LOGGER = new Logger('discovery.ts');
+
+/** GUI languages selected this session; discovery reads them too. */
+const SELECTED_LANGUAGES = new Set<string>();
+/** Languages already read into an extension's locales. */
+const READ_LANGUAGES = new WeakMap<TranslationDB, Set<string>>();
+
+/** Locale languages to read: the GUI language, its base language, English, and the selected ones. */
+async function localeLanguages() {
+  const language = getStore().get(LANGUAGE_ATOM);
+  const wanted = new Set([
+    ...SELECTED_LANGUAGES,
+    language,
+    language.split('-')[0],
+    'en',
+  ]);
+  return Object.keys(await getStore().get(AVAILABLE_LANGUAGES_ATOM)).filter(
+    (available) => wanted.has(available),
+  );
+}
+
+export function selectExtensionLanguage(language: string) {
+  SELECTED_LANGUAGES.add(language);
+}
+
+/** Reads the locale languages that `extensions` were discovered without. */
+export async function loadExtensionLocales(extensions: Extension[]) {
+  const languages = await localeLanguages();
+  await Promise.all(
+    extensions.map(async (ext) => {
+      const read = READ_LANGUAGES.get(ext.locales) ?? new Set<string>();
+      const missing = languages.filter((language) => !read.has(language));
+      if (missing.length === 0) return;
+      missing.forEach((language) => read.add(language));
+      READ_LANGUAGES.set(ext.locales, read);
+      try {
+        Object.assign(
+          ext.locales,
+          await ext.io.handle((eh) => readLocales(eh, ext.name, missing)),
+        );
+      } catch (e) {
+        LOGGER.msg(`Failed to read locales of ${ext.name}: ${e}`).error();
+      }
+    }),
+  );
+}
 
 type ExtensionLoadResult = {
   status: 'ok' | 'warning' | 'error';
@@ -142,11 +188,9 @@ export async function discoverExtensions(
         const uiRaw = await readUISpec(eh);
         ext.ui = (uiRaw || {}).options || [];
 
-        ext.locales = await readLocales(
-          eh,
-          ext.name,
-          Object.keys(await getStore().get(AVAILABLE_LANGUAGES_ATOM)),
-        );
+        const languages = await localeLanguages();
+        ext.locales = await readLocales(eh, ext.name, languages);
+        READ_LANGUAGES.set(ext.locales, new Set(languages));
         ext.config = await readConfig(eh);
 
         const parseConfigEntriesResult = parseConfigEntries(ext.config);

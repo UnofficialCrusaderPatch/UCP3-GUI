@@ -55,8 +55,15 @@ export const CONTENT_STORE_ATOM = atomWithQuery((get) => ({
   // staleTime: Infinity,
 }));
 
+// The inventory depends only on the store data and the installed list, so
+// fetch status and activation changes keep the same CONTENT_ELEMENTS_ATOM value.
+const storeDataAtom = atom((get) => get(CONTENT_STORE_ATOM).data);
+const installedExtensionsAtom = atom(
+  (get) => get(EXTENSION_STATE_INTERFACE_ATOM).extensions,
+);
+
 const storePackagesAtom = atom((get) => {
-  const { data } = get(CONTENT_STORE_ATOM);
+  const data = get(storeDataAtom);
   return data === undefined
     ? []
     : data.extensions.list.map(
@@ -69,7 +76,7 @@ const spIDsAtom = atom((get) =>
 );
 
 export const CONTENT_ELEMENTS_ATOM = atom((get) => {
-  const { extensions } = get(EXTENSION_STATE_INTERFACE_ATOM);
+  const extensions = get(installedExtensionsAtom);
 
   const storePackages = get(storePackagesAtom);
   const spIDs = get(spIDsAtom);

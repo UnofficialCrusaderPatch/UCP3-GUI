@@ -19,6 +19,17 @@ export function descriptionText(source: string): string {
   return collect(markdown.parse(source)).replace(/\s+/gu, ' ').trim();
 }
 
+/** Plain text per Markdown source, so each description content is parsed once. */
+const plainTexts = new Map<string, string>();
+function cachedDescriptionText(source: string): string {
+  let text = plainTexts.get(source);
+  if (text === undefined) {
+    text = descriptionText(source);
+    plainTexts.set(source, text);
+  }
+  return text;
+}
+
 export function normalizeSearch(value: string, language = 'en'): string {
   const locale = language === 'ch' ? 'zh' : language;
   let folded: string;
@@ -118,15 +129,53 @@ export function createDiscoverySearch(
     ...doc,
     name: normalizeSearch(doc.name, language),
     displayName: normalizeSearch(doc.displayName, language),
-    text: normalizeSearch(descriptionText(doc.description), language),
     tagText: normalizeSearch(doc.tagText, language),
   }));
-  const index = new MiniSearch({
-    fields: ['name', 'displayName', 'text', 'tagText'],
+  type Document = (typeof normalized)[number];
+  const texts = new Map<Document, string>();
+  const textOf = (doc: Document) => {
+    let text = texts.get(doc);
+    if (text === undefined) {
+      text = normalizeSearch(cachedDescriptionText(doc.description), language);
+      texts.set(doc, text);
+    }
+    return text;
+  };
+  const indexed = (doc: Document) => ({
+    id: doc.id,
+    name: doc.name,
+    displayName: doc.displayName,
+    text: textOf(doc),
+    tagText: doc.tagText,
   });
-  index.addAll(normalized);
+  // The description index is built on the first fuzzy text query; later
+  // description changes replace only their own documents at the next one.
+  let index: MiniSearch | undefined;
+  const changed = new Set<Document>();
+  const searchIndex = () => {
+    if (index) changed.forEach((doc) => index?.replace(indexed(doc)));
+    else {
+      index = new MiniSearch({
+        fields: ['name', 'displayName', 'text', 'tagText'],
+      });
+      index.addAll(normalized.map(indexed));
+    }
+    changed.clear();
+    return index;
+  };
 
-  return (filter: DiscoveryFilter): Map<string, { score: number }> => {
+  /** `descriptions` holds the current Markdown description of each document, in order. */
+  return (
+    filter: DiscoveryFilter,
+    descriptions?: string[],
+  ): Map<string, { score: number }> => {
+    descriptions?.forEach((description, i) => {
+      const doc = normalized[i];
+      if (doc.description === description) return;
+      doc.description = description;
+      texts.delete(doc);
+      changed.add(doc);
+    });
     const query = normalizeSearch(filter.search, language);
     const tokens = [...query.matchAll(/"([^"]+)"|(\S+)/gu)].map((match) => ({
       text: match[1] ?? match[2],
@@ -137,7 +186,7 @@ export function createDiscoverySearch(
         new Set(
           token.phrase || filter.wholeWords
             ? []
-            : index
+            : searchIndex()
                 .search(token.text, {
                   prefix: token.text.length >= 3,
                   fuzzy: token.text.length >= 5 ? 0.2 : false,
@@ -155,7 +204,11 @@ export function createDiscoverySearch(
           : tagMatches.some(Boolean))
       )
         return;
-      const fields = [doc.name, doc.displayName, doc.text, doc.tagText];
+      if (!tokens.length) {
+        results.set(doc.id, { score: 0 });
+        return;
+      }
+      const fields = [doc.name, doc.displayName, textOf(doc), doc.tagText];
       const literal = tokens.map((token) =>
         fields.some((field) => matches(field, token.text, filter.wholeWords)),
       );

@@ -59,6 +59,82 @@ const combineDescriptions = (
   ).length,
 });
 
+type Localize = ReturnType<typeof useMessage>;
+
+function createDiscovery(
+  elements: ContentElement[],
+  language: string,
+  localize: Localize,
+) {
+  const documents = elements.map((element) => {
+    const tags = discoveryTags(element.definition, element.definition.type);
+    const tagLabels = Object.fromEntries(
+      tags.map((tag) => [tag, packageTagLabel(element, tag, language)]),
+    );
+    return {
+      id: createExtensionID(element),
+      name: element.definition.name,
+      displayName:
+        element.definition['display-name'] || element.definition.name,
+      description: inlineDescription(element, language),
+      tags,
+      tagLabels,
+      tagText: [
+        tags
+          .map(
+            (tag) =>
+              `${tag} ${tagLabels[tag] ?? ''} ${KNOWN_TAGS.includes(tag) ? localize(`discovery.tag.${tag}`) : ''}`,
+          )
+          .join(' '),
+        ...normalizeFamilies(element.definition.family).map(
+          ({ name }) =>
+            `${name} ${packageFamilyLabel(element, name, language) ?? ''} ${packageFamilyLabel(element, `${name}.configuration`, language) ?? ''}`,
+        ),
+      ].join(' '),
+    };
+  });
+  const tags = [...new Set(documents.flatMap((doc) => doc.tags))]
+    .map((tag) => ({
+      value: tag,
+      label: KNOWN_TAGS.includes(tag)
+        ? localize(`discovery.tag.${tag}`)
+        : (documents
+            .map((doc) => doc.tagLabels[tag])
+            .filter((label): label is string => !!label)
+            .sort()[0] ?? tag),
+    }))
+    .sort((left, right) =>
+      left.label.localeCompare(
+        right.label,
+        language === 'ch' ? 'zh' : language,
+      ),
+    );
+  return { search: createDiscoverySearch(documents, language), tags };
+}
+
+// Content and Store pass the same inventory array and share one discovery.
+const discoveries = new WeakMap<
+  ContentElement[],
+  {
+    language: string;
+    localize: Localize;
+    discovery: ReturnType<typeof createDiscovery>;
+  }
+>();
+
+function sharedDiscovery(
+  elements: ContentElement[],
+  language: string,
+  localize: Localize,
+) {
+  const cached = discoveries.get(elements);
+  if (cached?.language === language && cached.localize === localize)
+    return cached.discovery;
+  const discovery = createDiscovery(elements, language, localize);
+  discoveries.set(elements, { language, localize, discovery });
+  return discovery;
+}
+
 // eslint-disable-next-line import/prefer-default-export
 export function useDiscovery(
   elements: ContentElement[],
@@ -70,62 +146,20 @@ export function useDiscovery(
     queries: elements.map((element) => descriptionQuery(element, language)),
     combine: combineDescriptions,
   });
-  const documents = useMemo(
+  const { search, tags } = useMemo(
+    () => sharedDiscovery(elements, language, localize),
+    [elements, language, localize],
+  );
+  const results = useMemo(
     () =>
-      elements.map((element, i) => {
-        const tags = discoveryTags(element.definition, element.definition.type);
-        const tagLabels = Object.fromEntries(
-          tags.map((tag) => [tag, packageTagLabel(element, tag, language)]),
-        );
-        return {
-          id: createExtensionID(element),
-          name: element.definition.name,
-          displayName:
-            element.definition['display-name'] || element.definition.name,
-          description:
+      search(
+        filter,
+        elements.map(
+          (element, i) =>
             descriptions.data[i]?.text ?? inlineDescription(element, language),
-          tags,
-          tagLabels,
-          tagText: [
-            tags
-              .map(
-                (tag) =>
-                  `${tag} ${tagLabels[tag] ?? ''} ${KNOWN_TAGS.includes(tag) ? localize(`discovery.tag.${tag}`) : ''}`,
-              )
-              .join(' '),
-            ...normalizeFamilies(element.definition.family).map(
-              ({ name }) =>
-                `${name} ${packageFamilyLabel(element, name, language) ?? ''} ${packageFamilyLabel(element, `${name}.configuration`, language) ?? ''}`,
-            ),
-          ].join(' '),
-        };
-      }),
-    [elements, descriptions.data, language, localize],
-  );
-  const search = useMemo(
-    () => createDiscoverySearch(documents, language),
-    [documents, language],
-  );
-  const results = useMemo(() => search(filter), [search, filter]);
-  const tags = useMemo(
-    () =>
-      [...new Set(documents.flatMap((doc) => doc.tags))]
-        .map((tag) => ({
-          value: tag,
-          label: KNOWN_TAGS.includes(tag)
-            ? localize(`discovery.tag.${tag}`)
-            : (documents
-                .map((doc) => doc.tagLabels[tag])
-                .filter((label): label is string => !!label)
-                .sort()[0] ?? tag),
-        }))
-        .sort((left, right) =>
-          left.label.localeCompare(
-            right.label,
-            language === 'ch' ? 'zh' : language,
-          ),
         ),
-    [documents, localize, language],
+      ),
+    [search, filter, elements, descriptions.data, language],
   );
   return {
     results,

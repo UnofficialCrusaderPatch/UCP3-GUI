@@ -17,9 +17,14 @@ const LOGGER = new Logger('uninstall-content.ts');
 
 export async function uninstallContent(ce: ContentElement) {
   const gameFolder = getStore().get(GAME_FOLDER_ATOM);
+  // Discovery accepts modules as zip files or, in developer mode, as folders.
+  const path =
+    ce.extension?.io.path ??
+    (ce.definition.type === 'module'
+      ? `${gameFolder}/${UCP_MODULES_FOLDER}${ce.definition.name}-${ce.definition.version}.zip`
+      : `${gameFolder}/${UCP_PLUGINS_FOLDER}${ce.definition.name}-${ce.definition.version}`);
 
-  if (ce.definition.type === 'module') {
-    const path = `${gameFolder}/${UCP_MODULES_FOLDER}${ce.definition.name}-${ce.definition.version}.zip`;
+  if (path.endsWith('.zip')) {
     const result = await removeFile(path, false);
     const result2 = await removeFile(`${path}.sig`, true);
 
@@ -50,7 +55,6 @@ export async function uninstallContent(ce: ContentElement) {
     } as ErrorContentMutationResult;
   }
 
-  const path = `${gameFolder}/${UCP_PLUGINS_FOLDER}${ce.definition.name}-${ce.definition.version}`;
   const result = await removeDir(path, true);
   if (result.isErr()) {
     const err = `${result.err().get()}`;

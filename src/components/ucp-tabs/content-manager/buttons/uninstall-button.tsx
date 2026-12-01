@@ -9,6 +9,7 @@ import {
 import Logger from '../../../../util/scripts/logging';
 import { uninstallContentButtonCallback } from './callbacks/uninstall-button-callback';
 import Message, { useMessage } from '../../../general/message';
+import { MessageType } from '../../../../localization/localization';
 
 export const LOGGER = new Logger('uninstall-button.tsx');
 
@@ -41,22 +42,22 @@ export function UninstallButton(
 
   const localize = useMessage();
   let enabled = true;
-  let helpText = localize('store.toolbar.uninstall.selected');
+  let helpText: MessageType = 'store.toolbar.uninstall.selected';
   if (installedCount === 0) {
     enabled = false;
-    helpText = localize('store.toolbar.uninstall.noselection');
+    helpText = 'store.toolbar.uninstall.noselection';
   } else if (onlineOnlyCount > 0) {
     enabled = false;
-    helpText = localize('store.toolbar.uninstall.cannot');
+    helpText = 'store.toolbar.uninstall.cannot';
   } else if (busyCount > 0) {
     enabled = false;
-    helpText = localize('store.toolbar.uninstall.notidle');
+    helpText = 'store.toolbar.uninstall.notidle';
   } else if (removalErrors.length) {
     enabled = false;
-    helpText = localize({
+    helpText = {
       key: 'store.toolbar.uninstall.dependencies',
       args: { lst: removalErrors.join('\n') },
-    });
+    };
   }
 
   return (
@@ -67,7 +68,7 @@ export function UninstallButton(
       onMouseLeave={() => {
         setStatusBarMessage(undefined);
       }}
-      title={helpText}
+      title={localize(helpText)}
     >
       <button
         className="ucp-button ucp-button-variant"

@@ -119,7 +119,9 @@ export async function installContentButtonCallback(
 /**
  * Installs a newer Store version with its missing dependencies. After the reload
  * that discovers it, an active older version is upgraded in place together with
- * the new version's dependencies; the old version stays installed.
+ * the new version's dependencies. With "Remove old versions after an update" on,
+ * Apply or the save before launch removes the old version once the saved profile
+ * no longer uses it.
  */
 export async function updateContentCallback(update: ContentElement) {
   const store = getStore();

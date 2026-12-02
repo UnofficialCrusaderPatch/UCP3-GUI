@@ -13,6 +13,7 @@ import { makeToast } from '../../../toasts/toasts-display';
 import saveConfig from '../save-config';
 import { CONFIG_DIRTY_STATE_ATOM } from './config-serialized-state';
 import Message from '../../../general/message';
+import { removeOldVersions } from '../../content-manager/buttons/callbacks/uninstall-content';
 
 function ApplyButton(props: React.ButtonHTMLAttributes<HTMLButtonElement>) {
   const setStatusBarMessage = useSetAtom(STATUS_BAR_MESSAGE_ATOM);
@@ -53,6 +54,7 @@ function ApplyButton(props: React.ButtonHTMLAttributes<HTMLButtonElement>) {
             configurationQualifier,
           );
           setConfigStatus(result);
+          await removeOldVersions();
         } catch (e: unknown) {
           await showModalOk({
             title: 'ERROR',

@@ -1,9 +1,9 @@
 import { createStore } from 'jotai';
 import { ContentElement } from '../../../../../function/content/types/content-element';
-import { ExtensionDependencyTree } from '../../../../../function/extensions/dependency-management/dependency-resolution';
 import {
   planUninstall,
   profileUsedExtensionIDs,
+  stateWithoutExtension,
   uninstallErrors,
 } from '../../../../../function/extensions/dependency-management/uninstall';
 import { EXTENSION_STATE_INTERFACE_ATOM } from '../../../../../function/extensions/state/state';
@@ -32,11 +32,9 @@ import { saveStateChanges } from '../../../../../function/extensions/save-state'
 import {
   BUSY_CONTENT_COUNT,
   CONTENT_ELEMENTS_ATOM,
-  CONTENT_INTERFACE_STATE_ATOM,
-  LAST_CLICKED_CONTENT_ATOM,
   EXTENSIONS_STATE_IS_DISK_DIRTY_ATOM,
 } from '../../state/atoms';
-import { uninstallContents } from './uninstall-content';
+import { deselectUninstalled, uninstallContents } from './uninstall-content';
 import { confirmUninstall } from './uninstall-review';
 import { installableSources } from './install-content';
 import { onFsExists } from '../../../../../tauri/tauri-files';
@@ -273,18 +271,7 @@ export async function uninstallContentButtonCallback(
         break;
       }
       const [ce] = pending.splice(index, 1);
-      const remaining = expected.extensions.filter(
-        (ext) => createExtensionID(ext) !== createExtensionID(ce),
-      );
-      const tree = new ExtensionDependencyTree(
-        remaining,
-        expected.tree.frontendVersion,
-        expected.tree.frameworkVersion,
-      );
-      const solution = tree.extensionDependenciesForExtensions(
-        expected.activeExtensions,
-      );
-      if (solution.status !== 'OK') throw Error(solution.message);
+      const next = stateWithoutExtension(expected, createExtensionID(ce));
       store.set(EXTENSIONS_STATE_IS_DISK_DIRTY_ATOM, true);
       // eslint-disable-next-line no-await-in-loop
       const [result] = await uninstallContents([ce]);
@@ -297,36 +284,11 @@ export async function uninstallContentButtonCallback(
         failures.push(`${createExtensionID(ce)}: ${result.message}`);
       } else {
         removed.add(createExtensionID(ce));
-        store.set(EXTENSION_STATE_INTERFACE_ATOM, {
-          ...expected,
-          extensions: remaining,
-          installedExtensions: expected.installedExtensions.filter(
-            (ext) => createExtensionID(ext) !== createExtensionID(ce),
-          ),
-          tree,
-        });
+        store.set(EXTENSION_STATE_INTERFACE_ATOM, next);
         expected = store.get(EXTENSION_STATE_INTERFACE_ATOM);
       }
     }
-    const content = store.get(CONTENT_ELEMENTS_ATOM);
-    const selection = store.get(CONTENT_INTERFACE_STATE_ATOM);
-    store.set(CONTENT_INTERFACE_STATE_ATOM, {
-      ...selection,
-      selected: content.filter(
-        (ce) =>
-          selection.selected.some(
-            (selected) => createExtensionID(selected) === createExtensionID(ce),
-          ) && !removed.has(createExtensionID(ce)),
-      ),
-    });
-    const lastClicked = store.get(LAST_CLICKED_CONTENT_ATOM);
-    if (lastClicked && removed.has(createExtensionID(lastClicked)))
-      store.set(
-        LAST_CLICKED_CONTENT_ATOM,
-        content.find(
-          (ce) => createExtensionID(ce) === createExtensionID(lastClicked),
-        ),
-      );
+    deselectUninstalled(removed);
     if (failures.length)
       await showModalOk({
         title: 'content.uninstallation.errors.title',

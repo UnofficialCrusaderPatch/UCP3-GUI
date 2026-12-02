@@ -20,6 +20,7 @@ import { CONFIG_DIRTY_STATE_ATOM } from '../common/buttons/config-serialized-sta
 import GameDataPath from './launch-options/game-data-path';
 import * as GuiSettings from '../../../function/gui-settings/settings';
 import { saveBeforeLaunch } from '../common/save-config';
+import { removeOldVersions } from '../content-manager/buttons/callbacks/uninstall-content';
 import Message, { useMessage } from '../../general/message';
 import UCP2_STATE_ATOM from '../../../function/game-files/game-ucp2-check';
 import GAME_VERSION_ATOM from '../../../function/game-files/game-version-state';
@@ -111,6 +112,15 @@ export default function Launch() {
     return args;
   };
   const receiveEnvs = () => envVars;
+  // The game lists every installed extension on start, so removal finishes first.
+  const beforeLaunch = async () => {
+    if (!autoSave) return;
+    try {
+      if ((await saveBeforeLaunch()) !== 'skipped') await removeOldVersions();
+    } catch (error: unknown) {
+      LOGGER.msg(`Save before launch failed: ${error}`).error();
+    }
+  };
 
   const active = !useAtomValue(NOT_INSTALLED_ATOM);
 
@@ -125,11 +135,7 @@ export default function Launch() {
           ucp2CheckAtom={UCP2_STATE_ATOM}
           receiveArgs={receiveArgs}
           receiveEnvs={receiveEnvs}
-          beforeLaunch={() => {
-            if (autoSave) {
-              saveBeforeLaunch();
-            }
-          }}
+          beforeLaunch={beforeLaunch}
         />
         <GameStarter
           exeType="extreme"
@@ -139,11 +145,7 @@ export default function Launch() {
           ucp2CheckAtom={UCP2_STATE_ATOM}
           receiveArgs={receiveArgs}
           receiveEnvs={receiveEnvs}
-          beforeLaunch={() => {
-            if (autoSave) {
-              saveBeforeLaunch();
-            }
-          }}
+          beforeLaunch={beforeLaunch}
         />
       </div>
       {/* eslint-disable-next-line react/jsx-no-useless-fragment */}

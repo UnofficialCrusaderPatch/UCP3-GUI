@@ -1,17 +1,37 @@
+import { gt, valid } from 'semver';
 import { ContentElement } from '../../../../../function/content/types/content-element';
+import {
+  stateWithoutExtension,
+  uninstallErrors,
+} from '../../../../../function/extensions/dependency-management/uninstall';
+import { CONFIGURATION_DISK_STATE_ATOM } from '../../../../../function/extensions/state/disk';
+import { EXTENSION_STATE_INTERFACE_ATOM } from '../../../../../function/extensions/state/state';
 import { GAME_FOLDER_ATOM } from '../../../../../function/game-folder/interface';
+import { createExtensionID } from '../../../../../function/global/constants/extension-id';
 import {
   UCP_MODULES_FOLDER,
   UCP_PLUGINS_FOLDER,
 } from '../../../../../function/global/constants/file-constants';
+import {
+  REMOVE_OLD_VERSIONS_ATOM,
+  REMOVE_OLD_VERSIONS_WARN_ATOM,
+} from '../../../../../function/gui-settings/settings';
 import { getStore } from '../../../../../hooks/jotai/base';
 import { removeDir, removeFile } from '../../../../../tauri/tauri-files';
 import Logger from '../../../../../util/scripts/logging';
+import {
+  BUSY_CONTENT_COUNT,
+  CONTENT_ELEMENTS_ATOM,
+  CONTENT_INTERFACE_STATE_ATOM,
+  EXTENSIONS_STATE_IS_DISK_DIRTY_ATOM,
+  LAST_CLICKED_CONTENT_ATOM,
+} from '../../state/atoms';
 import {
   ErrorContentMutationResult,
   OkayContentMutationResult,
 } from '../../types/content-store-mutation-result';
 import { createStatusSetter } from './status';
+import { confirmOldVersionRemoval } from './remove-old-versions-dialog';
 
 const LOGGER = new Logger('uninstall-content.ts');
 
@@ -143,4 +163,116 @@ export function uninstallContents(
       } as OkayContentMutationResult;
     }),
   );
+}
+
+/** Drops removed packages from the Content tab selection. */
+export function deselectUninstalled(removed: Set<string>) {
+  const store = getStore();
+  const content = store.get(CONTENT_ELEMENTS_ATOM);
+  const selection = store.get(CONTENT_INTERFACE_STATE_ATOM);
+  store.set(CONTENT_INTERFACE_STATE_ATOM, {
+    ...selection,
+    selected: content.filter(
+      (ce) =>
+        selection.selected.some(
+          (selected) => createExtensionID(selected) === createExtensionID(ce),
+        ) && !removed.has(createExtensionID(ce)),
+    ),
+  });
+  const lastClicked = store.get(LAST_CLICKED_CONTENT_ATOM);
+  if (lastClicked && removed.has(createExtensionID(lastClicked)))
+    store.set(
+      LAST_CLICKED_CONTENT_ATOM,
+      content.find(
+        (ce) => createExtensionID(ce) === createExtensionID(lastClicked),
+      ),
+    );
+}
+
+/**
+ * Call after saving the profile. Deletes installed versions that neither the saved
+ * profile nor the current setup uses, when a newer version of the same extension is
+ * installed and no other installed package needs them. Folder modules are developer
+ * copies and stay. Failures are logged.
+ */
+export async function removeOldVersions() {
+  const store = getStore();
+  if (
+    !store.get(REMOVE_OLD_VERSIONS_ATOM) ||
+    store.get(BUSY_CONTENT_COUNT) > 0 ||
+    store.get(EXTENSIONS_STATE_IS_DISK_DIRTY_ATOM)
+  )
+    return;
+  let state = store.get(EXTENSION_STATE_INTERFACE_ATOM);
+  const used = new Set(
+    [
+      ...store.get(CONFIGURATION_DISK_STATE_ATOM),
+      ...state.activeExtensions,
+    ].map(createExtensionID),
+  );
+  const pending = state.extensions.filter(
+    (ext) =>
+      !used.has(createExtensionID(ext)) &&
+      (ext.type !== 'module' || ext.io.isZip) &&
+      valid(ext.version) &&
+      state.extensions.some(
+        (other) =>
+          other.name === ext.name &&
+          valid(other.version) &&
+          gt(other.version, ext.version),
+      ),
+  );
+  if (pending.length === 0) return;
+  if (
+    store.get(REMOVE_OLD_VERSIONS_WARN_ATOM) &&
+    !(await confirmOldVersionRemoval(pending))
+  )
+    return;
+  // A dialog was open; never remove against a state that changed meanwhile.
+  if (store.get(EXTENSION_STATE_INTERFACE_ATOM) !== state) return;
+  store.set(BUSY_CONTENT_COUNT, 1);
+  const removed = new Set<string>();
+  let inSync = true;
+  try {
+    // Dependents go first; each step rechecks against the current state.
+    for (;;) {
+      const current = state;
+      const index = pending.findIndex(
+        (ext) =>
+          uninstallErrors(current, [createExtensionID(ext)]).length === 0,
+      );
+      if (index < 0) break;
+      const id = createExtensionID(pending.splice(index, 1)[0]);
+      const ce = store
+        .get(CONTENT_ELEMENTS_ATOM)
+        .find((entry) => entry.installed && createExtensionID(entry) === id);
+      // eslint-disable-next-line no-continue
+      if (!ce) continue;
+      const next = stateWithoutExtension(state, id);
+      store.set(EXTENSIONS_STATE_IS_DISK_DIRTY_ATOM, true);
+      // eslint-disable-next-line no-await-in-loop
+      const [result] = await uninstallContents([ce]);
+      if (store.get(EXTENSION_STATE_INTERFACE_ATOM) !== state) {
+        inSync = false;
+        break;
+      }
+      if (result.status !== 'ok') {
+        inSync = false;
+        LOGGER.msg(
+          `Could not remove old version ${id}: ${result.message}`,
+        ).warn();
+      } else {
+        removed.add(id);
+        store.set(EXTENSION_STATE_INTERFACE_ATOM, next);
+        state = store.get(EXTENSION_STATE_INTERFACE_ATOM);
+      }
+    }
+  } catch (error: unknown) {
+    inSync = false;
+    LOGGER.msg(`Could not remove old versions: ${error}`).warn();
+  } finally {
+    if (inSync) store.set(EXTENSIONS_STATE_IS_DISK_DIRTY_ATOM, false);
+    store.set(BUSY_CONTENT_COUNT, 0);
+    deselectUninstalled(removed);
+  }
 }

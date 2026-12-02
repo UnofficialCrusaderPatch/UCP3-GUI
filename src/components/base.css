@@ -213,3 +213,31 @@ input[type='number']::-webkit-inner-spin-button {
 
   align-self: flex-end;
 }
+
+/* Sword checkboxes. Both 19x19 images hold the 12x12 box in their bottom-left
+   corner; layout and centring count only the box, the sword draws above and
+   to the right of it. */
+.sword-checkbox input:is([type='checkbox'], [type='radio']) + label,
+.discovery-sword span {
+  display: flex;
+  align-items: center;
+  /* clears the 7px sword overflow */
+  gap: 8px;
+}
+
+.sword-checkbox input:is([type='checkbox'], [type='radio']) + label::before,
+.discovery-sword span::before {
+  content: '';
+  flex: none;
+  width: 19px;
+  height: 19px;
+  margin: -7px -7px 0 0;
+  background: url('/src/assets/ucp3/checkbox_empty.png') no-repeat;
+}
+
+.sword-checkbox
+  input:is([type='checkbox'], [type='radio']):checked
+  + label::before,
+.discovery-sword input:checked + span::before {
+  background-image: url('/src/assets/ucp3/checkbox_full.png');
+}

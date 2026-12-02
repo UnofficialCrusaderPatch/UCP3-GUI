@@ -7,6 +7,21 @@ import { LaunchSettings } from './LaunchSettings';
 
 export const AUTOSAVE_ON_LAUNCH = atomWithStorage('autoSaveOnLaunch', true);
 
+// Read on init: old-version removal reads it outside React.
+export const REMOVE_OLD_VERSIONS_ATOM = atomWithStorage(
+  'removeOldVersions',
+  true,
+  undefined,
+  { getOnInit: true },
+);
+
+export const REMOVE_OLD_VERSIONS_WARN_ATOM = atomWithStorage(
+  'removeOldVersions.warn',
+  true,
+  undefined,
+  { getOnInit: true },
+);
+
 export const FIRST_TIME_USE_ATOM = atomWithStorage('guiFirstTimeUse', true);
 export const SHOW_ALL_EXTENSIONS_ATOM = atomWithStorage(
   'guiShowAllExtensions',

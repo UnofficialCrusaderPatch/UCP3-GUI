@@ -197,22 +197,6 @@
 input[type='checkbox'] {
 }
 
-/* Style the label element to show the switch image
-.switch-label {
-    width: 19px !important;
-    height: 19px !important;
-    background-image: url('/src/assets/ucp3/checkbox_empty.png') !important;
-    background-size: cover !important;
-    cursor: pointer !important;
-    display: inline-block;
-    align-items: center;
-}
-*/
-/* Style the checked state of the switch
-input[type="checkbox"]:checked + .label:before {
-    background-image: url('/src/assets/ucp3/checkbox_full.png') !important;
-}
-*/
 /* Style the disabled state of the switch
 input[type="checkbox"]:disabled + .label:before {
     opacity: 0.5;
@@ -245,7 +229,6 @@ input[type="checkbox"]:disabled + .label:before {
 
 .sword-checkbox input[type='checkbox'] + label,
 .sword-checkbox input[type='radio'] + label {
-  display: block;
   position: relative;
   /* padding-left: 32px; */
   cursor: pointer;
@@ -270,27 +253,12 @@ input[type="checkbox"]:disabled + .label:before {
 
 .sword-checkbox input[type='checkbox'] + label:before,
 .sword-checkbox input[type='radio'] + label:before {
-  content: '';
-  display: inline-flex;
-  background-image: url('/src/assets/ucp3/checkbox_empty.png');
-  background-size: cover;
-  width: 19px;
-  height: 19px;
-
-  /* position: absolute; */
-  /* left: 0px;
-  top: -3px; */
   -webkit-transition:
     all 0.1s,
     background 0.1s ease-in-out;
   transition:
     all 0.1s,
     background 0.1s ease-in-out;
-}
-
-.sword-checkbox input[type='checkbox']:checked + label:before,
-.sword-checkbox input[type='radio']:checked + label:before {
-  background-image: url('/src/assets/ucp3/checkbox_full.png');
 }
 
 /* Styles for disabled input elements */

@@ -29,7 +29,7 @@ interface GameStarterProps {
   imagePath: string;
   receiveArgs?: () => string[];
   receiveEnvs?: () => Record<string, string>;
-  beforeLaunch?: () => void;
+  beforeLaunch?: () => Promise<void>;
 }
 
 function GameStarterInfo(props: {
@@ -129,7 +129,7 @@ function GameStarterButton(props: GameStarterProps) {
   const firstTimeUse = useAtomValue(FIRST_TIME_USE_ATOM);
 
   const startFunc = async () => {
-    if (beforeLaunch !== undefined) beforeLaunch();
+    if (beforeLaunch !== undefined) await beforeLaunch();
     try {
       if (dirty && firstTimeUse) {
         const answer = await showModalOkCancel({

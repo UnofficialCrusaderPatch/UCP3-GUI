@@ -7,6 +7,8 @@ import {
   storedSetting,
   ucp2Option,
   checkboxMarkup,
+  expectLegacyFrame,
+  markupOutline,
 } from '../../../../../testing/stories';
 
 type Spec = UCP2RadioGroupDisplayConfigElement;
@@ -187,5 +189,33 @@ export const ArrowKeys: Story = {
       choice: inputs[red + 1].value,
       note: 'kept',
     });
+  },
+};
+
+export const Frame: Story = {
+  args: {
+    spec: { ...COLOR, style: { className: 'extension', css: { order: 2 } } },
+    disabled: true,
+  },
+  parameters: { configuration: enabledColor() },
+  play: async ({ canvasElement, loaded }) => {
+    const frame = await expectLegacyFrame(
+      canvasElement,
+      loaded.store,
+      COLOR.url,
+    );
+    await expect(markupOutline(frame).slice(0, 8)).toEqual([
+      'div.col.sword-checkbox.extension.ucp-specified.ucp-touched.ucp-accordion.ui-element',
+      '  div.ucp-accordion-header.ucp-accordion-header-left-button',
+      '    button.accordion-button',
+      '      div.sword-checkbox',
+      '        input.me-2',
+      '        label.fs-6',
+      '  div.accordion-collapse.collapse',
+      '    div.accordion-body',
+    ]);
+    await expect(frame.getAttribute('style')).toBe(
+      'margin-left: 0px; margin-bottom: 0px; order: 2;',
+    );
   },
 };

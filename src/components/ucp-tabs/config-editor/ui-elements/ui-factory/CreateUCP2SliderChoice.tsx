@@ -1,38 +1,29 @@
-import 'components/ucp-tabs/config-editor/ui-elements/ui-factory/specified/specified.css';
+import { Form } from 'react-bootstrap';
 
-import { Accordion, Form } from 'react-bootstrap';
-
-import { useMemo, useRef, useState } from 'react';
+import { useMemo } from 'react';
 
 import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
 
 import {
-  DisplayConfigElement,
   UCP2SliderChoiceContents,
   UCP2SliderChoiceContent,
   UCP2SliderChoiceDisplayConfigElement,
 } from '../../../../../config/ucp/common';
 import { STATUS_BAR_MESSAGE_ATOM } from '../../../../footer/footer';
-import {
-  CONFIGURATION_TOUCHED_REDUCER_ATOM,
-  CONFIGURATION_FULL_REDUCER_ATOM,
-  CONFIGURATION_USER_REDUCER_ATOM,
-} from '../../../../../function/configuration/state';
+import { CONFIGURATION_FULL_REDUCER_ATOM } from '../../../../../function/configuration/state';
 import Logger from '../../../../../util/scripts/logging';
 import { parseEnabledLogic } from '../enabled-logic';
 
 import { formatToolTip } from '../tooltips';
 import { createStatusBarMessage } from './StatusBarMessage';
-import { ConfigPopover } from './popover/ConfigPopover';
 import {
   CONFIGURATION_DEFAULTS_REDUCER_ATOM,
   CONFIGURATION_LOCKS_REDUCER_ATOM,
   CONFIGURATION_SUGGESTIONS_REDUCER_ATOM,
 } from '../../../../../function/configuration/derived-state';
-import { createSpecifiedStyleIfSpecifiedAndTouched } from './specified/SpecifiedStyle';
 import useConfigurationWrite from './useConfigurationWrite';
 import RadioGroup from '../../../../general/radio-group';
-import Checkbox from '../../../../general/checkbox';
+import UCP2Frame from './UCP2Frame';
 
 const LOGGER = new Logger('CreateUCP2SliderChoice.tsx');
 
@@ -93,10 +84,6 @@ function CreateUCP2SliderChoice(args: {
   );
   const fullToolTip = formatToolTip(tooltip, url);
 
-  const { hasHeader } = spec as DisplayConfigElement & {
-    hasHeader: boolean;
-  };
-
   if (value === undefined) {
     LOGGER.msg(`value not defined (no default specified?) for: ${url}`).error();
 
@@ -123,26 +110,6 @@ function CreateUCP2SliderChoice(args: {
     disabled || !isEnabled || configurationLocks[url] !== undefined;
 
   const setStatusBarMessage = useSetAtom(STATUS_BAR_MESSAGE_ATOM);
-
-  // eslint-disable-next-line react/jsx-no-useless-fragment
-  let headerElement = <></>;
-  if (hasHeader) {
-    headerElement = (
-      <Checkbox
-        variant="sword"
-        className="sword-checkbox d-flex align-items-center"
-        inputClassName="me-2"
-        labelClassName="fs-6"
-        id={`${url}-header`}
-        label={header}
-        checked={
-          value.enabled === undefined ? false : (value.enabled as boolean)
-        }
-        onChange={(checked) => write({ ...value, enabled: checked })}
-        disabled={isDisabled}
-      />
-    );
-  }
 
   const saveSlider = (name: string, slider: number) =>
     write({
@@ -228,65 +195,39 @@ function CreateUCP2SliderChoice(args: {
     return { value: choice.name, label: choice.text, slot };
   });
 
-  const [showPopover, setShowPopover] = useState(false);
-  const ref = useRef(null);
-
-  const configurationTouched = useAtomValue(CONFIGURATION_TOUCHED_REDUCER_ATOM);
-  const userConfiguration = useAtomValue(CONFIGURATION_USER_REDUCER_ATOM);
-  const specifiedStyle = createSpecifiedStyleIfSpecifiedAndTouched(
-    userConfiguration,
-    configurationTouched,
-    url,
-  );
-
   return (
-    <Accordion
-      bsPrefix="ucp-accordion ui-element"
-      className={`sword-checkbox  ${(spec.style || {}).className} ${specifiedStyle}`}
-      onMouseEnter={() => {
-        if (isEnabled) {
-          setShowPopover(true);
-          setStatusBarMessage(statusBarMessage);
-        }
-      }}
-      onMouseLeave={() => {
-        setShowPopover(false);
-        setStatusBarMessage(undefined);
-      }}
-      ref={ref}
-      style={(spec.style || {}).css}
+    <UCP2Frame
+      spec={spec}
+      className="sword-checkbox"
+      headerClassName="sword-checkbox d-flex align-items-center"
+      enabled={value.enabled}
+      onEnable={(checked) => write({ ...value, enabled: checked })}
+      disabled={isDisabled}
+      hoverHints={isEnabled}
+      statusBarMessage={statusBarMessage}
     >
-      <ConfigPopover show={showPopover} url={url} theRef={ref} />
-      <Accordion.Header
-        bsPrefix="ucp-accordion-header ucp-accordion-header-left-button"
-        as="div"
+      <p>{text}</p>
+      <div
+        onMouseEnter={() => {
+          setStatusBarMessage(statusBarMessage);
+        }}
+        onMouseLeave={() => {
+          setStatusBarMessage(undefined);
+        }}
       >
-        {headerElement}
-      </Accordion.Header>
-      <Accordion.Body>
-        <p>{text}</p>
-        <div
-          onMouseEnter={() => {
-            setStatusBarMessage(statusBarMessage);
-          }}
-          onMouseLeave={() => {
-            setStatusBarMessage(undefined);
-          }}
-        >
-          <RadioGroup
-            variant="sword"
-            name={url}
-            label={header}
-            className={isDisabled ? 'disabled' : ''}
-            value={value.choice}
-            options={options}
-            onSelect={onClickRadio}
-            onReselect={onClickRadio}
-            disabled={isDisabled || !value.enabled}
-          />
-        </div>
-      </Accordion.Body>
-    </Accordion>
+        <RadioGroup
+          variant="sword"
+          name={url}
+          label={header}
+          className={isDisabled ? 'disabled' : ''}
+          value={value.choice}
+          options={options}
+          onSelect={onClickRadio}
+          onReselect={onClickRadio}
+          disabled={isDisabled || !value.enabled}
+        />
+      </div>
+    </UCP2Frame>
   );
 }
 

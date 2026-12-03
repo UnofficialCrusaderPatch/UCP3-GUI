@@ -135,6 +135,10 @@ function CreateUCP2SliderChoice(args: {
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const [localValue, setLocalValue] = useAtom(localValueAtom);
 
+    const commitRange = () => {
+      if (localValue !== v) saveSlider(choice.name, localValue / factor);
+    };
+
     const slot = (state: { active: boolean; disabled: boolean }) => {
       const rowDisabled = state.disabled || !state.active;
       return (
@@ -150,9 +154,11 @@ function CreateUCP2SliderChoice(args: {
                 min={choice.min * factor}
                 max={choice.max * factor}
                 step={choice.step * factor}
-                id={`${url}-slider`}
+                id={`${url}-slider-${choice.name}`}
                 value={localValue}
-                onMouseUp={() => saveSlider(choice.name, localValue / factor)}
+                onMouseUp={commitRange}
+                onKeyUp={commitRange}
+                onTouchEnd={commitRange}
                 onChange={(event) => {
                   const rawValue = parseFloat(event.target.value);
                   setLocalValue(rawValue);
@@ -172,7 +178,7 @@ function CreateUCP2SliderChoice(args: {
                 min={choice.min as number}
                 max={choice.max as number}
                 step={choice.step}
-                id={`${url}-input`}
+                id={`${url}-input-${choice.name}`}
                 // Tooltip stuff
                 data-bs-toggle="tooltip"
                 data-bs-placement="top"

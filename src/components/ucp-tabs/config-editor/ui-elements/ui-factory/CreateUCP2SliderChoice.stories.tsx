@@ -155,6 +155,35 @@ export const ActiveFirst: Story = {
     await expect(radios[0]).toBeChecked();
     await expect(disabledStates(ranges)).toEqual([false, true]);
     await expect(disabledStates(numbers)).toEqual([false, true]);
+    await expect(
+      [...ranges, ...numbers].map((input) => [
+        input.id,
+        input.min,
+        input.max,
+        input.title,
+      ]),
+    ).toEqual([
+      [`${URL}-slider-absolute`, '0', '250', ''],
+      [`${URL}-slider-relative`, '0', '30', ''],
+      [`${URL}-input-absolute`, '0', '250', `key: ${URL}`],
+      [`${URL}-input-relative`, '0', '3', `key: ${URL}`],
+    ]);
+    const row = ranges[0].closest('.row')!.parentElement!;
+    await expect(row.getAttribute('style')).toBe(
+      'margin-left: 0px; margin-bottom: 0px;',
+    );
+    await expect(markupOutline(row)).toEqual([
+      'div.col',
+      '  div.row',
+      '    div.col-auto',
+      '      label.form-label',
+      '    div.col-7',
+      '      input.ucp-slider',
+      '    div.col-1',
+      '      label.form-label',
+      '    div.col-2',
+      '      input.text-light.fs-7.lh-1.text-end.form-control',
+    ]);
     fireEvent.change(ranges[0], { target: { value: '7' } });
     await expect(storedSetting(loaded.store, URL).touched).toBeUndefined();
     fireEvent.mouseUp(ranges[0]);
@@ -202,6 +231,15 @@ export const StepScaling: Story = {
       (storedSetting(loaded.store, URL).user as ReturnType<typeof enabled>)
         .choices.relative.slider,
     ).toBe(1.5);
+    fireEvent.change(numbers[1], { target: { value: '1.55' } });
+    const value = enabled({
+      choice: 'relative',
+      choices: { absolute: { slider: 5 }, relative: { slider: 1.55 } },
+    });
+    await expect(storedSetting(loaded.store, URL)).toMatchObject({
+      user: value,
+      full: value,
+    });
   },
 };
 
@@ -281,19 +319,56 @@ export const ResetRestoresDefault: Story = {
   },
 };
 
-/** Known bug: the range saves only on mouse-up; keyboard and touch changes are lost. */
-export const KnownBugRangeKeyboardNotSaved: Story = {
-  tags: ['known-bug'],
+export const RangeKeyAndTouchCommit: Story = {
   parameters: { configuration: saved() },
   play: async ({ canvasElement, loaded }) => {
     const [range] = controls(canvasElement).ranges;
-    fireEvent.keyDown(range, { key: 'ArrowRight' });
-    fireEvent.change(range, { target: { value: '6' } });
-    fireEvent.keyUp(range, { key: 'ArrowRight' });
+    const commits = async (event: 'keyUp' | 'touchEnd', slider: number) => {
+      const before = storedSetting(loaded.store, URL).user;
+      fireEvent.change(range, { target: { value: String(slider) } });
+      await expect(storedSetting(loaded.store, URL).user).toBe(before);
+      fireEvent[event](range, { key: 'ArrowRight' });
+      const value = enabled({
+        choices: { absolute: { slider }, relative: { slider: 0.3 } },
+      });
+      await expect(storedSetting(loaded.store, URL)).toMatchObject({
+        user: value,
+        full: value,
+        touched: true,
+      });
+    };
+    await commits('keyUp', 6);
+    await commits('touchEnd', 8);
+  },
+};
+
+const STEP_03 = {
+  ...SPEC,
+  contents: {
+    ...SPEC.contents,
+    choices: (SPEC.contents as { choices: object[] }).choices.map(
+      (choice, index) => (index === 1 ? { ...choice, step: 0.3 } : choice),
+    ),
+  },
+} as Spec;
+export const IdleRangeWritesNothing: Story = {
+  args: { spec: STEP_03 },
+  parameters: {
+    configuration: saved({
+      choice: 'relative',
+      choices: { absolute: { slider: 5 }, relative: { slider: 0.9 } },
+    }),
+  },
+  play: async ({ canvasElement, loaded }) => {
+    const range = controls(canvasElement).ranges[1];
+    fireEvent.mouseUp(range);
+    fireEvent.keyUp(range, { key: 'Tab' });
     fireEvent.touchEnd(range);
-    await expect(range).toHaveValue('6');
     await expect(storedSetting(loaded.store, URL)).toMatchObject({
-      user: enabled(),
+      user: enabled({
+        choice: 'relative',
+        choices: { absolute: { slider: 5 }, relative: { slider: 0.9 } },
+      }),
       touched: undefined,
     });
   },

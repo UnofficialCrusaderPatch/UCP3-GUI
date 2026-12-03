@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fireEvent, userEvent, within } from 'storybook/test';
+import { expect, fireEvent, userEvent, waitFor, within } from 'storybook/test';
 import CreateUCP2SliderChoice from './CreateUCP2SliderChoice';
 import { UCP2SliderChoiceDisplayConfigElement } from '../../../../../config/ucp/common';
 import { getConfigDefaults } from '../../../../../config/ucp/extension-util';
@@ -146,33 +146,43 @@ export const RTL: Story = {
   },
 };
 
-/**
- * Known bug: the radios are named after the choice key, not the setting, so
- * arrow keys do not move the choice and equal keys of two settings form one
- * group.
- */
-export const KnownBugNoArrowKeys: Story = {
-  tags: ['known-bug'],
+export const ArrowKeys: Story = {
   parameters: { configuration: saved() },
-  play: async ({ canvasElement }) => {
-    await expect(
-      controls(canvasElement).radios.map((input) => input.name),
-    ).toEqual(['absolute', 'relative']);
+  play: async ({ canvasElement, loaded }) => {
+    const { radios } = controls(canvasElement);
+    await expect(radios.map((input) => input.name)).toEqual([URL, URL]);
+    radios[0].focus();
+    await userEvent.keyboard('{ArrowDown}');
+    await expect(radios[1]).toBeChecked();
+    await expect(storedSetting(loaded.store, URL).user).toEqual(
+      enabled({ choice: 'relative' }),
+    );
   },
 };
 
-/** Known bug: a typed number overwrites the default, so Reset cannot restore it. */
-export const KnownBugDefaultOverwritten: Story = {
-  tags: ['known-bug'],
+export const ResetRestoresDefault: Story = {
   parameters: { configuration: { defined: { [URL]: enabled() } } },
   play: async ({ canvasElement, loaded }) => {
     fireEvent.change(controls(canvasElement).numbers[0], {
       target: { value: '9' },
     });
-    await expect(
-      (storedSetting(loaded.store, URL).defined as ReturnType<typeof enabled>)
-        .choices.absolute.slider,
-    ).toBe(9);
+    let stored = storedSetting(loaded.store, URL);
+    await expect(stored.user).toEqual(
+      enabled({
+        choices: { absolute: { slider: 9 }, relative: { slider: 0.3 } },
+      }),
+    );
+    await expect(stored.defined).toEqual(enabled());
+    await userEvent.hover(canvasElement.querySelector('.ucp-accordion')!);
+    await userEvent.click(
+      await within(canvasElement).findByRole('button', { name: 'Reset' }),
+    );
+    stored = storedSetting(loaded.store, URL);
+    await expect(stored.user).toBeUndefined();
+    await expect(stored.full).toEqual(enabled());
+    await waitFor(() =>
+      expect(controls(canvasElement).numbers[0]).toHaveValue(5),
+    );
   },
 };
 

@@ -91,16 +91,15 @@ export const Checkboxes: Story = {
   },
 };
 
-/** Known bug: the console and security checkboxes have no accessible name. */
-export const KnownBugUnnamedCheckboxes: Story = {
-  tags: ['known-bug'],
+/** Each option's checkbox is named by its caption. */
+export const NamedCheckboxes: Story = {
   play: async ({ canvasElement }) => {
     const box = (text: string) =>
       within(optionRow(canvasElement, text)).getByRole('checkbox');
-    await expect(box('Show Console')).not.toHaveAccessibleName();
-    await expect(box('Disable Security')).not.toHaveAccessibleName();
-    await expect(box('Allow Multiple Games')).toHaveAccessibleName(
-      'Allow Multiple Games',
+    await Promise.all(
+      ['Show Console', 'Disable Security', 'Allow Multiple Games'].map((text) =>
+        expect(box(text)).toHaveAccessibleName(text),
+      ),
     );
   },
 };

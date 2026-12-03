@@ -4,6 +4,7 @@ import { Extension } from '../../../../../config/ucp/common';
 import { createExtensionID } from '../../../../../function/global/constants/extension-id';
 import { REMOVE_OLD_VERSIONS_WARN_ATOM } from '../../../../../function/gui-settings/settings';
 import { useMessage } from '../../../../general/message';
+import Checkbox from '../../../../general/checkbox';
 import { showModalOkCancel } from '../../../../modals/modal-ok-cancel';
 import '../../../common/discovery/discovery.css';
 
@@ -12,15 +13,14 @@ function DontWarnAgain() {
   const localize = useMessage();
   const id = useId();
   return (
-    <label className="discovery-sword discovery-option" htmlFor={id}>
-      <input
-        id={id}
-        type="checkbox"
-        checked={!warn}
-        onChange={(event) => setWarn(!event.target.checked)}
-      />
-      <span>{localize('store.removeOldVersions.dontWarn')}</span>
-    </label>
+    <Checkbox
+      variant="caption"
+      className="discovery-sword discovery-option"
+      id={id}
+      label={localize('store.removeOldVersions.dontWarn')}
+      checked={!warn}
+      onChange={(dontWarn) => setWarn(!dontWarn)}
+    />
   );
 }
 

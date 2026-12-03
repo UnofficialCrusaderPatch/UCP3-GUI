@@ -5,6 +5,7 @@ import { CONTENT_INTERFACE_STATE_ATOM } from './state/atoms';
 import { UninstallButton } from './buttons/uninstall-button';
 import { REMOVE_OLD_VERSIONS_ATOM } from '../../../function/gui-settings/settings';
 import { useMessage } from '../../general/message';
+import Checkbox from '../../general/checkbox';
 import '../common/discovery/discovery.css';
 
 // eslint-disable-next-line import/prefer-default-export
@@ -19,15 +20,14 @@ export function ContentManagerToolbar() {
 
   return (
     <div className="extension-manager-control__box__buttons">
-      <label className="discovery-sword discovery-option" htmlFor={id}>
-        <input
-          type="checkbox"
-          checked={removeOld}
-          id={id}
-          onChange={(event) => setRemoveOld(event.target.checked)}
-        />
-        <span>{localize('store.toolbar.removeOldVersions')}</span>
-      </label>
+      <Checkbox
+        variant="caption"
+        className="discovery-sword discovery-option"
+        id={id}
+        label={localize('store.toolbar.removeOldVersions')}
+        checked={removeOld}
+        onChange={setRemoveOld}
+      />
       <div className="extension-manager-control__box__buttons--apply-button">
         {containsInstalled ? <UninstallButton /> : <InstallButton />}
       </div>

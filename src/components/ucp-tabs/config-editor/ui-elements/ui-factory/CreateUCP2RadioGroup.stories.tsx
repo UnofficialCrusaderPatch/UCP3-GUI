@@ -3,7 +3,11 @@ import { expect, userEvent, within } from 'storybook/test';
 import CreateUCP2RadioGroup from './CreateUCP2RadioGroup';
 import { UCP2RadioGroupDisplayConfigElement } from '../../../../../config/ucp/common';
 import { getConfigDefaults } from '../../../../../config/ucp/extension-util';
-import { storedSetting, ucp2Option } from '../../../../../testing/stories';
+import {
+  storedSetting,
+  ucp2Option,
+  checkboxMarkup,
+} from '../../../../../testing/stories';
 
 type Spec = UCP2RadioGroupDisplayConfigElement;
 const TARGET = ucp2Option<Spec>('ucp.ai_attacktarget');
@@ -54,9 +58,11 @@ export const EnableOff: Story = {
     const inputs = radios(canvasElement);
     await expect(inputs.some((input) => input.checked)).toBe(false);
     await expect(inputs.every((input) => input.disabled)).toBe(true);
-    await userEvent.click(
-      canvas.getByRole('checkbox', { name: TARGET.header }),
+    const header = canvas.getByRole('checkbox', { name: TARGET.header });
+    await expect(checkboxMarkup(header)).toBe(
+      `div.sword-checkbox > input#${TARGET.url}-header.me-2 + label.fs-6[for]`,
     );
+    await userEvent.click(header);
     await expect(storedSetting(loaded.store, TARGET.url)).toMatchObject({
       user: { enabled: true, choice: '' },
       full: { enabled: true, choice: '' },

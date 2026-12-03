@@ -5,6 +5,7 @@ import { confirmUninstall } from './uninstall-review';
 import { Extension } from '../../../../../config/ucp/common';
 import { UninstallPlan } from '../../../../../function/extensions/dependency-management/uninstall';
 import {
+  checkboxMarkup,
   storyIsDefaultStore,
   modalClosed,
 } from '../../../../../testing/stories';
@@ -45,6 +46,9 @@ async function review() {
 export const KeepsDependencies: Story = {
   play: async () => {
     const { result, dialog, box } = await review();
+    await expect(checkboxMarkup(box)).toBe(
+      `label.discovery-sword[for] > input#${box.id} + span`,
+    );
     await expect(box).not.toBeChecked();
     await expect(dialog.queryByText(/AI Library/)).toBeNull();
     await userEvent.click(dialog.getByRole('button', { name: 'Uninstall' }));

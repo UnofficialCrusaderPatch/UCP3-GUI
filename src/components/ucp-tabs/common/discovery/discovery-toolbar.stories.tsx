@@ -3,6 +3,7 @@ import { expect, fn, screen, userEvent, within } from 'storybook/test';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { DiscoveryFilterButton, DiscoverySearch } from './discovery-toolbar';
 import { EMPTY_DISCOVERY_FILTER } from '../../../../function/content/discovery/search';
+import { checkboxMarkup } from '../../../../testing/stories';
 
 const meta = {
   title: 'Radio/Discovery tag filter',
@@ -83,7 +84,14 @@ export const Checkboxes: Story = {
   },
   play: async ({ args, canvasElement }) => {
     await openModeGroup(canvasElement);
+    const { id } = screen.getByRole('dialog');
     const popup = within(screen.getByRole('dialog'));
+    await expect(checkboxMarkup(popup.getByLabelText('Map'))).toBe(
+      `label.discovery-sword[for] > input#${id}-tag-map + span`,
+    );
+    await expect(checkboxMarkup(popup.getByLabelText('Exclude modules'))).toBe(
+      `label.discovery-sword[for] > input#${id}-modules + span`,
+    );
     await expect(popup.getByLabelText('AI')).toBeChecked();
     await userEvent.click(popup.getByLabelText('Map'));
     await expect(args.onChange).toHaveBeenLastCalledWith({
@@ -115,6 +123,14 @@ export const WholeWords: Story = {
     const box = await within(canvasElement).findByRole('checkbox', {
       name: 'Whole words',
     });
+    const search = within(canvasElement).getByRole('searchbox');
+    await expect(checkboxMarkup(box)).toBe(
+      `label.discovery-sword.discovery-option[for] > input#${search.id.replace(/-search$/, '-words')} + span`,
+    );
+    await expect(box.parentElement).toHaveAttribute(
+      'title',
+      'Match whole words only; ignore partial words and typing mistakes',
+    );
     await expect(box).not.toBeChecked();
     await userEvent.click(box);
     await expect(args.onChange).toHaveBeenCalledOnce();

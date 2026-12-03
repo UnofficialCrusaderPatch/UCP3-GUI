@@ -233,6 +233,7 @@ export default function Launch() {
                   </h5>
                   <input
                     type="checkbox"
+                    aria-label={localize('launch.options.console.show')}
                     checked={consoleShow}
                     onChange={() => setConsoleShow(!consoleShow)}
                   />
@@ -255,6 +256,7 @@ export default function Launch() {
                   </h5>
                   <input
                     type="checkbox"
+                    aria-label={localize('launch.options.disable.security')}
                     checked={noSecurity}
                     onChange={() => setNoSecurity(!noSecurity)}
                   />

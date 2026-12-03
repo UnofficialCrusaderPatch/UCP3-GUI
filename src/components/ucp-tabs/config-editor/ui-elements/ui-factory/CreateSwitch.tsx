@@ -1,5 +1,4 @@
 import 'components/ucp-tabs/config-editor/ui-elements/ui-factory/specified/specified.css';
-import { Form } from 'react-bootstrap';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { useState, useRef } from 'react';
 import { SwitchDisplayConfigElement } from '../../../../../config/ucp/common';
@@ -23,6 +22,7 @@ import {
 } from '../../../../../function/configuration/derived-state';
 import Logger from '../../../../../util/scripts/logging';
 import { createSpecifiedStyleIfSpecifiedAndTouched } from './specified/SpecifiedStyle';
+import Checkbox from '../../../../general/checkbox';
 
 const LOGGER = new Logger('CreateSwitch.tsx');
 
@@ -123,25 +123,23 @@ function CreateSwitch(args: {
           level={configurationWarnings[url].level}
         />
       ) : null}
-      <Form.Switch
-        className="ps-0"
-        // Tooltip stuff
-        data-bs-toggle="tooltip"
-        data-bs-placement="top"
+      <Checkbox
+        variant="sword"
+        className="ps-0 form-check form-switch"
+        inputClassName="form-check-input"
+        labelClassName="form-check-label"
         title={fullToolTip}
-        // End of tooltip stuff
-        key={`${url}-switch`}
         label={text}
         id={`${url}-switch`}
         checked={value === undefined ? false : (value as boolean)}
-        onChange={(event) => {
+        onChange={(checked) => {
           setUserConfiguration({
             type: 'set-multiple',
-            value: Object.fromEntries([[url, event.target.checked]]),
+            value: Object.fromEntries([[url, checked]]),
           });
           setConfiguration({
             type: 'set-multiple',
-            value: Object.fromEntries([[url, event.target.checked]]),
+            value: Object.fromEntries([[url, checked]]),
           });
           setConfigurationTouched({
             type: 'set-multiple',

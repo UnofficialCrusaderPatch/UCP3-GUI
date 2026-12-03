@@ -3,7 +3,11 @@ import { expect, fireEvent, userEvent, waitFor, within } from 'storybook/test';
 import CreateUCP2SliderChoice from './CreateUCP2SliderChoice';
 import { UCP2SliderChoiceDisplayConfigElement } from '../../../../../config/ucp/common';
 import { getConfigDefaults } from '../../../../../config/ucp/extension-util';
-import { storedSetting, ucp2Option } from '../../../../../testing/stories';
+import {
+  storedSetting,
+  ucp2Option,
+  checkboxMarkup,
+} from '../../../../../testing/stories';
 
 type Spec = UCP2SliderChoiceDisplayConfigElement;
 const SPEC = ucp2Option<Spec>('ucp.ai_addattack');
@@ -59,7 +63,12 @@ export const Off: Story = {
 
 export const EnableToggle: Story = {
   play: async ({ canvasElement, loaded }) => {
-    const header = within(canvasElement).getByRole('checkbox');
+    const header = within(canvasElement).getByRole('checkbox', {
+      name: SPEC.header,
+    });
+    await expect(checkboxMarkup(header)).toBe(
+      `div.sword-checkbox.d-flex.align-items-center > input#${URL}-header.me-2 + label.fs-6[for]`,
+    );
     const write = async (on: boolean) => {
       await userEvent.click(header);
       const value = { ...(DEFINED[URL] as object), enabled: on };

@@ -31,6 +31,7 @@ import {
 } from '../../../../../function/configuration/derived-state';
 import { createSpecifiedStyleIfSpecifiedAndTouched } from './specified/SpecifiedStyle';
 import RadioGroup from '../../../../general/radio-group';
+import Checkbox from '../../../../general/checkbox';
 
 const LOGGER = new Logger('CreateUCP2SliderChoice.tsx');
 
@@ -146,24 +147,19 @@ function CreateUCP2SliderChoice(args: {
   let headerElement = <></>;
   if (hasHeader) {
     headerElement = (
-      <div className="sword-checkbox d-flex align-items-center">
-        <input
-          type="checkbox"
-          className="me-2"
-          id={`${url}-header`}
-          key={`${url}-header`}
-          checked={
-            value.enabled === undefined ? false : (value.enabled as boolean)
-          }
-          onChange={(event) =>
-            save({ ...value, enabled: event.target.checked })
-          }
-          disabled={isDisabled}
-        />
-        <label className="fs-6" htmlFor={`${url}-header`}>
-          {header}
-        </label>
-      </div>
+      <Checkbox
+        variant="sword"
+        className="sword-checkbox d-flex align-items-center"
+        inputClassName="me-2"
+        labelClassName="fs-6"
+        id={`${url}-header`}
+        label={header}
+        checked={
+          value.enabled === undefined ? false : (value.enabled as boolean)
+        }
+        onChange={(checked) => save({ ...value, enabled: checked })}
+        disabled={isDisabled}
+      />
     );
   }
 

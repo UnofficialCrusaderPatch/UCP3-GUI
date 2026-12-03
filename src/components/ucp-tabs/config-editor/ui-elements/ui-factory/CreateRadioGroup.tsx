@@ -1,6 +1,6 @@
 import 'components/ucp-tabs/config-editor/ui-elements/ui-factory/specified/specified.css';
 
-import { useAtom, useAtomValue, useSetAtom } from 'jotai';
+import { useAtomValue, useSetAtom } from 'jotai';
 import { Form } from 'react-bootstrap';
 import { useState, useRef, useContext } from 'react';
 import ConfigTableCellContext from './ConfigTableCellContext';
@@ -27,6 +27,7 @@ import {
 } from '../../../../../function/configuration/derived-state';
 import Logger from '../../../../../util/scripts/logging';
 import { createSpecifiedStyleIfSpecifiedAndTouched } from './specified/SpecifiedStyle';
+import useConfigurationWrite from './useConfigurationWrite';
 import RadioGroup, { RadioOption } from '../../../../general/radio-group';
 
 const LOGGER = new Logger('CreateRadioGroup.tsx');
@@ -36,13 +37,7 @@ function CreateRadioGroup(args: {
   disabled: boolean;
   className: string;
 }) {
-  const [configuration, setConfiguration] = useAtom(
-    CONFIGURATION_FULL_REDUCER_ATOM,
-  );
-  const setUserConfiguration = useSetAtom(CONFIGURATION_USER_REDUCER_ATOM);
-  const setConfigurationTouched = useSetAtom(
-    CONFIGURATION_TOUCHED_REDUCER_ATOM,
-  );
+  const configuration = useAtomValue(CONFIGURATION_FULL_REDUCER_ATOM);
   const configurationDefaults = useAtomValue(
     CONFIGURATION_DEFAULTS_REDUCER_ATOM,
   );
@@ -55,6 +50,7 @@ function CreateRadioGroup(args: {
   const tableCell = useContext(ConfigTableCellContext);
   const warnings = useAtomValue(CONFIGURATION_WARNINGS_REDUCER_ATOM);
   const { url, text, enabled } = spec;
+  const write = useConfigurationWrite(url);
   const { contents } = spec;
   const { choices } = contents as ChoiceContents;
   let { [url]: value } = configuration;
@@ -111,18 +107,7 @@ function CreateRadioGroup(args: {
 
   // eslint-disable-next-line func-style
   const onRadioClick = (newValue: string) => {
-    setUserConfiguration({
-      type: 'set-multiple',
-      value: Object.fromEntries([[url, newValue]]),
-    });
-    setConfiguration({
-      type: 'set-multiple',
-      value: Object.fromEntries([[url, newValue]]),
-    });
-    setConfigurationTouched({
-      type: 'set-multiple',
-      value: Object.fromEntries([[url, true]]),
-    });
+    write(newValue);
   };
 
   const columns = tableCell?.choices || choices;

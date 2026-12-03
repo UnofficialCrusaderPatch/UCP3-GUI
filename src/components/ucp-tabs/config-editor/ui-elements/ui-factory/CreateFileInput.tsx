@@ -39,6 +39,7 @@ import {
 } from '../../../../../function/configuration/derived-state';
 import { ACTIVE_EXTENSIONS_FULL_ATOM } from '../../../../../function/extensions/state/focus';
 import { createSpecifiedStyleIfSpecifiedAndTouched } from './specified/SpecifiedStyle';
+import useConfigurationWrite from './useConfigurationWrite';
 
 const LOGGER = new Logger('CreateFileInput.tsx');
 
@@ -63,15 +64,9 @@ function CreateFileInput(args: {
   disabled: boolean;
   className: string;
 }) {
-  const [configuration, setConfiguration] = useAtom(
-    CONFIGURATION_FULL_REDUCER_ATOM,
-  );
-  const setUserConfiguration = useSetAtom(CONFIGURATION_USER_REDUCER_ATOM);
+  const configuration = useAtomValue(CONFIGURATION_FULL_REDUCER_ATOM);
   const configurationWarnings = useAtomValue(
     CONFIGURATION_WARNINGS_REDUCER_ATOM,
-  );
-  const setConfigurationTouched = useSetAtom(
-    CONFIGURATION_TOUCHED_REDUCER_ATOM,
   );
   const configurationDefaults = useAtomValue(
     CONFIGURATION_DEFAULTS_REDUCER_ATOM,
@@ -83,6 +78,7 @@ function CreateFileInput(args: {
 
   const { spec, disabled, className } = args;
   const { url, text, tooltip, enabled, contents } = spec;
+  const write = useConfigurationWrite(url);
   const { filter, generalizeExtensionPaths } = contents as FileInputContents;
   let { [url]: value } = configuration;
   const { [url]: defaultValue } = configurationDefaults;
@@ -197,18 +193,7 @@ function CreateFileInput(args: {
     LOGGER.msg(finalPath).debug();
 
     setTheValue(finalPath);
-    setUserConfiguration({
-      type: 'set-multiple',
-      value: Object.fromEntries([[url, finalPath]]),
-    });
-    setConfiguration({
-      type: 'set-multiple',
-      value: Object.fromEntries([[url, finalPath]]),
-    });
-    setConfigurationTouched({
-      type: 'set-multiple',
-      value: Object.fromEntries([[url, true]]),
-    });
+    write(finalPath);
   };
 
   const [showPopover, setShowPopover] = useState(false);

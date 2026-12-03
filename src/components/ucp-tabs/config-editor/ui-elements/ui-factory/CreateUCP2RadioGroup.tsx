@@ -1,6 +1,6 @@
 import 'components/ucp-tabs/config-editor/ui-elements/ui-factory/specified/specified.css';
 import { Accordion } from 'react-bootstrap';
-import { useAtom, useAtomValue, useSetAtom } from 'jotai';
+import { useAtomValue, useSetAtom } from 'jotai';
 import { useState, useRef } from 'react';
 import {
   ChoiceContents,
@@ -23,6 +23,7 @@ import {
   CONFIGURATION_SUGGESTIONS_REDUCER_ATOM,
 } from '../../../../../function/configuration/derived-state';
 import { createSpecifiedStyleIfSpecifiedAndTouched } from './specified/SpecifiedStyle';
+import useConfigurationWrite from './useConfigurationWrite';
 import RadioGroup from '../../../../general/radio-group';
 import Checkbox from '../../../../general/checkbox';
 
@@ -33,13 +34,7 @@ function CreateUCP2RadioGroup(args: {
   disabled: boolean;
   className: string;
 }) {
-  const [configuration, setConfiguration] = useAtom(
-    CONFIGURATION_FULL_REDUCER_ATOM,
-  );
-  const setUserConfiguration = useSetAtom(CONFIGURATION_USER_REDUCER_ATOM);
-  const setConfigurationTouched = useSetAtom(
-    CONFIGURATION_TOUCHED_REDUCER_ATOM,
-  );
+  const configuration = useAtomValue(CONFIGURATION_FULL_REDUCER_ATOM);
   const configurationDefaults = useAtomValue(
     CONFIGURATION_DEFAULTS_REDUCER_ATOM,
   );
@@ -50,6 +45,7 @@ function CreateUCP2RadioGroup(args: {
 
   const { spec, disabled } = args;
   const { url, text, enabled, header } = spec;
+  const write = useConfigurationWrite(url);
   const { contents } = spec;
   const { choices } = contents as ChoiceContents;
   let { [url]: value } = configuration as {
@@ -111,22 +107,7 @@ function CreateUCP2RadioGroup(args: {
           value.enabled === undefined ? false : (value.enabled as boolean)
         }
         onChange={(checked) => {
-          setUserConfiguration({
-            type: 'set-multiple',
-            value: Object.fromEntries([
-              [url, { ...value, ...{ enabled: checked } }],
-            ]),
-          });
-          setConfiguration({
-            type: 'set-multiple',
-            value: Object.fromEntries([
-              [url, { ...value, ...{ enabled: checked } }],
-            ]),
-          });
-          setConfigurationTouched({
-            type: 'set-multiple',
-            value: Object.fromEntries([[url, true]]),
-          });
+          write({ ...value, ...{ enabled: checked } });
         }}
         disabled={isDisabled}
       />
@@ -137,18 +118,7 @@ function CreateUCP2RadioGroup(args: {
   const ref = useRef(null);
 
   const onRadioClick = (newValue: string) => {
-    setUserConfiguration({
-      type: 'set-multiple',
-      value: Object.fromEntries([[url, { ...value, ...{ choice: newValue } }]]),
-    });
-    setConfiguration({
-      type: 'set-multiple',
-      value: Object.fromEntries([[url, { ...value, ...{ choice: newValue } }]]),
-    });
-    setConfigurationTouched({
-      type: 'set-multiple',
-      value: Object.fromEntries([[url, true]]),
-    });
+    write({ ...value, ...{ choice: newValue } });
   };
 
   const configurationTouched = useAtomValue(CONFIGURATION_TOUCHED_REDUCER_ATOM);

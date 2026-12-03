@@ -183,6 +183,29 @@ export function planUninstall(
   return plan;
 }
 
+/** `state` without the installed package `id`; throws when the active set no longer resolves. */
+export function stateWithoutExtension(
+  state: ExtensionsState,
+  id: string,
+): ExtensionsState {
+  const extensions = state.extensions.filter(
+    (ext) => createExtensionID(ext) !== id,
+  );
+  const tree = treeForState(state)(extensions);
+  const solution = tree.extensionDependenciesForExtensions(
+    state.activeExtensions,
+  );
+  if (solution.status !== 'OK') throw Error(solution.message);
+  return {
+    ...state,
+    extensions,
+    installedExtensions: state.installedExtensions.filter(
+      (ext) => createExtensionID(ext) !== id,
+    ),
+    tree,
+  };
+}
+
 /**
  * Extension IDs a saved profile refers to, for deciding whether it must be saved
  * before `ids` are deleted. A profile without a full load order list (its

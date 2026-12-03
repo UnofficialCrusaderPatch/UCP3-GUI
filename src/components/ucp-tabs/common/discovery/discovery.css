@@ -22,8 +22,9 @@
   color: #21170c;
   font: inherit;
 }
-.discovery-whole-words {
+.discovery-option {
   flex: 0 0 auto;
+  align-self: center;
   font-size: 0.8rem;
   white-space: nowrap;
 }
@@ -65,22 +66,8 @@
   height: 1px;
 }
 .discovery-sword span {
-  display: flex;
-  align-items: center;
-  gap: 6px;
   min-height: 30px;
   overflow-wrap: anywhere;
-}
-.discovery-sword span::before {
-  content: '';
-  flex: 0 0 19px;
-  width: 19px;
-  height: 19px;
-  background: url('/src/assets/ucp3/checkbox_empty.png') center/contain
-    no-repeat;
-}
-.discovery-sword input:checked + span::before {
-  background-image: url('/src/assets/ucp3/checkbox_full.png');
 }
 .discovery-sword input:focus-visible + span,
 .discovery-toolbar :focus-visible,
@@ -169,8 +156,12 @@
   min-height: 0;
   overflow: auto;
 }
+/* As tall as .discovery-toolbar (32px input and 0.25rem above and below),
+   with its items centred, so both bottom rows share one vertical centre. */
 .discovery-store-details > :last-child {
   flex-shrink: 0;
+  min-height: calc(32px + 0.5rem);
+  align-items: center;
 }
 .discovery-selection-label {
   font-size: 0.85rem;

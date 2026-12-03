@@ -45,7 +45,7 @@ export function DiscoverySearch({
         />
       </label>
       <label
-        className="discovery-sword discovery-whole-words"
+        className="discovery-sword discovery-option"
         title={localize('discovery.wholeWords.help')}
         htmlFor={`${id}-words`}
       >

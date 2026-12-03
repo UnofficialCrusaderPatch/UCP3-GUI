@@ -12,7 +12,30 @@ mod run_program;
 mod utils;
 mod zip_support;
 
+/// Without `/D`, the updater's NSIS setup installs into the folder stored in the registry.
+fn update_installer_args() -> Result<Vec<String>, String> {
+    if !cfg!(target_os = "windows") {
+        return Ok(Vec::new());
+    }
+    let exe = std::env::current_exe().map_err(|error| error.to_string())?;
+    let dir = exe.parent().ok_or("the executable path has no folder")?;
+    let dir = dir.to_str().ok_or("the folder path is not valid Unicode")?;
+    // NSIS requires /D last and unquoted.
+    Ok(vec![format!("/D={dir}")])
+}
+
 fn main() {
+    let mut context = tauri::generate_context!();
+    let update_installer_args = update_installer_args();
+    let updater_config = &mut context.config_mut().tauri.updater;
+    match &update_installer_args {
+        Ok(args) => updater_config
+            .windows
+            .installer_args
+            .extend_from_slice(args),
+        Err(_) => updater_config.active = false,
+    }
+
     let tauri_app = tauri::Builder::default()
         .plugin(logging::init()) // logging is loaded first, currently using INFO until set by config
         .plugin(gui_config::init())
@@ -28,8 +51,12 @@ fn main() {
             file_support::read_file_bytes,
             file_support::open_extension_path
         ])
-        .build(tauri::generate_context!())
+        .build(context)
         .expect("error while running tauri application");
+
+    if let Err(error) = update_installer_args {
+        log::error!("GUI self-update is off, the install folder is unknown: {error}");
+    }
 
     tauri_app.run(|_app_handle, _event| {});
 }

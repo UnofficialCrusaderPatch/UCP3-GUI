@@ -1,7 +1,6 @@
 # ==== 1. Top bar: Title bar and the buttons along the top of the window ====
 
 # -- Top bar / Window controls (title bar, top right) --
-title: "Welcome to Unofficial Crusader Patch 3"
 titlebar.alt.close: "Close"
 titlebar.alt.icon: "Icon"
 titlebar.alt.maximize: "Maximize"
@@ -9,7 +8,6 @@ titlebar.alt.minimize: "Minimize"
 titlebar.alt.restore: "Restore"
 
 # -- Top bar / Language selector (language button in the top bar) --
-language.selection: "Language Selection"
 select.language: "Select the language for the GUI:"
 
 # -- Top bar / Reload (reload button in the top bar) --
@@ -38,10 +36,8 @@ credits.title: "Credits & License"
 overview.title: "Overview"
 
 # -- Overview / Game folder (folder picker and recent folders) --
-old.folders: "Use one of the recently used folders:"
 old.folders.remove: "Remove from recent folders"
 overview.folder.invalid: "Cannot install. Select a valid game folder"
-overview.folder.version: "Framework version in this folder:"
 overview.wrong.folder: "Not a game folder"
 select.folder: "Browse to a Stronghold Crusader installation folder to get started:"
 
@@ -77,33 +73,22 @@ overview.framework.update.idle: "Check for updates for the modding framework"
 overview.framework.update.uptodate: "Modding framework is already the latest version"
 overview.install.failed.unknown.reason: "Download and/or installation failed.\nYou can try downloading the modding framework zip file manually from here: {{url}} \n\nError was: {{error}}"
 overview.require.reload.text: "The installation process requires a reload, reload now?"
-overview.update.failed: "Failed!"
-overview.update.idle: "Install the latest framework version"
-overview.update.running: "Updating..."
 overview.update.success: "Updated!"
 overview.update.toast.title: "Framework Update"
 overview.zip.failed: "Failed!"
 overview.zip.idle: "Install modding framework to folder from Zip"
-overview.zip.running: "Processing..."
 overview.zip.success: "Extracted!"
 overview.zip.toast.title: "ZIP Installation"
 ucp.download.cancelled: "User cancelled the download."
 ucp.download.download: "Downloading new framework version."
 ucp.download.downloaded: "Downloaded new framework version: {{version}}. Saving to game folder."
-ucp.download.failed: "Failed to download the new framework version: {{error}}"
 ucp.download.request: "Do you want to download the latest framework version?\n\n{{version}}"
 ucp.install.failed: "Failed to install framework: {{error}}"
 ucp.install.zip.remove.failed: "Failed to remove install zip. File remains, because: {{error}}"
 ucp.install.zip.remove.failed.title: "Could not remove file"
 ucp.installing: "Installing update to game folder"
-ucp.version.available: "Update is available!"
-ucp.version.check: "Check for latest framework version."
 ucp.version.not.available: "No updates available."
-ucp.version.yaml.load: "Checking current framework version."
 zip.extract: "Extracting zip-file."
-zip.extract.error: "Error while extracting zip content. Some files may remain. Error: {{error}}"
-zip.read: "Reading zip-file."
-zip.read.error: "Error while reading zip file: {{error}}"
 
 # -- Overview / Framework removal (uninstall button and its confirmations) --
 overview.uninstall.idle: "Uninstall modding framework from this folder"
@@ -114,24 +99,8 @@ overview.uninstall.toast.title: "Uninstall modding framework"
 overview.uninstall.tooltip: "Remove every trace of the modding framework in the game folder. NOTE: Deletes all extensions (modules AND plugins)!"
 
 # -- Overview / GUI updates (frontend update button and toasts) --
-gui.download.ask: "Do you want to download the latest frontend version?\n\n{{version}}"
-gui.download.done: "New version downloaded to: {{path}}"
-gui.download.failed: "Downloading newer version failed."
-gui.download.not: "Update canceled."
-gui.download.progress: "Downloading newer version..."
-gui.download.write: "Writing file..."
-gui.failed.version: "Unable to get latest version info..."
-gui.fetching.version: "Fetching latest version info..."
-gui.github.contact: "Contacting GitHub..."
-gui.github.failed: "Contacting GitHub failed!"
-gui.up.to.date: "Frontend is up to date!"
 gui.update.available.toast.body: "Restart the GUI to install it, or download it from the releases page."
 gui.update.available.toast.title: "GUI Update available!"
-overview.update.gui.failed: "Failed!"
-overview.update.gui.idle: "Check for frontend updates"
-overview.update.gui.running: "Updating..."
-overview.update.gui.success: "Updated!"
-overview.update.gui.toast.title: "Frontend update"
 
 # ==== 3. Content: Second tab: installed extensions, activation and order ====
 
@@ -169,8 +138,6 @@ extensions.conflict.value: "{{qualifier}} value: {{value}}"
 extensions.conflict.value.object: "<object>"
 
 # -- Content / Activation dialogs (dialogs when activating or deactivating) --
-extensions.activate.warning: "You will lose {{n}} customisations. Do you want to proceed?\n\nLosing customisations:\n{{losses}}"
-extensions.activate.warning.title: "Losing customisations"
 extensions.activated: "Activated extensions"
 extensions.activation.dependency.conflicts.error.message: "Could not activate extension due to missing extensions or dependency conflicts.\n\nLog:\n\n{{log}}"
 extensions.activation.dependency.conflicts.error.title: Could not activate extension
@@ -184,8 +151,6 @@ extensions.configuration.invalid.confirm: "Invalid extension configuration. The 
 extensions.deactivate.config.loss.warning.message: "Deactivating extensions {{extensions}} will lead you to lose your settings for the options below, proceed?\n\n{{entries}}`"
 extensions.deactivate.config.loss.warning.title: "Config loss warning"
 extensions.deactivate.dependencies.error.title: "Deactivating extension: Error in dependencies"
-extensions.deactivate.warning: "Deactivating extensions {{name}} will lead you to lose your settings for the options below, proceed?\n\n{{entries}}"
-extensions.deactivate.warning.title: "Warning"
 extensions.dependencies.missing.message: "Please be aware of the following missing dependencies:\n\n{{messages}}\n\nTry installing them by visiting the Store"
 extensions.dependencies.missing.title: "Error: missing dependencies"
 extensions.discovery.error.message: "These extensions were skipped because they contain errors or incompatibilities:\n\n{{errors}}"
@@ -217,36 +182,28 @@ extensions.pack.install.success: "The extension pack was installed."
 config.title: "Customisations"
 
 # -- Customisations / Toolbar (buttons above the options) --
-advanced.mode: "Advanced mode"
 config.tooltip.export: "Save the current configuration to a different file"
 config.tooltip.import: "Open a configuration from a file, overwriting your current configuration"
 config.tooltip.plugin: "Create a plugin from your current configuration"
 config.tooltip.reset: "Undo all manual customizations"
 
 # -- Customisations / Options (table of contents, search, option controls and creator qualifiers) --
-config.allow.override: "Allow user override"
 config.customize: "Customise"
 config.element.unsupported.type: "Element {{url}} not created because of unsupported type: {{type}}"
 config.file.inactive.extension.message: "The extension \"{{extension}}\" is not active. Activate it, otherwise running the game might fail."
 config.file.inactive.extension.title: "Extension not active"
-config.filter: "Showing: {{displayed}} out of {{all}}"
 config.general: "General"
 config.mode.creator: "Creator mode"
 config.option.change.parent: Can't change value because of a parent element
 config.option.change.required: "Can't change value because extension '{{lockedBy}}' requires value {{lockedValue}}"
 config.option.disabled: "Can't change value because it is disabled. Reason: '{{valueStatement}}' evaluates to 'false'"
 config.option.suggestion: "'{{suggestedBy}}' suggests value '{{suggestedValue}}'"
-config.popover.required: "Required"
 config.popover.reset: "Reset"
-config.popover.suggested: "Suggested"
-config.qualifier.action: "Switch between required and suggested."
-config.qualifier.all: "All slots"
 config.qualifier.empty: "No editable values in this group."
 config.qualifier.group: "All editable options in this group"
 config.qualifier.mixed: "Mixed"
 config.qualifier.required: "Required"
 config.qualifier.single: "This setting"
-config.qualifier.slot: "This slot"
 config.qualifier.suggested: "Suggested"
 config.search: "Search"
 config.table.of.contents: "Table of Contents"
@@ -394,14 +351,10 @@ troubleshooting.launch.fail.title: "Game not running?"
 
 # ==== 7. Footer: Status bar at the bottom of the window ====
 
-# -- Footer / Folder (folder prefix, unused by the current UI) --
-footer.folder: "folder:"
-
 # -- Footer / Versions (GUI and framework versions) --
 footer.version.gui: "Frontend version: {{version}}"
 footer.version.no.ucp: "not installed"
 footer.version.ucp: "Framework version: {{version}}"
-footer.version.unknown: "unknown state"
 
 # -- Footer / Framework state (framework state text) --
 footer.state.active: "active"
@@ -425,12 +378,8 @@ cancel: "Cancel"
 close: "Close"
 copy: "Copy"
 create: "Create"
-export: "Export"
-import: "Import"
 no: "No"
 ok: "Ok"
-reset: "Reset"
-save: "Save"
 yes: "Yes"
 
 # -- Shared / Dialog titles (generic dialog titles) --
@@ -439,9 +388,7 @@ warning: "Warning"
 
 # -- Shared / Status words (counters and loading states) --
 errors: "{{count}} errors"
-failed: "Failed"
 loading: "Loading..."
-messages: "{{count}} messages"
 warnings: "{{count}} warnings"
 
 # -- Shared / Files (file pickers and their filters) --
@@ -491,7 +438,6 @@ discovery.tag.sounds: "Sounds"
 discovery.tag.textures: "Textures"
 discovery.tag.tools: "Tools"
 discovery.tagFilter: "Tag filter"
-discovery.tags: "Tags"
 discovery.wholeWords: "Whole words"
 discovery.wholeWords.help: "Match whole words only; ignore partial words and typing mistakes"
 
@@ -537,7 +483,6 @@ config.status.failed.unknown: "Failed to load config: unknown error"
 config.status.missing.dependencies: "Could not import configuration. Missing dependencies."
 config.status.missing.extension: "Could not import configuration. Missing extension: {{extension}}"
 config.status.no.file: "No file selected"
-config.status.nothing.active: "Nothing to display, no extensions are active: {{number}}"
 config.tooltip.apply: "Apply the configuration (necessary before launching the game)"
 
 # -- Shared / Extension editing (creator toolbar on Content and Customisations) --

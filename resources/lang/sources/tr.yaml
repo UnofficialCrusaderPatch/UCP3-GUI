@@ -1,7 +1,6 @@
 # ==== 1. Top bar: Title bar and the buttons along the top of the window ====
 
 # -- Top bar / Window controls (title bar, top right) --
-title: "Unofficial Crusader Patch 3'e Hoş Geldiniz"
 titlebar.alt.close: "Kapat"
 titlebar.alt.icon: "Simge"
 titlebar.alt.maximize: "Maksimize et"
@@ -9,7 +8,6 @@ titlebar.alt.minimize: "Simge durumuna küçült"
 titlebar.alt.restore: "Önceki boyut"
 
 # -- Top bar / Language selector (language button in the top bar) --
-language.selection: "Dil Seçimi"
 select.language: "GUI için dili seçin:"
 
 # -- Top bar / Reload (reload button in the top bar) --
@@ -38,10 +36,8 @@ credits.title: "Katkıda Bulunanlar & Lisans"
 overview.title: "Genel Bakış"
 
 # -- Overview / Game folder (folder picker and recent folders) --
-old.folders: "Son kullanılan klasörlerden birini kullan:"
 old.folders.remove: "Son klasörlerden kaldır"
 overview.folder.invalid: "Kurulamaz. Geçerli oyun klasörü seçin"
-overview.folder.version: "Bu klasördeki framework sürümü:"
 overview.wrong.folder: "Oyun klasörü değil"
 select.folder: "Başlamak için bir Stronghold Crusader kurulum klasörü seçin:"
 
@@ -77,33 +73,22 @@ overview.framework.update.idle: "Framework için güncelleme kontrolü yap"
 overview.framework.update.uptodate: "Modlama framework’ü zaten güncel"
 overview.install.failed.unknown.reason: "İndirme ve/veya kurulum başarısız.\nFramework zip dosyasını manuel indirmeyi deneyebilirsiniz: {{url}}\n\nHata: {{error}}"
 overview.require.reload.text: "Kurulum süreci yeniden yükleme gerektiriyor, şimdi yeniden yüklensin mi?"
-overview.update.failed: "Başarısız!"
-overview.update.idle: "En son framework sürümünü kur"
-overview.update.running: "Güncelleniyor..."
 overview.update.success: "Güncellendi!"
 overview.update.toast.title: "Framework Güncellemesi"
 overview.zip.failed: "Başarısız!"
 overview.zip.idle: "Zip’ten framework’ü klasöre kur"
-overview.zip.running: "İşleniyor..."
 overview.zip.success: "Çıkartıldı!"
 overview.zip.toast.title: "ZIP Kurulumu"
 ucp.download.cancelled: "İndirme kullanıcı tarafından iptal edildi."
 ucp.download.download: "Yeni framework sürümü indiriliyor."
 ucp.download.downloaded: "Yeni framework sürümü indirildi: {{version}}. Oyun klasörüne kaydediliyor."
-ucp.download.failed: "Yeni framework sürümü indirilemedi: {{error}}"
 ucp.download.request: "En son framework sürümünü indirmek ister misiniz?\n\n{{version}}"
 ucp.install.failed: "Framework kurulumu başarısız: {{error}}"
 ucp.install.zip.remove.failed: "Kurulum zip’i kaldırılamadı. Dosya şu nedenle kaldı: {{error}}"
 ucp.install.zip.remove.failed.title: "Dosya kaldırılamadı"
 ucp.installing: "Güncelleme oyun klasörüne kuruluyor"
-ucp.version.available: "Güncelleme mevcut!"
-ucp.version.check: "Son framework sürümünü kontrol et"
 ucp.version.not.available: "Güncelleme yok."
-ucp.version.yaml.load: "Mevcut framework sürümü kontrol ediliyor."
 zip.extract: "Zip dosyası çıkarılıyor."
-zip.extract.error: "Zip içeriği çıkarılırken hata oluştu. Bazı dosyalar kalabilir. Hata: {{error}}"
-zip.read: "Zip dosyası okunuyor."
-zip.read.error: "Zip dosyası okunurken hata: {{error}}"
 
 # -- Overview / Framework removal (uninstall button and its confirmations) --
 overview.uninstall.idle: "Framework’ü bu klasörden kaldır"
@@ -114,24 +99,8 @@ overview.uninstall.toast.title: "Framework’ü kaldır"
 overview.uninstall.tooltip: "Oyun klasöründen framework’e dair tüm izleri sil. NOT: Tüm uzantılar (modüller VE eklentiler) silinir!"
 
 # -- Overview / GUI updates (frontend update button and toasts) --
-gui.download.ask: "En son ön uç sürümünü indirmek ister misiniz?\n\n{{version}}"
-gui.download.done: "Yeni sürüm şu konuma indirildi: {{path}}"
-gui.download.failed: "Yeni sürüm indirilemedi."
-gui.download.not: "Güncelleme iptal edildi."
-gui.download.progress: "Yeni sürüm indiriliyor..."
-gui.download.write: "Dosya yazılıyor..."
-gui.failed.version: "Son sürüm bilgisi alınamadı..."
-gui.fetching.version: "Son sürüm bilgisi getiriliyor..."
-gui.github.contact: "GitHub ile bağlantı kuruluyor..."
-gui.github.failed: "GitHub bağlantısı başarısız!"
-gui.up.to.date: "Ön uç güncel!"
 gui.update.available.toast.body: "Kurmak için GUI’yi yeniden başlatın veya sürümler sayfasından indirin."
 gui.update.available.toast.title: "GUI güncellemesi mevcut!"
-overview.update.gui.failed: "Başarısız!"
-overview.update.gui.idle: "Ön uç güncellemesini kontrol et"
-overview.update.gui.running: "Güncelleniyor..."
-overview.update.gui.success: "Güncellendi!"
-overview.update.gui.toast.title: "Ön uç güncellemesi"
 
 # ==== 3. Content: Second tab: installed extensions, activation and order ====
 
@@ -169,8 +138,6 @@ extensions.conflict.value: "Değer ({{qualifier}}): {{value}}"
 extensions.conflict.value.object: "<nesne>"
 
 # -- Content / Activation dialogs (dialogs when activating or deactivating) --
-extensions.activate.warning: "{{n}} özelleştirme kaybedeceksiniz. Devam etmek istiyor musunuz?\n\nKaybedilecek özelleştirmeler:\n{{losses}}"
-extensions.activate.warning.title: "Özelleştirmeler kaybediliyor"
 extensions.activated: "Etkin uzantılar"
 extensions.activation.dependency.conflicts.error.message: "Eksik uzantılar veya bağımlılık çakışmaları nedeniyle uzantı etkinleştirilemedi.\n\nGünlük:\n\n{{log}}"
 extensions.activation.dependency.conflicts.error.title: "Uzantı etkinleştirilemedi"
@@ -184,8 +151,6 @@ extensions.configuration.invalid.confirm: "Geçersiz uzantı yapılandırması. 
 extensions.deactivate.config.loss.warning.message: "{{extensions}} uzantılarını devre dışı bırakmak aşağıdaki seçenekler için ayarlarınızı kaybetmenize yol açacak. Devam edilsin mi?\n\n{{entries}}"
 extensions.deactivate.config.loss.warning.title: "Yapılandırma kaybı uyarısı"
 extensions.deactivate.dependencies.error.title: "Uzantıyı devre dışı bırakma: Bağımlılık hatası"
-extensions.deactivate.warning: "{{name}} uzantılarını devre dışı bırakmak aşağıdaki seçenekler için ayarlarınızı kaybetmenize yol açacak. Devam edilsin mi?\n\n{{entries}}"
-extensions.deactivate.warning.title: "Uyarı"
 extensions.dependencies.missing.message: "Lütfen aşağıdaki eksik bağımlılıkları dikkate alın:\n\n{{messages}}\n\nStore üzerinden kurmayı deneyin"
 extensions.dependencies.missing.title: "Hata: eksik bağımlılıklar"
 extensions.discovery.error.message: "Bu uzantılar hata veya uyumsuzluk içerdikleri için atlandı:\n\n{{errors}}"
@@ -217,36 +182,28 @@ extensions.pack.install.success: "Uzantı paketi kuruldu."
 config.title: "Özelleştirmeler"
 
 # -- Customisations / Toolbar (buttons above the options) --
-advanced.mode: "Gelişmiş mod"
 config.tooltip.export: "Mevcut yapılandırmayı başka bir dosyaya kaydet"
 config.tooltip.import: "Bir dosyadan yapılandırma aç ve mevcut ayarlarını üzerine yaz"
 config.tooltip.plugin: "Mevcut yapılandırmadan eklenti oluştur"
 config.tooltip.reset: "Tüm manuel özelleştirmeleri geri al"
 
 # -- Customisations / Options (table of contents, search, option controls and creator qualifiers) --
-config.allow.override: "Kullanıcı geçersiz kılmasına izin ver"
 config.customize: "Özelleştir"
 config.element.unsupported.type: "{{url}} öğesi oluşturulamadı; desteklenmeyen tür: {{type}}"
 config.file.inactive.extension.message: "\"{{extension}}\" uzantısı etkin değil. Etkinleştirin, aksi halde oyun çalışmayabilir."
 config.file.inactive.extension.title: "Uzantı etkin değil"
-config.filter: "Gösterilen: {{displayed}} / {{all}}"
 config.general: "Genel"
 config.mode.creator: "Oluşturucu modu"
 config.option.change.parent: "Üst öğe nedeniyle değer değiştirilemiyor"
 config.option.change.required: "'{{lockedBy}}' uzantısı {{lockedValue}} değerini gerektirdiği için değiştirilemiyor"
 config.option.disabled: "Değer değiştirilemiyor çünkü devre dışı. Sebep: '{{valueStatement}}' ifadesi 'false' döndürüyor"
 config.option.suggestion: "'{{suggestedBy}}', '{{suggestedValue}}' değerini öneriyor"
-config.popover.required: "Gerekli"
 config.popover.reset: "Sıfırla"
-config.popover.suggested: "Önerilen"
-config.qualifier.action: "Zorunlu ve önerilen arasında geçiş yap."
-config.qualifier.all: "Tüm yuvalar"
 config.qualifier.empty: "Bu grupta düzenlenebilir değer yok."
 config.qualifier.group: "Bu gruptaki tüm düzenlenebilir seçenekler"
 config.qualifier.mixed: "Karma"
 config.qualifier.required: "Zorunlu"
 config.qualifier.single: "Bu ayar"
-config.qualifier.slot: "Bu yuva"
 config.qualifier.suggested: "Önerilen"
 config.search: "Ara"
 config.table.of.contents: "İçindekiler"
@@ -394,14 +351,10 @@ troubleshooting.launch.fail.title: "Oyun açılmıyor mu?"
 
 # ==== 7. Footer: Status bar at the bottom of the window ====
 
-# -- Footer / Folder (folder prefix, unused by the current UI) --
-footer.folder: "klasör:"
-
 # -- Footer / Versions (GUI and framework versions) --
 footer.version.gui: "Ön uç sürümü: {{version}}"
 footer.version.no.ucp: "kurulu değil"
 footer.version.ucp: "Framework sürümü: {{version}}"
-footer.version.unknown: "bilinmeyen durum"
 
 # -- Footer / Framework state (framework state text) --
 footer.state.active: "aktif"
@@ -425,12 +378,8 @@ cancel: "İptal"
 close: "Kapat"
 copy: "Kopyala"
 create: "Oluştur"
-export: "Dışa aktar"
-import: "İçe aktar"
 no: "Hayır"
 ok: "Tamam"
-reset: "Sıfırla"
-save: "Kaydet"
 yes: "Evet"
 
 # -- Shared / Dialog titles (generic dialog titles) --
@@ -439,9 +388,7 @@ warning: "Uyarı"
 
 # -- Shared / Status words (counters and loading states) --
 errors: "{{count}} hata"
-failed: "Başarısız"
 loading: "Yükleniyor..."
-messages: "{{count}} mesaj"
 warnings: "{{count}} uyarı"
 
 # -- Shared / Files (file pickers and their filters) --
@@ -491,7 +438,6 @@ discovery.tag.sounds: "Sesler"
 discovery.tag.textures: "Dokular"
 discovery.tag.tools: "Araçlar"
 discovery.tagFilter: "Etiket filtresi"
-discovery.tags: "Etiketler"
 discovery.wholeWords: "Tam sözcük"
 discovery.wholeWords.help: "Yalnızca tam sözcükleri eşleştir; sözcük parçalarını ve yazım hatalarını eşleştirme"
 
@@ -537,7 +483,6 @@ config.status.failed.unknown: "Yapılandırma yüklenemedi: bilinmeyen hata"
 config.status.missing.dependencies: "Yapılandırma içe aktarılamadı. Eksik bağımlılıklar."
 config.status.missing.extension: "Yapılandırma içe aktarılamadı. Eksik uzantı: {{extension}}"
 config.status.no.file: "Dosya seçilmedi"
-config.status.nothing.active: "Gösterilecek bir şey yok, etkin uzantı yok: {{number}}"
 config.tooltip.apply: "Yapılandırmayı uygula (oyundan önce gerekli)"
 
 # -- Shared / Extension editing (creator toolbar on Content and Customisations) --

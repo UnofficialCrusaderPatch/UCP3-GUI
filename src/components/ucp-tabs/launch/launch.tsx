@@ -178,7 +178,15 @@ export default function Launch() {
                 setDisplayAdvancedLaunchOptions(!displayAdvancedLaunchOptions)
               }
               className="ps-5"
-              label={<Message message="launch.options.view" />}
+              label={
+                <Message
+                  message={
+                    displayAdvancedLaunchOptions
+                      ? 'launch.options.hide'
+                      : 'launch.options.view'
+                  }
+                />
+              }
             />
             <Form.Switch
               label={<Message message="launch.options.autoSave" />}

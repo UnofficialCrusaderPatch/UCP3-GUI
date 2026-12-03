@@ -2,7 +2,11 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, screen, userEvent } from 'storybook/test';
 import { ModalWindow } from './abstract-modal';
 import { showModalOkCancel } from './modal-ok-cancel';
-import { storyIsDefaultStore, modalClosed } from '../../testing/stories';
+import {
+  markupOutline,
+  storyIsDefaultStore,
+  modalClosed,
+} from '../../testing/stories';
 
 const meta = {
   title: 'Dialog/modal-ok-cancel',
@@ -23,6 +27,17 @@ export const Ok: Story = {
       handleClose,
     });
     const ok = await screen.findByRole('button', { name: 'Ok' });
+    await expect(markupOutline(screen.getByRole('dialog'))).toEqual([
+      'div.text-dark.modal',
+      '  div.modal-dialog',
+      '    div.modal-content',
+      '      div.modal-header',
+      '        div.modal-title.h4',
+      '      div.modal-body',
+      '      div.modal-footer',
+      '        button.btn.btn-secondary',
+      '        button.btn.btn-primary',
+    ]);
     await userEvent.keyboard('{Escape}');
     await expect(screen.getByRole('dialog')).toBeInTheDocument();
     await userEvent.click(ok);

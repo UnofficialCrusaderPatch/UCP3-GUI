@@ -53,6 +53,16 @@ export function ucp2Option<T extends DisplayConfigElement>(
   return changeLocale(texts, option) as T;
 }
 
+/** An Apply button's caption text and whether its clean check mark shows. */
+export function applyCaption(button: HTMLElement) {
+  return {
+    text: button.querySelector(
+      ':scope > .ucp-button-variant-button-text.d-flex.align-items-center > .ms-auto.pe-4',
+    )?.textContent,
+    checkMark: !!button.querySelector('svg'),
+  };
+}
+
 /** The configuration a story's store holds for one setting. */
 export function storedSetting(
   store: ReturnType<typeof createStore>,

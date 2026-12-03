@@ -12,6 +12,7 @@ import { EXTENSION_STATE_REDUCER_ATOM } from '../../../../function/extensions/st
 import { Extension } from '../../../../config/ucp/common';
 import { writeTextFile } from '../../../../tauri/tauri-files';
 import Result from '../../../../util/structs/result';
+import { applyCaption } from '../../../../testing/stories';
 
 const FILE = 'C:/game/ucp-config.yml';
 
@@ -31,7 +32,13 @@ type Story = StoryObj<typeof meta>;
 export const Applied: Story = {
   play: async ({ canvasElement, loaded }) => {
     const button = within(canvasElement).getByRole('button');
-    await expect(button).toHaveTextContent('Applied');
+    await expect(button).toHaveClass('ucp-button ucp-button-variant', {
+      exact: true,
+    });
+    await expect(applyCaption(button)).toEqual({
+      text: 'Applied',
+      checkMark: true,
+    });
     await userEvent.hover(button);
     await expect(loaded.store.get(STATUS_BAR_MESSAGE_ATOM)).toBe(
       'config.tooltip.apply',
@@ -68,7 +75,10 @@ export const Dirty: Story = {
   },
   play: async ({ canvasElement }) => {
     const button = within(canvasElement).getByRole('button');
-    await expect(button).toHaveTextContent('Apply *');
+    await expect(applyCaption(button)).toEqual({
+      text: 'Apply *',
+      checkMark: false,
+    });
     await userEvent.click(button);
     await waitFor(() => expect(writeTextFile).toHaveBeenCalledOnce());
     const [path, text] = mocked(writeTextFile).mock.calls[0];

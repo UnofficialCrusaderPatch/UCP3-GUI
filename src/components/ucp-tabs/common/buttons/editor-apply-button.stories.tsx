@@ -12,7 +12,7 @@ import { EXTENSION_STATE_REDUCER_ATOM } from '../../../../function/extensions/st
 import { EXTENSION_EDITOR_STATE_ATOM } from '../extension-editor/extension-editor-state';
 import { Extension } from '../../../../config/ucp/common';
 import { testingMockIPC } from '../../../../testing/mocks';
-import { storyIsDefaultStore } from '../../../../testing/stories';
+import { applyCaption, storyIsDefaultStore } from '../../../../testing/stories';
 
 const meta = {
   title: 'Button/Editor apply',
@@ -88,7 +88,13 @@ export const Active: Story = {
   ],
   play: async ({ canvasElement, loaded }) => {
     const button = within(canvasElement).getByRole('button');
-    await expect(button).toHaveTextContent('Saved!');
+    await expect(button).toHaveClass('ucp-button ucp-button-variant', {
+      exact: true,
+    });
+    await expect(applyCaption(button)).toEqual({
+      text: 'Saved!',
+      checkMark: true,
+    });
     await userEvent.hover(button);
     await expect(loaded.store.get(STATUS_BAR_MESSAGE_ATOM)).toBe(
       'config.tooltip.apply',
@@ -98,7 +104,10 @@ export const Active: Story = {
       value: { 'Archer.role': true },
     });
     await waitFor(() =>
-      expect(button).toHaveTextContent('Save to extension *'),
+      expect(applyCaption(button)).toEqual({
+        text: 'Save to extension *',
+        checkMark: false,
+      }),
     );
     await userEvent.click(button);
     await waitFor(() => expect(button).toHaveTextContent('Saved!'));

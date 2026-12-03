@@ -30,6 +30,7 @@ import {
   CONFIGURATION_SUGGESTIONS_REDUCER_ATOM,
 } from '../../../../../function/configuration/derived-state';
 import { createSpecifiedStyleIfSpecifiedAndTouched } from './specified/SpecifiedStyle';
+import useConfigurationWrite from './useConfigurationWrite';
 import RadioGroup from '../../../../general/radio-group';
 import Checkbox from '../../../../general/checkbox';
 
@@ -40,13 +41,7 @@ function CreateUCP2SliderChoice(args: {
   disabled: boolean;
   className: string;
 }) {
-  const [configuration, setConfiguration] = useAtom(
-    CONFIGURATION_FULL_REDUCER_ATOM,
-  );
-  const setUserConfiguration = useSetAtom(CONFIGURATION_USER_REDUCER_ATOM);
-  const setConfigurationTouched = useSetAtom(
-    CONFIGURATION_TOUCHED_REDUCER_ATOM,
-  );
+  const configuration = useAtomValue(CONFIGURATION_FULL_REDUCER_ATOM);
   const configurationDefaults = useAtomValue(
     CONFIGURATION_DEFAULTS_REDUCER_ATOM,
   );
@@ -57,6 +52,7 @@ function CreateUCP2SliderChoice(args: {
 
   const { spec, disabled } = args;
   const { url, text, tooltip, enabled, header } = spec;
+  const write = useConfigurationWrite(url);
   const { contents } = spec;
   const { choices } = contents as UCP2SliderChoiceContents;
   // (
@@ -128,21 +124,6 @@ function CreateUCP2SliderChoice(args: {
 
   const setStatusBarMessage = useSetAtom(STATUS_BAR_MESSAGE_ATOM);
 
-  const save = (newValue: typeof value) => {
-    setUserConfiguration({
-      type: 'set-multiple',
-      value: Object.fromEntries([[url, newValue]]),
-    });
-    setConfiguration({
-      type: 'set-multiple',
-      value: Object.fromEntries([[url, newValue]]),
-    });
-    setConfigurationTouched({
-      type: 'set-multiple',
-      value: Object.fromEntries([[url, true]]),
-    });
-  };
-
   // eslint-disable-next-line react/jsx-no-useless-fragment
   let headerElement = <></>;
   if (hasHeader) {
@@ -157,19 +138,19 @@ function CreateUCP2SliderChoice(args: {
         checked={
           value.enabled === undefined ? false : (value.enabled as boolean)
         }
-        onChange={(checked) => save({ ...value, enabled: checked })}
+        onChange={(checked) => write({ ...value, enabled: checked })}
         disabled={isDisabled}
       />
     );
   }
 
   const saveSlider = (name: string, slider: number) =>
-    save({
+    write({
       ...value,
       choices: { ...value.choices, [name]: { ...value.choices[name], slider } },
     });
   const onClickRadio = (newValue: string) =>
-    save({ ...value, choice: newValue });
+    write({ ...value, choice: newValue });
 
   const options = choices.map((choice: UCP2SliderChoiceContent) => {
     const factor =

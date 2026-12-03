@@ -1,7 +1,7 @@
 import 'components/ucp-tabs/config-editor/ui-elements/ui-factory/specified/specified.css';
 
 import { Accordion } from 'react-bootstrap';
-import { useAtom, useAtomValue, useSetAtom } from 'jotai';
+import { useAtomValue, useSetAtom } from 'jotai';
 import { useState, useRef, useEffect } from 'react';
 // eslint-disable-next-line import/no-cycle
 import CreateUIElement from './CreateUIElement';
@@ -23,6 +23,7 @@ import {
 } from '../../../../../function/configuration/derived-state';
 import Logger from '../../../../../util/scripts/logging';
 import { createSpecifiedStyleIfSpecifiedAndTouched } from './specified/SpecifiedStyle';
+import useConfigurationWrite from './useConfigurationWrite';
 import Checkbox from '../../../../general/checkbox';
 
 const LOGGER = new Logger('CreateUCP2Switch.tsx');
@@ -32,13 +33,7 @@ function CreateUCP2Switch(args: {
   disabled: boolean;
   className: string;
 }) {
-  const [configuration, setConfiguration] = useAtom(
-    CONFIGURATION_FULL_REDUCER_ATOM,
-  );
-  const setUserConfiguration = useSetAtom(CONFIGURATION_USER_REDUCER_ATOM);
-  const setConfigurationTouched = useSetAtom(
-    CONFIGURATION_TOUCHED_REDUCER_ATOM,
-  );
+  const configuration = useAtomValue(CONFIGURATION_FULL_REDUCER_ATOM);
   const configurationDefaults = useAtomValue(
     CONFIGURATION_DEFAULTS_REDUCER_ATOM,
   );
@@ -49,6 +44,7 @@ function CreateUCP2Switch(args: {
 
   const { spec, disabled } = args;
   const { url, text, enabled, header, children = [] } = spec;
+  const write = useConfigurationWrite(url);
   let { [url]: value } = configuration;
   const { [url]: defaultValue } = configurationDefaults;
 
@@ -104,18 +100,7 @@ function CreateUCP2Switch(args: {
       label={header}
       checked={value === undefined ? false : (value as boolean)}
       onChange={(checked) => {
-        setUserConfiguration({
-          type: 'set-multiple',
-          value: Object.fromEntries([[url, checked]]),
-        });
-        setConfiguration({
-          type: 'set-multiple',
-          value: Object.fromEntries([[url, checked]]),
-        });
-        setConfigurationTouched({
-          type: 'set-multiple',
-          value: Object.fromEntries([[url, true]]),
-        });
+        write(checked);
         if (hasChildren) setExpanded(checked);
       }}
       disabled={isDisabled}

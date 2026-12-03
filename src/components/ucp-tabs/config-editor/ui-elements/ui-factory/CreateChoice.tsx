@@ -1,6 +1,6 @@
 import 'components/ucp-tabs/config-editor/ui-elements/ui-factory/specified/specified.css';
 
-import { useAtom, useAtomValue, useSetAtom } from 'jotai';
+import { useAtomValue, useSetAtom } from 'jotai';
 import { Form } from 'react-bootstrap';
 import { useState, useRef } from 'react';
 
@@ -29,6 +29,7 @@ import {
 } from '../../../../../function/configuration/derived-state';
 import Logger from '../../../../../util/scripts/logging';
 import { createSpecifiedStyleIfSpecifiedAndTouched } from './specified/SpecifiedStyle';
+import useConfigurationWrite from './useConfigurationWrite';
 
 const LOGGER = new Logger('CreateChoice.tsx');
 
@@ -37,16 +38,10 @@ function CreateChoice(args: {
   disabled: boolean;
   className: string;
 }) {
-  const [configuration, setConfiguration] = useAtom(
-    CONFIGURATION_FULL_REDUCER_ATOM,
-  );
+  const configuration = useAtomValue(CONFIGURATION_FULL_REDUCER_ATOM);
 
-  const setUserConfiguration = useSetAtom(CONFIGURATION_USER_REDUCER_ATOM);
   const configurationWarnings = useAtomValue(
     CONFIGURATION_WARNINGS_REDUCER_ATOM,
-  );
-  const setConfigurationTouched = useSetAtom(
-    CONFIGURATION_TOUCHED_REDUCER_ATOM,
   );
 
   const configurationDefaults = useAtomValue(
@@ -59,6 +54,7 @@ function CreateChoice(args: {
 
   const { spec, disabled, className } = args;
   const { url, text, tooltip, enabled, contents } = spec;
+  const write = useConfigurationWrite(url);
   const { choices } = contents as ChoiceContents;
   let { [url]: value } = configuration;
   const { [url]: defaultValue } = configurationDefaults;
@@ -160,18 +156,7 @@ function CreateChoice(args: {
           // End of tooltip stuff
           value={value === undefined ? defaultChoice : (value as string)}
           onChange={(event) => {
-            setUserConfiguration({
-              type: 'set-multiple',
-              value: Object.fromEntries([[url, event.target.value]]),
-            });
-            setConfiguration({
-              type: 'set-multiple',
-              value: Object.fromEntries([[url, event.target.value]]),
-            });
-            setConfigurationTouched({
-              type: 'set-multiple',
-              value: Object.fromEntries([[url, true]]),
-            });
+            write(event.target.value);
           }}
           disabled={isDisabled}
         >

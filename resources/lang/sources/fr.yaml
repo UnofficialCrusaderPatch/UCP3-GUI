@@ -6,6 +6,7 @@ titlebar.alt.close: "Fermer"
 titlebar.alt.icon: "Icône"
 titlebar.alt.maximize: "Agrandir"
 titlebar.alt.minimize: "Réduire"
+titlebar.alt.restore: "Restaurer"
 
 # -- Top bar / Language selector (language button in the top bar) --
 language.selection: "Sélection de la langue"
@@ -21,6 +22,7 @@ news.title: "Nouvelles"
 
 # -- Top bar / Troubleshooting (Troubleshooting button and window) --
 troubleshooting.button: "Dépannage"
+troubleshooting.document.unavailable: "Impossible d'afficher le document de dépannage pour le moment."
 troubleshooting.logs.gui.export: "Exporter les journaux de plantage"
 troubleshooting.logs.gui.export.fail: "Échec de l'exportation :\n{{reason}}"
 troubleshooting.logs.gui.view: "Afficher les logs du frontend"
@@ -91,6 +93,7 @@ ucp.download.failed: "Échec du téléchargement de la nouvelle version du frame
 ucp.download.request: "Voulez vous télécharger la dernière version du framework?\n\n{{version}}"
 ucp.install.failed: "Échec de l'installation du framework: {{error}}"
 ucp.install.zip.remove.failed: "Échec de la suppression de l'installation zip. Certains fichiers sont toujours présents car: {{error}}"
+ucp.install.zip.remove.failed.title: "Impossible de supprimer le fichier"
 ucp.installing: "Installation de la mise à jour dans le dossier du jeu"
 ucp.version.available: "Mise à jour disponible!"
 ucp.version.check: "Vérifier la dernière version du framework."
@@ -138,6 +141,9 @@ extensions.title: "Contenu"
 config.tooltip.customize: "Personnaliser les options de configuration"
 config.tooltip.install: "Installer les extensions à partir d'un pack (un fichier zip)"
 config.tooltip.pack: "Ziper les extensions actuelles dans un fichier zip pour le partage"
+extensions.config.view: "Voir le fichier de config"
+extensions.config.viewer.empty: "aucune donnée"
+extensions.config.viewer.title: "Visionneuse du fichier de config"
 extensions.folder.error.message: "Le dossier ou l’extension installée est peut-être introuvable, inaccessible ou lié à une installation précédente. Sélectionnez à nouveau l’installation et vérifiez qu’un gestionnaire de fichiers est disponible. Consultez le journal pour plus de détails."
 extensions.folder.error.title: "Impossible d’ouvrir le dossier"
 extensions.folder.open: "Ouvrir le dossier des extensions (ucp — modules et plugins)"
@@ -145,6 +151,11 @@ extensions.folder.open: "Ouvrir le dossier des extensions (ucp — modules et pl
 # -- Content / Extension lists and rows (active/available lists and row buttons) --
 activate: "Activer"
 deactivate: "Désactiver"
+extensions.conflict.status: "statut : {{status}}"
+extensions.conflict.status.applied: "appliqué"
+extensions.conflict.status.overridden: "écrasé"
+extensions.conflict.title: "Informations sur les conflits de configuration"
+extensions.conflict.value: "Valeur ({{qualifier}}) : {{value}}"
 extensions.customisations: "Personnalisations"
 extensions.extension.modify: Modifier cette extension
 extensions.extension.priority.higher: Donner une priorité plus haute à cette extension. Cela va écraser les paramètres des extensions ayant une priorité plus basse quand il est pertinent de le faire.
@@ -167,7 +178,7 @@ extensions.activation.required.repair.title: "Des paramètres requis vont change
 extensions.available: "Extensions disponibles"
 extensions.change.warning.message: "Modifier les extensions actives réinitialisera votre configuration. Continuer quand même ?"
 extensions.change.warning.title: "Perdre votre configuration ?"
-extensions.config.view: "Voir le fichier de config"
+extensions.configuration.invalid.confirm: "Configuration d'extensions invalide. La nouvelle configuration contient {{count}} erreurs. Continuer quand même ?\n\n{{errors}}"
 extensions.deactivate.config.loss.warning.message: "La désactivation des extensions {{extensions}} entraînera la perte de vos réglages pour les options ci-dessous. Continuer ?\n\n{{entries}}"
 extensions.deactivate.config.loss.warning.title: "Avertissement de perte de configuration"
 extensions.deactivate.dependencies.error.title: "Désactivation d’extension : erreur de dépendances"
@@ -175,7 +186,7 @@ extensions.deactivate.warning: "La désactivation des extensions {{name}} entra�
 extensions.deactivate.warning.title: "Avertissement"
 extensions.dependencies.missing.message: "Veuillez prendre en compte les dépendances manquantes:\n\n{{messages}}\n\nEssayez de les installer en visitant le Store"
 extensions.dependencies.missing.title: "Erreur: dépendances manquantes"
-extensions.discovery.error.message: "Ces extensions ont été ignorées car elles contiennent des erreurs ou des incompatibilités :\n\n "
+extensions.discovery.error.message: "Ces extensions ont été ignorées car elles contiennent des erreurs ou des incompatibilités :\n\n{{errors}}"
 extensions.discovery.error.title: "Erreurs lors de la détection des extensions"
 extensions.is.dependency: "Impossible de désactiver ceci car c'est une dépendance de {{dependencies}}"
 extensions.priority.note: "Note: les extensions répertoriées plus haut peuvent écraser les extensions plus bas"
@@ -190,10 +201,13 @@ extensions.viewer.relations.none: "Aucune"
 extensions.viewer.relations.unresolved: "non résolue"
 
 # -- Content / Extension packs (install and create pack dialogs) --
+extensions.pack.create.dialog.title: "Enregistrer le pack sous..."
 extensions.pack.create.path.error.message: "Le chemin n’existe pas : {{path}}"
 extensions.pack.create.path.error.title: "Erreur dans le chemin"
+extensions.pack.create.success: "Pack d'extensions créé!"
 extensions.pack.install.naming.error.message: "Une erreur est survenue lors de l’installation de {{entry}}. Tous les fichiers n’ont pas pu être placés."
 extensions.pack.install.naming.error.title: "Une erreur est survenue"
+extensions.pack.install.success: "Le pack d'extensions a été installé."
 
 # ==== 4. Customisations: Third tab: option editor of the active extensions ====
 
@@ -211,6 +225,8 @@ config.tooltip.reset: "Défaire toutes les personnalisations manuelles"
 config.allow.override: "Permettre l'écrasement de l'utilisateur"
 config.customize: "Personnaliser"
 config.element.unsupported.type: "Élément {{url}} non créé à cause d'un type non pris en charge: {{type}}"
+config.file.inactive.extension.message: "L'extension « {{extension}} » n'est pas active. Activez-la, sinon le jeu risque de ne pas fonctionner."
+config.file.inactive.extension.title: "Extension non active"
 config.filter: "Affiche: {{displayed}} parmi {{all}}"
 config.general: "Général"
 config.mode.creator: "Mode créateur"
@@ -234,7 +250,10 @@ config.search: "Chercher"
 config.table.of.contents: "Table des matières"
 
 # -- Customisations / Plugin export (create-plugin dialog) --
+modal.create.plugin.author: "Auteur du plugin :"
 modal.create.plugin.modpack: "Créer aussi un modpack"
+modal.create.plugin.name: "Nom du plugin :"
+modal.create.plugin.version: "Version du plugin (format : 1.0.0) :"
 plugin.create: "Créer nouveau plugin"
 plugin.create.exists.message: "Le plugin existe déjà, impossible de continuer :\n{{pluginDir}}"
 plugin.create.exists.title: "Le plugin existe déjà"
@@ -284,6 +303,7 @@ store.element.uninstall.dependents: "D’autres paquets installés dépendent de
 store.selection.description.authorsize: "\\`Auteur(s):\\` {{author}} \\`Taille:\\` {{size}}"
 store.selection.fetch.failed: "*(Échec de la récupération de la description en ligne, affichage d'une courte description 'inline' en dessous si disponible)*  \n\n{{inline}}"
 store.selection.instruction: "(Sélectionnez le contenu à installer ou désinstaller sur la gauche)"
+store.selection.unknown: "(état inconnu)"
 
 # -- Store / Install (install errors) --
 content.installation.download.source.missing.message: "Certains contenus n’ont pas de source de téléchargement : {{lst}}"
@@ -358,6 +378,11 @@ launch.error.title: "Erreur lors du lancement"
 launch.ucp2.check.fail: "Échec de la vérification de {{file}} pour l'installation d'UCP2. Raison: {{reason}}"
 launch.ucp2.check.message: "{{file}} semble contenir une installation d'UCP2 .\nVeuillez désinstaller UCP2 et recharger ce GUI."
 launch.ucp2.check.title: "UCP2 détecté!"
+program.open.failed: "Impossible de lancer le programme."
+program.open.is.dir: "Le chemin est un dossier, pas un programme."
+program.open.no.directory.found: "Le dossier du programme est introuvable."
+program.open.no.filename.found: "Le chemin ne contient pas de nom de fichier."
+program.open.not.exist: "Le fichier du programme n'existe pas."
 troubleshooting.launch.fail.body: "Consultez la section Dépannage"
 troubleshooting.launch.fail.title: "Le jeu ne démarre pas?"
 
@@ -392,6 +417,7 @@ apply: "Appliquer"
 back: "Retour"
 cancel: "Annuler"
 close: "Fermer"
+copy: "Copier"
 create: "Créer"
 export: "Exporter"
 import: "Importer"
@@ -415,6 +441,7 @@ warnings: "{{count}} avertissements"
 # -- Shared / Files (file pickers and their filters) --
 file.all: "Tous les fichiers"
 file.config: "Fichiers de config"
+file.supported: "Types de fichiers pris en charge"
 file.zip: "Fichiers zip"
 select.folder.browse: "Naviguer..."
 
@@ -491,23 +518,28 @@ config.load.family.message: "Cette configuration enregistrée sélectionne plus 
 config.load.family.title: "Choisissez une configuration par famille"
 config.load.skip.message: "Des erreurs sont survenues lors du chargement des extensions"
 config.load.skip.title: "Extensions non chargées"
+config.load.unknown.message: "Une erreur inattendue s'est produite lors de l'importation de la configuration. Code d'erreur : {{code}}"
 config.not.valid: "Ceci n'est pas un fichier de config valide"
 config.status.cancelled: "Export de la config annulé"
 config.status.exported: "Configuration exportée!"
 config.status.failed.unknown: "Échec du chargement de la config: erreur inconnue"
+config.status.missing.dependencies: "Impossible d'importer la configuration. Dépendances manquantes."
 config.status.missing.extension: "Impossible d'importer la configuration. Extension manquante: {{extension}}"
 config.status.no.file: "Pas de fichier sélectionné"
 config.status.nothing.active: "Rien à afficher, aucune extension n'est active: {{number}}"
 config.tooltip.apply: "Appliquer la configuration (nécessaire avant de lancer le jeu)"
 
 # -- Shared / Extension editing (creator toolbar on Content and Customisations) --
+editor.save.to.extension: "Sauvegarder dans l'extension"
 editor.saved: Sauvegardé!
 extensions.editor.dependencies.warning.message: "La nouvelle extension contient des erreurs de dépendances. Voulez-vous continuer quand même ?\n\n{{messages}}"
 extensions.editor.dependencies.warning.title: "Erreurs de dépendances"
 extensions.extension.customisations.clear: Effacer les personnalisations
+extensions.extension.customisations.open.failed: "Impossible de personnaliser {{name}} car :\n{{error}}"
 extensions.extension.customisations.saveCurrent.message: Personnaliser une extension mettra les modifications actuelles non enregistrées dans votre config. Sauvegarder votre config actuelle et les changements?
 extensions.extension.customisations.saveCurrent.title: Sauvegarder la config actuelle?
 extensions.extension.customisations.stop: Arrêter de modifier
+extensions.extension.editing: "Modification :"
 
 # -- Shared / Extension install (drag-and-drop and ZIP install dialogs) --
 extensions.install.dragdrop.confirmation.message: "Installer les extensions ? {{path}}"
@@ -518,6 +550,8 @@ extensions.install.errors.message: "Une ou plusieurs extensions n’ont pas pu �
 extensions.install.errors.title: "Erreurs d’installation"
 extensions.install.fail.message: "Raison : {{reason}}"
 extensions.install.fail.title: "Installation impossible"
+extensions.install.success.message: "L'extension a été installée."
+extensions.install.success.title: "Installation terminée"
 extensions.install.uncaught.title: "Exception non gérée"
 
 # -- Shared / Extension upgrade (upgrade to newer local versions) --

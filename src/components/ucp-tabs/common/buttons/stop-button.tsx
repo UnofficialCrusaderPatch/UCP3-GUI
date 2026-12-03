@@ -33,7 +33,7 @@ export function StopButton() {
           setDirty(true);
         } catch (err: unknown) {
           await showModalOk({
-            title: 'ERROR',
+            title: 'error.capitalized',
             message: String(err),
           });
         }

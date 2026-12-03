@@ -194,7 +194,7 @@ export function InstallationButton() {
                   error: removeResult.err().get(),
                 },
               },
-              title: 'Could not remove file',
+              title: 'ucp.install.zip.remove.failed.title',
             });
           }
 

@@ -57,7 +57,7 @@ export default function Titlebar() {
         {isMax ? (
           <SvgHelper
             href={`${maximizeExitIcon}#fullscreen-exit`}
-            title="titlebar.alt.maximize"
+            title="titlebar.alt.restore"
           />
         ) : (
           <SvgHelper

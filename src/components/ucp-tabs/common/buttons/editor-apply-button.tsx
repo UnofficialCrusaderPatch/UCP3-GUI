@@ -11,6 +11,7 @@ import {
 } from './config-serialized-state';
 import { EXTENSION_EDITOR_STATE_ATOM } from '../extension-editor/extension-editor-state';
 import { editorApplyButtonCallback } from './editor-apply-button-callback';
+import Message from '../../../general/message';
 
 function EditorApplyButton(
   props: React.ButtonHTMLAttributes<HTMLButtonElement>,
@@ -67,7 +68,7 @@ function EditorApplyButton(
           setExtensionsState(result.state);
         } catch (e: unknown) {
           await showModalOk({
-            title: 'ERROR',
+            title: 'error.capitalized',
             message: String(e),
           });
         }
@@ -79,13 +80,17 @@ function EditorApplyButton(
         {configurationDirtyState ? (
           <>
             <span style={{ paddingRight: '5px' }} />
-            <span className="ms-auto pe-4">Save to extension *</span>
+            <span className="ms-auto pe-4">
+              <Message message="editor.save.to.extension" /> *
+            </span>
           </>
         ) : (
           <>
             <span style={{ paddingRight: '10px' }} />
             <CheckCircleFill className="" color="green" />{' '}
-            <span className="ms-auto pe-4">Saved</span>
+            <span className="ms-auto pe-4">
+              <Message message="editor.saved" />
+            </span>
           </>
         )}
       </div>

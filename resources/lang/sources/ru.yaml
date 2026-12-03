@@ -6,6 +6,7 @@ titlebar.alt.close: "Закрыть"
 titlebar.alt.icon: "Значок"
 titlebar.alt.maximize: "Максимизировать"
 titlebar.alt.minimize: "Минимизировать"
+titlebar.alt.restore: "Восстановить"
 
 # -- Top bar / Language selector (language button in the top bar) --
 language.selection: "Выбор языка"
@@ -21,6 +22,7 @@ news.title: "Новости"
 
 # -- Top bar / Troubleshooting (Troubleshooting button and window) --
 troubleshooting.button: "Устранение неполадок"
+troubleshooting.document.unavailable: "Сейчас не удаётся показать документ по устранению неполадок."
 troubleshooting.logs.gui.export: "Экспорт журналов сбоев"
 troubleshooting.logs.gui.export.fail: "Экспорт не удался:\n{{reason}}"
 troubleshooting.logs.gui.view: "Просмотр журналов интерфейса"
@@ -91,6 +93,7 @@ ucp.download.failed: "Не удалось загрузить новую верс
 ucp.download.request: "Хотите загрузить последнюю версию основы для моддинга?\n\n{{version}}"
 ucp.install.failed: "Не удалось установить основу для моддинга: {{error}}"
 ucp.install.zip.remove.failed: "Не удалось удалить установочный zip-файл. Файл остался, потому что: {{error}}"
+ucp.install.zip.remove.failed.title: "Не удалось удалить файл"
 ucp.installing: "Установка обновления в папку с игрой"
 ucp.version.available: "Обновление доступно!"
 ucp.version.check: "Проверка наличия последней версии основы для моддинга."
@@ -138,6 +141,9 @@ extensions.title: "Контент"
 config.tooltip.customize: "Настройка параметров конфигурации"
 config.tooltip.install: "Установка расширений из пакета (zip-файла)"
 config.tooltip.pack: "Заархивируйте текущие расширения в zip-файл для совместного использования"
+extensions.config.view: 'Просмотр файла конфигурации'
+extensions.config.viewer.empty: "нет данных"
+extensions.config.viewer.title: "Просмотр файла конфигурации"
 extensions.folder.error.message: "Папка или установленное расширение могут отсутствовать, быть недоступны или относиться к предыдущей установке. Выберите установку снова и проверьте наличие файлового менеджера. Подробности в журнале."
 extensions.folder.error.title: "Не удалось открыть папку"
 extensions.folder.open: "Открыть папку расширений (ucp — модули и плагины)"
@@ -145,6 +151,11 @@ extensions.folder.open: "Открыть папку расширений (ucp —
 # -- Content / Extension lists and rows (active/available lists and row buttons) --
 activate: "Активировать"
 deactivate: "Деактивировать"
+extensions.conflict.status: "статус: {{status}}"
+extensions.conflict.status.applied: "применено"
+extensions.conflict.status.overridden: "переопределено"
+extensions.conflict.title: "Сведения о конфликтах конфигурации"
+extensions.conflict.value: "Значение ({{qualifier}}): {{value}}"
 extensions.customisations: Настройки
 extensions.extension.modify: Модифицировать это расширение
 extensions.extension.priority.higher: Присвойте этому расширению более высокий приоритет. Оно будет перезаписывать настройки расширений с более низким приоритетом, когда это необходимо.
@@ -167,7 +178,7 @@ extensions.activation.required.repair.title: "Обязательные наст�
 extensions.available: "Доступные расширения"
 extensions.change.warning.message: "Изменение активных расширений сбросит вашу конфигурацию. Всё равно продолжить?"
 extensions.change.warning.title: "Сбросить конфигурацию?"
-extensions.config.view: 'Просмотр файла конфигурации'
+extensions.configuration.invalid.confirm: "Недопустимая конфигурация расширений. В новой конфигурации ошибок: {{count}}. Всё равно продолжить?\n\n{{errors}}"
 extensions.deactivate.config.loss.warning.message: "Отключение расширений {{extensions}} приведёт к потере ваших настроек для перечисленных ниже опций. Продолжить?\n\n{{entries}}"
 extensions.deactivate.config.loss.warning.title: "Предупреждение о потере настроек"
 extensions.deactivate.dependencies.error.title: "Отключение расширения: ошибка зависимостей"
@@ -175,7 +186,7 @@ extensions.deactivate.warning: "Отключение расширений {{name
 extensions.deactivate.warning.title: "Предупреждение"
 extensions.dependencies.missing.message: "Пожалуйста, обратите внимание на следующие отсутствующие зависимости:\n\n{{messages}}\n\nПопробуйте установить их, посетив Магазин"
 extensions.dependencies.missing.title: "Ошибка: отсутствующие зависимости"
-extensions.discovery.error.message: "Эти расширения были пропущены из-за ошибок или несовместимости:\n\n "
+extensions.discovery.error.message: "Эти расширения были пропущены из-за ошибок или несовместимости:\n\n{{errors}}"
 extensions.discovery.error.title: "Ошибки при поиске расширений"
 extensions.is.dependency: "Невозможно деактивировать это, потому что это зависимость от {{dependencies}}"
 extensions.priority.note: "Примечание: расширения, указанные выше, могут перезаписывать более низкие расширения"
@@ -190,10 +201,13 @@ extensions.viewer.relations.none: "Нет"
 extensions.viewer.relations.unresolved: "не разрешена"
 
 # -- Content / Extension packs (install and create pack dialogs) --
+extensions.pack.create.dialog.title: "Сохранить пакет как..."
 extensions.pack.create.path.error.message: "Путь не существует: {{path}}"
 extensions.pack.create.path.error.title: "Ошибка пути"
+extensions.pack.create.success: "Пакет расширений создан!"
 extensions.pack.install.naming.error.message: "Произошла ошибка при попытке установить {{entry}}. Не все файлы удалось разместить."
 extensions.pack.install.naming.error.title: "Произошла ошибка"
+extensions.pack.install.success: "Пакет расширений установлен."
 
 # ==== 4. Customisations: Third tab: option editor of the active extensions ====
 
@@ -211,6 +225,8 @@ config.tooltip.reset: "Отмена всех ручных настроек"
 config.allow.override: "Разрешить пользователю отменить"
 config.customize: "Настроить"
 config.element.unsupported.type: "Элемент {{url}} не создан из-за неподдерживаемого типа: {{type}}"
+config.file.inactive.extension.message: "Расширение «{{extension}}» не активно. Активируйте его, иначе игра может не запуститься."
+config.file.inactive.extension.title: "Расширение не активно"
 config.filter: "Показывает: {{displayed}} из вне {{all}}"
 config.general: "Общие сведения"
 config.mode.creator: "Режим создателя"
@@ -234,7 +250,10 @@ config.search: "Поиск"
 config.table.of.contents: "Содержание"
 
 # -- Customisations / Plugin export (create-plugin dialog) --
+modal.create.plugin.author: "Автор плагина:"
 modal.create.plugin.modpack: "Также создайть модпак"
+modal.create.plugin.name: "Название плагина:"
+modal.create.plugin.version: "Версия плагина (формат: 1.0.0):"
 plugin.create: "Создать новый плагин"
 plugin.create.exists.message: "Плагин уже существует, продолжить невозможно:\n{{pluginDir}}"
 plugin.create.exists.title: "Плагин уже существует"
@@ -284,6 +303,7 @@ store.element.uninstall.dependents: "Другие установленные п�
 store.selection.description.authorsize: "`автор(ы):` {{author}} `размер:` {{size}}"
 store.selection.fetch.failed: "*(не удалось получить онлайн-описание, отображается краткое описание в строке ниже, если оно доступно)*  \n\n{{inline}}"
 store.selection.instruction: "(выберите содержимое для установки или удаления слева)"
+store.selection.unknown: "(неизвестное состояние)"
 
 # -- Store / Install (install errors) --
 content.installation.download.source.missing.message: "У части контента отсутствует источник загрузки: {{lst}}"
@@ -358,6 +378,11 @@ launch.error.title: "Ошибка при запуске"
 launch.ucp2.check.fail: "Не удалось проверить {{file}} для установки UCP2. Причина: {{reason}}"
 launch.ucp2.check.message: "{{file}} похоже, содержит установку UCP2.\nПожалуйста, удалите UCP2 и перезагрузите этот графический интерфейс."
 launch.ucp2.check.title: "Обнаружен UCP2!"
+program.open.failed: "Не удалось запустить программу."
+program.open.is.dir: "Путь указывает на папку, а не на программу."
+program.open.no.directory.found: "Не удалось найти папку программы."
+program.open.no.filename.found: "В пути нет имени файла."
+program.open.not.exist: "Файл программы не существует."
 troubleshooting.launch.fail.body: "Ознакомьтесь с разделом «Устранение неполадок»"
 troubleshooting.launch.fail.title: "Игра не запускается?"
 
@@ -392,6 +417,7 @@ apply: "Применить"
 back: "Назад"
 cancel: "Отмена"
 close: "Закрыть"
+copy: "Копировать"
 create: "Создать"
 export: "Экспорт"
 import: "Импорт"
@@ -415,6 +441,7 @@ warnings: "{{count}} предупреждений"
 # -- Shared / Files (file pickers and their filters) --
 file.all: "Все файлы"
 file.config: "Конфигурационные файлы"
+file.supported: "Поддерживаемые типы файлов"
 file.zip: "Zip файлы"
 select.folder.browse: "Просмотреть..."
 
@@ -491,23 +518,28 @@ config.load.family.message: "В этой сохранённой конфигур
 config.load.family.title: "Выберите одну конфигурацию для каждого семейства"
 config.load.skip.message: "Во время загрузки расширений произошли ошибки"
 config.load.skip.title: "Расширения не загружены"
+config.load.unknown.message: "При импорте конфигурации произошла непредвиденная ошибка. Код ошибки: {{code}}"
 config.not.valid: "Неверный файл конфигурации"
 config.status.cancelled: "Экспорт конфигурации отменен"
 config.status.exported: "Конфигурация экспортирована!"
 config.status.failed.unknown: "Не удалось загрузить конфигурацию: неизвестная ошибка"
+config.status.missing.dependencies: "Не удалось импортировать конфигурацию. Отсутствуют зависимости."
 config.status.missing.extension: "Не удалось импортировать конфигурацию. Отсутствует расширение: {{extension}}"
 config.status.no.file: "Файл не выбран"
 config.status.nothing.active: "Ничего не отображается, ни одно расширение не активно: {{number}}"
 config.tooltip.apply: "Примените конфигурацию (необходимо перед запуском игры)"
 
 # -- Shared / Extension editing (creator toolbar on Content and Customisations) --
+editor.save.to.extension: "Сохранить в расширение"
 editor.saved: Сохранено!
 extensions.editor.dependencies.warning.message: "Новое расширение содержит ошибки зависимостей. Всё равно продолжить?\n\n{{messages}}"
 extensions.editor.dependencies.warning.title: "Ошибки зависимостей"
 extensions.extension.customisations.clear: Очистить Настройки
+extensions.extension.customisations.open.failed: "Невозможно настроить {{name}}, причина:\n{{error}}"
 extensions.extension.customisations.saveCurrent.message: При настройке расширения текущие несохраненные изменения будут сброшены в ваш конфиг. Сохранить текущий конфиг и изменения?
 extensions.extension.customisations.saveCurrent.title: Сохранить текущую конфигурацию?
 extensions.extension.customisations.stop: Прекратить модификацию
+extensions.extension.editing: "Модификация:"
 
 # -- Shared / Extension install (drag-and-drop and ZIP install dialogs) --
 extensions.install.dragdrop.confirmation.message: "Установить расширения? {{path}}"
@@ -518,6 +550,8 @@ extensions.install.errors.message: "Не удалось установить о�
 extensions.install.errors.title: "Ошибки установки"
 extensions.install.fail.message: "Причина: {{reason}}"
 extensions.install.fail.title: "Невозможно установить"
+extensions.install.success.message: "Расширение установлено."
+extensions.install.success.title: "Установка завершена"
 extensions.install.uncaught.title: "Необработанное исключение"
 
 # -- Shared / Extension upgrade (upgrade to newer local versions) --

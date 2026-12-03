@@ -81,7 +81,7 @@ function GameStarterInfo(props: {
                   .catch(async (reason) => {
                     LOGGER.obj(reason).warn();
                     await showModalOk({
-                      title: 'WARNING',
+                      title: 'warning',
                       message: reason,
                     });
                   })
@@ -156,12 +156,13 @@ function GameStarterButton(props: GameStarterProps) {
     } catch (e) {
       const msg = `Error while trying to launch "${path}": ${e}`;
       LOGGER.msg(msg).error();
+      const reason = String(e);
       await showModalOk({
         title: 'launch.error.title',
         message: {
           key: 'error.reason',
           args: {
-            reason: `"${path}": ${e}`,
+            reason: `"${path}": ${reason.startsWith('program.open.') ? localize(reason) : reason}`,
           },
         },
       });

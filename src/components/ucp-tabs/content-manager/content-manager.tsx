@@ -185,11 +185,11 @@ export function ContentManager() {
     description = localize({
       key: 'store.selection.fetch.failed',
       args: {
-        inline: inlineDescription(singleSelection, 'en'),
+        inline: inlineDescription(singleSelection, language),
       },
     });
   } else {
-    description = '(unknown state)';
+    description = localize('store.selection.unknown');
   }
 
   const completed = useAtomValue(COMPLETED_CONTENT_ELEMENTS_ATOM);

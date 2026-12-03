@@ -5,7 +5,10 @@ import { confirmOldVersionRemoval } from './remove-old-versions-dialog';
 import { Extension } from '../../../../../config/ucp/common';
 import { REMOVE_OLD_VERSIONS_WARN_ATOM } from '../../../../../function/gui-settings/settings';
 import { getStore } from '../../../../../hooks/jotai/base';
-import { modalClosed, modalSlot } from '../../../../../testing/stories';
+import {
+  storyIsDefaultStore,
+  modalClosed,
+} from '../../../../../testing/stories';
 
 const OLD = {
   name: 'Bare',
@@ -16,11 +19,13 @@ const OLD = {
 const meta = {
   title: 'Checkbox/Remove old versions dialog',
   component: ModalWindow,
-  render: modalSlot,
-  beforeEach: () => {
-    getStore().set(REMOVE_OLD_VERSIONS_WARN_ATOM, true);
-    return () => getStore().set(REMOVE_OLD_VERSIONS_WARN_ATOM, true);
-  },
+  beforeEach: [
+    storyIsDefaultStore,
+    () => {
+      getStore().set(REMOVE_OLD_VERSIONS_WARN_ATOM, true);
+      return () => getStore().set(REMOVE_OLD_VERSIONS_WARN_ATOM, true);
+    },
+  ],
 } satisfies Meta<typeof ModalWindow>;
 
 export default meta;
@@ -30,6 +35,7 @@ export const DontWarnAgain: Story = {
   play: async () => {
     const result = confirmOldVersionRemoval([OLD]);
     const dialog = within(await screen.findByRole('dialog'));
+    await dialog.findByRole('button', { name: 'Cancel' });
     await expect(dialog.getByRole('listitem')).toHaveTextContent(
       'Bare AI (1.0.0)',
     );

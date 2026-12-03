@@ -1,10 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import EditorApplyButton from './editor-apply-button';
 import { STATUS_BAR_MESSAGE_ATOM } from '../../../footer/footer';
 import { CONFIGURATION_TOUCHED_REDUCER_ATOM } from '../../../../function/configuration/state';
 import { EXTENSION_EDITOR_STATE_ATOM } from '../extension-editor/extension-editor-state';
 import { Extension } from '../../../../config/ucp/common';
+import { storyIsDefaultStore } from '../../../../testing/stories';
 
 const meta = {
   title: 'Button/Editor apply',
@@ -21,12 +22,22 @@ export const Inactive: Story = {
 };
 
 export const Active: Story = {
-  beforeEach: ({ loaded }) => {
-    loaded.store.set(EXTENSION_EDITOR_STATE_ATOM, {
-      state: 'active',
-      extension: { name: 'Applied', version: '1.0.0' } as Extension,
-    });
-  },
+  beforeEach: [
+    storyIsDefaultStore,
+    ({ loaded }) => {
+      loaded.store.set(EXTENSION_EDITOR_STATE_ATOM, {
+        state: 'active',
+        extension: {
+          name: 'Applied',
+          version: '1.0.0',
+          definition: { dependencies: {} },
+          config: {},
+          // The extension's own file access; the save writes through it.
+          io: { handle: fn(async (save) => save({ path: 'C:/applied' })) },
+        } as unknown as Extension,
+      });
+    },
+  ],
   play: async ({ canvasElement, loaded }) => {
     const button = within(canvasElement).getByRole('button');
     await expect(button).toHaveTextContent('Saved!');
@@ -40,6 +51,17 @@ export const Active: Story = {
     });
     await waitFor(() =>
       expect(button).toHaveTextContent('Save to extension *'),
+    );
+    await userEvent.click(button);
+    await waitFor(() => expect(button).toHaveTextContent('Saved!'));
+    const editor = loaded.store.get(EXTENSION_EDITOR_STATE_ATOM);
+    if (editor.state !== 'active') throw Error('editor closed');
+    await expect(editor.extension.io.handle).toHaveBeenCalledOnce();
+    await expect(editor.extension.config).toMatchObject({
+      meta: { version: '1.0.0' },
+    });
+    await expect(loaded.store.get(CONFIGURATION_TOUCHED_REDUCER_ATOM)).toEqual(
+      {},
     );
   },
 };

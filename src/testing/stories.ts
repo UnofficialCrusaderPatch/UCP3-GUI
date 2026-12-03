@@ -1,6 +1,6 @@
-import { createElement } from 'react';
-import { Provider, createStore } from 'jotai';
-import { expect, screen, waitFor } from 'storybook/test';
+import { createStore } from 'jotai';
+import type { StoryContext } from '@storybook/react-vite';
+import { expect, mocked, screen, waitFor } from 'storybook/test';
 import { parse } from 'yaml';
 // eslint-disable-next-line import/no-unresolved
 import optionsYml from '../../tests/sample-data/data-1/ucp/modules/ucp-2.15.0/options.yml?raw';
@@ -17,7 +17,7 @@ import {
 } from '../function/configuration/state';
 import { CONFIGURATION_DEFAULTS_REDUCER_ATOM } from '../function/configuration/derived-state';
 import { getStore } from '../hooks/jotai/base';
-import { ModalWindow } from '../components/modals/abstract-modal';
+import { sleep } from '../util/scripts/util';
 
 const LOCALES = { en: enYml, ar: arYml };
 
@@ -66,19 +66,21 @@ export function storedSetting(
   };
 }
 
-/** The application's modal slot. Modals open in the default store. */
-export function modalSlot() {
-  return createElement(
-    Provider,
-    { store: getStore() },
-    createElement(ModalWindow),
-  );
+/**
+ * `beforeEach`: `getStore()` returns the story's store until the next story
+ * starts. Modals open in that store, so a dialog left open by a failed story
+ * stays out of later ones.
+ */
+export function storyIsDefaultStore({ loaded }: Pick<StoryContext, 'loaded'>) {
+  mocked(getStore).mockReturnValue(loaded.store);
+  return async () => {
+    // `registerModal` frees the modal slot 500 ms after a dialog resolves.
+    await sleep(600);
+    mocked(getStore).mockReset();
+  };
 }
 
-/** Waits until the dialog is gone and `registerModal` freed the slot (500 ms). */
+/** Waits until the dialog is gone. */
 export async function modalClosed() {
   await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
-  await new Promise((resolve) => {
-    setTimeout(resolve, 600);
-  });
 }

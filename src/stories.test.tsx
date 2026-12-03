@@ -7,6 +7,7 @@ import {
 import preview from '../.storybook/preview';
 
 vi.mock('./tauri/tauri-files', { spy: true });
+vi.mock('./hooks/jotai/base', { spy: true });
 
 setProjectAnnotations(preview);
 

@@ -4,7 +4,10 @@ import { ModalWindow } from '../../../../modals/abstract-modal';
 import { confirmUninstall } from './uninstall-review';
 import { Extension } from '../../../../../config/ucp/common';
 import { UninstallPlan } from '../../../../../function/extensions/dependency-management/uninstall';
-import { modalClosed, modalSlot } from '../../../../../testing/stories';
+import {
+  storyIsDefaultStore,
+  modalClosed,
+} from '../../../../../testing/stories';
 
 const extension = (name: string) =>
   ({
@@ -23,7 +26,7 @@ const CLEANUP: UninstallPlan = { ...PLAN, unused: [extension('AI Library')] };
 const meta = {
   title: 'Checkbox/Uninstall review dialog',
   component: ModalWindow,
-  render: modalSlot,
+  beforeEach: storyIsDefaultStore,
 } satisfies Meta<typeof ModalWindow>;
 
 export default meta;
@@ -32,6 +35,7 @@ type Story = StoryObj<typeof meta>;
 async function review() {
   const result = confirmUninstall(PLAN, CLEANUP, () => true);
   const dialog = within(await screen.findByRole('dialog'));
+  await dialog.findByRole('button', { name: 'Uninstall' });
   const box = dialog.getByRole('checkbox', {
     name: 'Remove unused dependencies too',
   });

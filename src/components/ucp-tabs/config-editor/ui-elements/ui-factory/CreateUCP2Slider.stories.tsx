@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fireEvent, userEvent, within } from 'storybook/test';
+import { expect, fireEvent, userEvent, waitFor, within } from 'storybook/test';
 import CreateUCP2Slider from './CreateUCP2Slider';
 import { UCP2SliderDisplayConfigElement } from '../../../../../config/ucp/common';
 import { getConfigDefaults } from '../../../../../config/ucp/extension-util';
@@ -45,6 +45,30 @@ export const EnableThenCommitOnMouseUp: Story = {
       user: value,
       full: value,
     });
+  },
+};
+
+export const TypedNumberCommits: Story = {
+  parameters: {
+    configuration: {
+      defined: DEFINED,
+      user: { [URL]: { enabled: true, sliderValue: 200 } },
+    },
+  },
+  play: async ({ canvasElement, loaded }) => {
+    const number = within(canvasElement).getByRole('spinbutton');
+    await userEvent.clear(number);
+    await userEvent.type(number, '320');
+    await expect(storedSetting(loaded.store, URL).touched).toBeUndefined();
+    await userEvent.keyboard('{Enter}');
+    const value = { enabled: true, sliderValue: 320 };
+    await expect(storedSetting(loaded.store, URL)).toEqual({
+      user: value,
+      full: value,
+      touched: true,
+      defined: { enabled: false, sliderValue: 200 },
+    });
+    await waitFor(() => expect(range(canvasElement)).toHaveValue('320'));
   },
 };
 

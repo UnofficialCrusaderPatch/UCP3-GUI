@@ -32,6 +32,11 @@ export const OneFamily: Story = {
     const [bare, applied] = family.getAllByRole('radio') as HTMLInputElement[];
     await expect(bare.checked || applied.checked).toBe(false);
     await expect(bare.name).toBe(applied.name);
+    await expect(bare.name).toMatch(/-ai$/);
+    await expect([bare.id, applied.id]).toEqual([
+      `${bare.name}-Bare`,
+      `${bare.name}-Applied`,
+    ]);
     await userEvent.click(family.getByLabelText('Applied AI (1.0.0)'));
     await expect(applied).toBeChecked();
     await expect(args.onChange).toHaveBeenCalledOnce();

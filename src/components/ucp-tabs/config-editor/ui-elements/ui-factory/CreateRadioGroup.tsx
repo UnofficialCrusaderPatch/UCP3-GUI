@@ -27,8 +27,7 @@ import {
 } from '../../../../../function/configuration/derived-state';
 import Logger from '../../../../../util/scripts/logging';
 import { createSpecifiedStyleIfSpecifiedAndTouched } from './specified/SpecifiedStyle';
-
-// TODO is this deprecated?
+import RadioGroup, { RadioOption } from '../../../../general/radio-group';
 
 const LOGGER = new Logger('CreateRadioGroup.tsx');
 
@@ -126,64 +125,17 @@ function CreateRadioGroup(args: {
     });
   };
 
-  const radios = (tableCell?.choices || choices).map((columnChoice) => {
+  const columns = tableCell?.choices || choices;
+  const options: RadioOption[] = columns.map((columnChoice) => {
     const choice = choices.find((item) => item.name === columnChoice.name);
-    if (!choice)
-      return (
-        <span
-          key={columnChoice.name}
-          className="config-table-unavailable"
-          aria-hidden="true"
-        >
-          —
-        </span>
-      );
-    return (
-      // eslint-disable-next-line jsx-a11y/label-has-associated-control
-      <div key={choice.name} className="form-check sword-checkbox">
-        <input
-          type="radio"
-          name={url}
-          aria-label={
-            tableCell ? `${tableCell.label}: ${columnChoice.text}` : undefined
-          }
-          title={
-            [
-              tableCell ? `${tableCell.label}: ${columnChoice.text}` : '',
-              spec.tooltip,
-            ]
-              .filter(Boolean)
-              .join('\n') || undefined
-          }
-          disabled={isDisabled}
-          className="form-check-input"
-          checked={choice.name === selectedValue}
-          onChange={() => {
-            onRadioClick(choice.name);
-          }}
-          // Clicking the already-selected inherited value makes it explicit too.
-          onClick={() => {
-            if (
-              (isInherited || presentation?.choice) &&
-              choice.name === selectedValue
-            )
-              onRadioClick(choice.name);
-          }}
-          id={`${url}-radio-${choice.name}`}
-        />
-        {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
-        <label
-          className="form-check-label"
-          htmlFor={`${url}-radio-${choice.name}`}
-        >
-          {tableCell ? (
-            <span className="visually-hidden">{columnChoice.text}</span>
-          ) : (
-            choice.text
-          )}
-        </label>
-      </div>
-    );
+    const cellLabel = tableCell && `${tableCell.label}: ${columnChoice.text}`;
+    return {
+      value: columnChoice.name,
+      label: cellLabel || choice?.text,
+      labelHidden: !!tableCell,
+      title: [cellLabel, spec.tooltip].filter(Boolean).join('\n') || undefined,
+      unavailable: !choice,
+    };
   });
 
   const [showPopover, setShowPopover] = useState(false);
@@ -218,23 +170,32 @@ function CreateRadioGroup(args: {
         <ConfigWarning text={warnings[url].text} level={warnings[url].level} />
       )}
       {!tableCell && <p>{text}</p>}
-      <div
-        role="radiogroup"
-        aria-label={tableCell?.label || text}
+      <RadioGroup
+        variant="sword"
+        name={url}
+        label={tableCell?.label || text}
         className={`${isDisabled ? 'disabled' : ''} ${tableCell ? 'config-table-radios' : ''}`}
         style={
           tableCell
             ? {
-                gridTemplateColumns: `repeat(${(tableCell.choices || choices).length}, minmax(0, 1fr))`,
+                gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))`,
               }
             : undefined
         }
-      >
-        {radios}
-        {presentation?.text && (
-          <span className="config-table-value-note">{presentation.text}</span>
-        )}
-      </div>
+        value={selectedValue}
+        options={options}
+        onSelect={onRadioClick}
+        // Clicking the already-selected inherited value makes it explicit too.
+        onReselect={
+          isInherited || presentation?.choice ? onRadioClick : undefined
+        }
+        disabled={isDisabled}
+        after={
+          presentation?.text && (
+            <span className="config-table-value-note">{presentation.text}</span>
+          )
+        }
+      />
     </Form.Group>
   );
 }

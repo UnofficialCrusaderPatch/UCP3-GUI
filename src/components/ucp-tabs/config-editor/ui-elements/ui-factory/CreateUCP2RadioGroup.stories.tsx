@@ -164,18 +164,22 @@ export const RTL: Story = {
   },
 };
 
-/**
- * Known bug: the radios have no `name`, so in a browser arrow keys do not move
- * the choice. jsdom's keyboard emulation groups unnamed radios, so the story
- * checks the attribute.
- */
-export const KnownBugNoArrowKeys: Story = {
-  tags: ['known-bug'],
+export const ArrowKeys: Story = {
   args: { spec: COLOR },
   parameters: { configuration: enabledColor() },
-  play: async ({ canvasElement }) => {
-    await expect(radios(canvasElement).map((input) => input.name)).toEqual(
-      Array(8).fill(''),
+  play: async ({ canvasElement, loaded }) => {
+    const inputs = radios(canvasElement);
+    await expect(inputs.map((input) => input.name)).toEqual(
+      Array(8).fill(COLOR.url),
     );
+    const red = inputs.findIndex((input) => input.checked);
+    inputs[red].focus();
+    await userEvent.keyboard('{ArrowDown}');
+    await expect(inputs[red + 1]).toBeChecked();
+    await expect(storedSetting(loaded.store, COLOR.url).user).toEqual({
+      enabled: true,
+      choice: inputs[red + 1].value,
+      note: 'kept',
+    });
   },
 };

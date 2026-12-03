@@ -23,6 +23,7 @@ import {
   CONFIGURATION_SUGGESTIONS_REDUCER_ATOM,
 } from '../../../../../function/configuration/derived-state';
 import { createSpecifiedStyleIfSpecifiedAndTouched } from './specified/SpecifiedStyle';
+import RadioGroup from '../../../../general/radio-group';
 
 const LOGGER = new Logger('CreateUCP2RadioGroup.tsx');
 
@@ -150,7 +151,6 @@ function CreateUCP2RadioGroup(args: {
       type: 'set-multiple',
       value: Object.fromEntries([[url, true]]),
     });
-    configuration[url] = newValue;
   };
 
   const configurationTouched = useAtomValue(CONFIGURATION_TOUCHED_REDUCER_ATOM);
@@ -193,36 +193,21 @@ function CreateUCP2RadioGroup(args: {
           </label>
         </div>
         <div className="row">
-          <div className={!value.enabled || isDisabled ? 'disabled' : ''}>
-            {choices.map((choice) => (
-              // eslint-disable-next-line jsx-a11y/label-has-associated-control
-              <div key={choice.name} className="form-check sword-checkbox">
-                <input
-                  type="radio"
-                  className="form-check-input"
-                  checked={choice.name === value.choice}
-                  onClick={() => {
-                    onRadioClick(choice.name);
-                  }}
-                  id={`${url}-radio-${choice.name}`}
-                  disabled={!value.enabled || isDisabled}
-                />
-                {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
-                <label
-                  className="form-check-label"
-                  htmlFor={`${url}-radio-${choice.name}`}
-                >
-                  {choice.text}
-                </label>
-                {choice.subtext === undefined ? (
-                  // eslint-disable-next-line react/jsx-no-useless-fragment
-                  <></>
-                ) : (
-                  <div className="fs-8">{choice.subtext}</div>
-                )}
-              </div>
-            ))}
-          </div>
+          <RadioGroup
+            variant="sword"
+            name={url}
+            label={header}
+            className={!value.enabled || isDisabled ? 'disabled' : ''}
+            value={value.choice}
+            options={choices.map((choice) => ({
+              value: choice.name,
+              label: choice.text,
+              description: choice.subtext,
+            }))}
+            onSelect={onRadioClick}
+            onReselect={onRadioClick}
+            disabled={!value.enabled || isDisabled}
+          />
         </div>
       </Accordion.Body>
     </Accordion>

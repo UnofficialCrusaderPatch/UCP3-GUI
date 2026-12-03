@@ -72,15 +72,18 @@ export const EnabledWithChoice: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByLabelText('red')).toBeChecked();
     await userEvent.click(canvas.getByLabelText('red'));
-    await expect(storedSetting(loaded.store, COLOR.url)).toMatchObject({
-      user: { enabled: true, choice: 'red', note: 'kept' },
-      touched: true,
+    let stored = storedSetting(loaded.store, COLOR.url);
+    await expect(stored.user).toEqual({
+      enabled: true,
+      choice: 'red',
+      note: 'kept',
     });
+    await expect(stored.touched).toBe(true);
     await userEvent.click(canvas.getByLabelText('blue'));
-    await expect(storedSetting(loaded.store, COLOR.url)).toMatchObject({
-      user: { enabled: true, choice: 'blue', note: 'kept' },
-      full: { enabled: true, choice: 'blue', note: 'kept' },
-    });
+    const blue = { enabled: true, choice: 'blue', note: 'kept' };
+    stored = storedSetting(loaded.store, COLOR.url);
+    await expect(stored.user).toEqual(blue);
+    await expect(stored.full).toEqual(blue);
     await userEvent.click(canvas.getByRole('checkbox', { name: COLOR.header }));
     await expect(storedSetting(loaded.store, COLOR.url).user).toEqual({
       enabled: false,

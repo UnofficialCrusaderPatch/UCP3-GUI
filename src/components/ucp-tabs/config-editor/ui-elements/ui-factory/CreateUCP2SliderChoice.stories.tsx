@@ -67,12 +67,13 @@ export const ActiveFirst: Story = {
     fireEvent.change(ranges[0], { target: { value: '7' } });
     await expect(storedSetting(loaded.store, URL).touched).toBeUndefined();
     fireEvent.mouseUp(ranges[0]);
-    await expect(storedSetting(loaded.store, URL)).toMatchObject({
-      user: enabled({
-        choices: { absolute: { slider: 7 }, relative: { slider: 0.3 } },
-      }),
-      touched: true,
+    const value = enabled({
+      choices: { absolute: { slider: 7 }, relative: { slider: 0.3 } },
     });
+    const stored = storedSetting(loaded.store, URL);
+    await expect(stored.user).toEqual(value);
+    await expect(stored.full).toEqual(value);
+    await expect(stored.touched).toBe(true);
   },
 };
 
@@ -84,14 +85,18 @@ export const SwitchKeepsOtherSlider: Story = {
   },
   play: async ({ canvasElement, loaded }) => {
     await userEvent.click(controls(canvasElement).radios[1]);
-    await expect(storedSetting(loaded.store, URL)).toMatchObject({
-      user: {
-        enabled: true,
-        choice: 'relative',
-        choices: { absolute: { slider: 7 }, relative: { slider: 0.3 } },
-      },
-      touched: true,
+    const { radios, ranges, numbers } = controls(canvasElement);
+    await expect(radios[1]).toBeChecked();
+    await expect(disabledStates(ranges)).toEqual([true, false]);
+    await expect(disabledStates(numbers)).toEqual([true, false]);
+    const value = enabled({
+      choice: 'relative',
+      choices: { absolute: { slider: 7 }, relative: { slider: 0.3 } },
     });
+    const stored = storedSetting(loaded.store, URL);
+    await expect(stored.user).toEqual(value);
+    await expect(stored.full).toEqual(value);
+    await expect(stored.touched).toBe(true);
   },
 };
 

@@ -116,12 +116,16 @@ export const StepScaling: Story = {
 
 export const Locked: Story = {
   parameters: { configuration: locked },
-  play: async ({ canvasElement }) => {
-    const { ranges, numbers } = controls(canvasElement);
+  play: async ({ canvasElement, loaded }) => {
+    const { radios, ranges, numbers } = controls(canvasElement);
     await expect(within(canvasElement).getByRole('checkbox')).toBeDisabled();
-    await expect(disabledStates([...ranges, ...numbers])).toEqual(
-      Array(4).fill(true),
+    await expect(radios[0]).toBeChecked();
+    await expect(disabledStates([...radios, ...ranges, ...numbers])).toEqual(
+      Array(6).fill(true),
     );
+    await userEvent.click(radios[1]);
+    await expect(radios[0]).toBeChecked();
+    await expect(storedSetting(loaded.store, URL).user).toBeUndefined();
   },
 };
 
@@ -139,20 +143,6 @@ export const RTL: Story = {
         (row) => Array.from(row.children, (child) => child.tagName),
       ),
     ).toEqual(Array(2).fill(['INPUT', 'LABEL']));
-  },
-};
-
-/** Known bug: a locked choice can still be switched. */
-export const KnownBugLockedSwitchable: Story = {
-  tags: ['known-bug'],
-  parameters: { configuration: locked },
-  play: async ({ canvasElement, loaded }) => {
-    const { radios } = controls(canvasElement);
-    await expect(disabledStates(radios)).toEqual([false, false]);
-    await userEvent.click(radios[1]);
-    await expect(storedSetting(loaded.store, URL).user).toMatchObject({
-      choice: 'relative',
-    });
   },
 };
 

@@ -147,6 +147,9 @@ export async function expectLegacyFrame(
   await expect(fold).toHaveAttribute('aria-expanded', 'false');
   await userEvent.click(fold);
   await expect(fold).toHaveAttribute('aria-expanded', 'true');
+  await waitFor(() =>
+    expect(frame.querySelector('.accordion-collapse')).toHaveClass('show'),
+  );
   store.set(CONFIGURATION_TOUCHED_REDUCER_ATOM, {
     type: 'set-multiple',
     value: { [url]: true },

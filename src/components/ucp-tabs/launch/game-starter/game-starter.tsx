@@ -82,7 +82,7 @@ function GameStarterInfo(props: {
                     LOGGER.obj(reason).warn();
                     await showModalOk({
                       title: 'warning',
-                      message: reason,
+                      message: () => String(reason),
                     });
                   })
               }

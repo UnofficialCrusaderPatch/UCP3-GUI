@@ -39,6 +39,7 @@ overview.title: "Genel Bakış"
 
 # -- Overview / Game folder (folder picker and recent folders) --
 old.folders: "Son kullanılan klasörlerden birini kullan:"
+old.folders.remove: "Son klasörlerden kaldır"
 overview.folder.invalid: "Kurulamaz. Geçerli oyun klasörü seçin"
 overview.folder.version: "Bu klasördeki framework sürümü:"
 overview.wrong.folder: "Oyun klasörü değil"
@@ -124,8 +125,8 @@ gui.fetching.version: "Son sürüm bilgisi getiriliyor..."
 gui.github.contact: "GitHub ile bağlantı kuruluyor..."
 gui.github.failed: "GitHub bağlantısı başarısız!"
 gui.up.to.date: "Ön uç güncel!"
-gui.update.available.toast.body: "Restart the GUI to install it, or download it from the releases page."
-gui.update.available.toast.title: "GUI Update available!"
+gui.update.available.toast.body: "Kurmak için GUI’yi yeniden başlatın veya sürümler sayfasından indirin."
+gui.update.available.toast.title: "GUI güncellemesi mevcut!"
 overview.update.gui.failed: "Başarısız!"
 overview.update.gui.idle: "Ön uç güncellemesini kontrol et"
 overview.update.gui.running: "Güncelleniyor..."
@@ -141,9 +142,6 @@ extensions.title: "İçerik"
 config.tooltip.customize: "Yapılandırma seçeneklerini özelleştir"
 config.tooltip.install: "Bir paket (zip dosyası) içinden uzantılar kur"
 config.tooltip.pack: "Mevcut uzantıları paylaşmak için zip dosyasına sıkıştır"
-extensions.config.view: "Yapılandırma dosyasını görüntüle"
-extensions.config.viewer.empty: "veri yok"
-extensions.config.viewer.title: "Yapılandırma dosyası görüntüleyici"
 extensions.folder.error.message: "Klasör veya kurulu uzantı eksik, erişilemez ya da önceki bir kuruluma ait olabilir. Kurulumu yeniden seçin ve bir dosya yöneticisinin kullanılabilir olduğunu doğrulayın. Ayrıntılar için günlüğe bakın."
 extensions.folder.error.title: "Klasör açılamadı"
 extensions.folder.open: "Uzantı klasörünü aç (ucp — modüller ve eklentiler)"
@@ -151,11 +149,6 @@ extensions.folder.open: "Uzantı klasörünü aç (ucp — modüller ve eklentil
 # -- Content / Extension lists and rows (active/available lists and row buttons) --
 activate: "Aktifleştir"
 deactivate: "Devre dışı bırak"
-extensions.conflict.status: "durum: {{status}}"
-extensions.conflict.status.applied: "uygulandı"
-extensions.conflict.status.overridden: "geçersiz kılındı"
-extensions.conflict.title: "Yapılandırma çakışması bilgileri"
-extensions.conflict.value: "Değer ({{qualifier}}): {{value}}"
 extensions.customisations: "Özelleştirmeler"
 extensions.extension.modify: "Bu uzantıyı düzenle"
 extensions.extension.priority.higher: "Bu uzantıya daha yüksek öncelik ver. Gerekirse düşük öncelikli uzantıların ayarlarını geçersiz kılar."
@@ -165,6 +158,15 @@ extensions.extension.shell.parent: "Kurulu uzantının bulunduğu klasörü aç"
 extensions.extension.shell.reveal: "Kurulu uzantıyı Dosya Gezgini’nde göster"
 extensions.update.available: "Güncelleme mevcut: {{version}}"
 extensions.update.statusbar: "Bu sürümü bağımlılıklarıyla kur ve ona geç"
+
+# -- Content / Conflict overlay (opened from the exclamation mark on an extension row) --
+extensions.conflict.qualifier.unspecified: "Belirtilmemiş"
+extensions.conflict.status: "durum: {{status}}"
+extensions.conflict.status.applied: "uygulandı"
+extensions.conflict.status.overridden: "geçersiz kılındı"
+extensions.conflict.title: "Yapılandırma çakışması bilgileri"
+extensions.conflict.value: "Değer ({{qualifier}}): {{value}}"
+extensions.conflict.value.object: "<nesne>"
 
 # -- Content / Activation dialogs (dialogs when activating or deactivating) --
 extensions.activate.warning: "{{n}} özelleştirme kaybedeceksiniz. Devam etmek istiyor musunuz?\n\nKaybedilecek özelleştirmeler:\n{{losses}}"
@@ -306,8 +308,11 @@ store.selection.instruction: "(Sol taraftan kurulacak veya kaldırılacak içeri
 store.selection.unknown: "(bilinmeyen durum)"
 
 # -- Store / Install (install errors) --
+content.installation.download.corrupted: "İndirme bozuk: karma değeri eşleşmiyor."
 content.installation.download.source.missing.message: "Bazı içeriklerin indirme kaynağı yok: {{lst}}"
 content.installation.download.source.missing.title: "İçerik kurulamadı"
+content.installation.package.unsupported: "Bu içeriğin hiçbir paketi desteklenen bir yöntem kullanmıyor (github-binary)."
+content.installation.report.row: "{{name}} kurulamadı: {{reason}}"
 
 # -- Store / Old versions (remove-old-versions dialog) --
 store.removeOldVersions.dontWarn: "Bunu bir daha gösterme"
@@ -362,6 +367,7 @@ launch.options.free.envs: "Özel Çevre Değişkenleri:"
 launch.options.game.data.path: "Oyun Veri Dizini Değiştir:"
 launch.options.game.data.path.gone.message: "Oyun veri yolu ayarı kaldırıldı:\n{{gameFolder}}"
 launch.options.game.data.path.gone.title: "Oyun veri dizini sınırına ulaşıldı"
+launch.options.game.data.path.reset: "Varsayılan oyun veri dizinini kullan"
 launch.options.game.data.path.select.title: "Oyun veri dizini seçin"
 launch.options.hide: "Başlatma seçeneklerini gizle"
 launch.options.ucp.log.level: "Dosya Günlük Seviyesi:"
@@ -388,7 +394,7 @@ troubleshooting.launch.fail.title: "Oyun açılmıyor mu?"
 
 # ==== 7. Footer: Status bar at the bottom of the window ====
 
-# -- Footer / Folder (current game folder) --
+# -- Footer / Folder (folder prefix, unused by the current UI) --
 footer.folder: "klasör:"
 
 # -- Footer / Versions (GUI and framework versions) --
@@ -503,6 +509,11 @@ discovery.family.savestate.message: "Bir ailenin üyeleri, kayıtlı oyunların 
 discovery.family.savestate.title: "Geçiş yapılamıyor"
 discovery.family.selected: Seçili yapılandırma
 discovery.family.switch: Yapılandırmayı seç
+
+# -- Shared / Config file viewer (opened from the Content and Customisations toolbars) --
+extensions.config.view: "Yapılandırma dosyasını görüntüle"
+extensions.config.viewer.empty: "veri yok"
+extensions.config.viewer.title: "Yapılandırma dosyası görüntüleyici"
 
 # -- Shared / Profiles and Apply (loading, importing, exporting and applying a configuration) --
 config.load.changed.game: "Oyun ayarı"

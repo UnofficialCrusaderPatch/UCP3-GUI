@@ -39,6 +39,7 @@ overview.title: "Vue d'Ensemble"
 
 # -- Overview / Game folder (folder picker and recent folders) --
 old.folders: "Utiliser un des dossiers récemment utilisés:"
+old.folders.remove: "Retirer des dossiers récents"
 overview.folder.invalid: "Installation impossible. Sélectionnez un dossier de jeu valide"
 overview.folder.version: "Version du framework dans ce dossier:"
 overview.wrong.folder: "Ceci n'est pas un dossier de jeu"
@@ -124,8 +125,8 @@ gui.fetching.version: "Récupération des infos de la dernière version..."
 gui.github.contact: "Prise de contact avec GitHub..."
 gui.github.failed: "Prise de contact avec GitHub échouée!"
 gui.up.to.date: "Le frontend est à jour!"
-gui.update.available.toast.body: "Restart the GUI to install it, or download it from the releases page."
-gui.update.available.toast.title: "GUI Update available!"
+gui.update.available.toast.body: "Redémarrez la GUI pour l’installer, ou téléchargez-la depuis la page des versions."
+gui.update.available.toast.title: "Mise à jour de la GUI disponible !"
 overview.update.gui.failed: "Échec!"
 overview.update.gui.idle: "Vérifications des mises à jour du frontend"
 overview.update.gui.running: "Mise à jour..."
@@ -141,9 +142,6 @@ extensions.title: "Contenu"
 config.tooltip.customize: "Personnaliser les options de configuration"
 config.tooltip.install: "Installer les extensions à partir d'un pack (un fichier zip)"
 config.tooltip.pack: "Ziper les extensions actuelles dans un fichier zip pour le partage"
-extensions.config.view: "Voir le fichier de config"
-extensions.config.viewer.empty: "aucune donnée"
-extensions.config.viewer.title: "Visionneuse du fichier de config"
 extensions.folder.error.message: "Le dossier ou l’extension installée est peut-être introuvable, inaccessible ou lié à une installation précédente. Sélectionnez à nouveau l’installation et vérifiez qu’un gestionnaire de fichiers est disponible. Consultez le journal pour plus de détails."
 extensions.folder.error.title: "Impossible d’ouvrir le dossier"
 extensions.folder.open: "Ouvrir le dossier des extensions (ucp — modules et plugins)"
@@ -151,11 +149,6 @@ extensions.folder.open: "Ouvrir le dossier des extensions (ucp — modules et pl
 # -- Content / Extension lists and rows (active/available lists and row buttons) --
 activate: "Activer"
 deactivate: "Désactiver"
-extensions.conflict.status: "statut : {{status}}"
-extensions.conflict.status.applied: "appliqué"
-extensions.conflict.status.overridden: "écrasé"
-extensions.conflict.title: "Informations sur les conflits de configuration"
-extensions.conflict.value: "Valeur ({{qualifier}}) : {{value}}"
 extensions.customisations: "Personnalisations"
 extensions.extension.modify: Modifier cette extension
 extensions.extension.priority.higher: Donner une priorité plus haute à cette extension. Cela va écraser les paramètres des extensions ayant une priorité plus basse quand il est pertinent de le faire.
@@ -165,6 +158,15 @@ extensions.extension.shell.parent: "Ouvrir le dossier contenant l’extension in
 extensions.extension.shell.reveal: "Afficher l’extension installée dans l’Explorateur de fichiers"
 extensions.update.available: "Mise à jour disponible : {{version}}"
 extensions.update.statusbar: "Installer cette version avec ses dépendances et l'utiliser"
+
+# -- Content / Conflict overlay (opened from the exclamation mark on an extension row) --
+extensions.conflict.qualifier.unspecified: "Non spécifié"
+extensions.conflict.status: "statut : {{status}}"
+extensions.conflict.status.applied: "appliqué"
+extensions.conflict.status.overridden: "écrasé"
+extensions.conflict.title: "Informations sur les conflits de configuration"
+extensions.conflict.value: "Valeur ({{qualifier}}) : {{value}}"
+extensions.conflict.value.object: "<objet>"
 
 # -- Content / Activation dialogs (dialogs when activating or deactivating) --
 extensions.activate.warning: "Vous allez perdre {{n}} personnalisations. Voulez-vous continuer ?\n\nPersonnalisations perdues :\n{{losses}}"
@@ -306,8 +308,11 @@ store.selection.instruction: "(Sélectionnez le contenu à installer ou désinst
 store.selection.unknown: "(état inconnu)"
 
 # -- Store / Install (install errors) --
+content.installation.download.corrupted: "Le téléchargement est corrompu : le hachage ne correspond pas."
 content.installation.download.source.missing.message: "Certains contenus n’ont pas de source de téléchargement : {{lst}}"
 content.installation.download.source.missing.title: "Échec de l’installation du contenu"
+content.installation.package.unsupported: "Aucun paquet de ce contenu n’utilise une méthode prise en charge (github-binary)."
+content.installation.report.row: "Échec de l’installation de {{name}} : {{reason}}"
 
 # -- Store / Old versions (remove-old-versions dialog) --
 store.removeOldVersions.dontWarn: "Ne plus afficher"
@@ -362,6 +367,7 @@ launch.options.free.envs: "Variables d'ENV personnalisées:"
 launch.options.game.data.path: "Changer le répertoire des données du jeu:"
 launch.options.game.data.path.gone.message: "Paramètre du chemin contenant les données du jeu effacé dans:\n{{gameFolder}}"
 launch.options.game.data.path.gone.title: "Limite de répertoires des données du jeu atteinte"
+launch.options.game.data.path.reset: "Utiliser le répertoire de données par défaut du jeu"
 launch.options.game.data.path.select.title: "Selectionnez le répertoire contenant les données du jeu"
 launch.options.hide: "Cacher les options de lancement"
 launch.options.ucp.log.level: "Niveau de Log des Fichiers:"
@@ -388,7 +394,7 @@ troubleshooting.launch.fail.title: "Le jeu ne démarre pas?"
 
 # ==== 7. Footer: Status bar at the bottom of the window ====
 
-# -- Footer / Folder (current game folder) --
+# -- Footer / Folder (folder prefix, unused by the current UI) --
 footer.folder: "dossier:"
 
 # -- Footer / Versions (GUI and framework versions) --
@@ -503,6 +509,11 @@ discovery.family.savestate.message: "Les membres d'une famille doivent apporter 
 discovery.family.savestate.title: "Changement impossible"
 discovery.family.selected: Configuration sélectionnée
 discovery.family.switch: Choisir la configuration
+
+# -- Shared / Config file viewer (opened from the Content and Customisations toolbars) --
+extensions.config.view: "Voir le fichier de config"
+extensions.config.viewer.empty: "aucune donnée"
+extensions.config.viewer.title: "Visionneuse du fichier de config"
 
 # -- Shared / Profiles and Apply (loading, importing, exporting and applying a configuration) --
 config.load.changed.game: "Paramètre du jeu"

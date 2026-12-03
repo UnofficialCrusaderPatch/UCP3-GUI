@@ -39,6 +39,7 @@ overview.title: "概览"
 
 # -- Overview / Game folder (folder picker and recent folders) --
 old.folders: "使用最近使用的文件夹: "
+old.folders.remove: "从最近文件夹中移除"
 overview.folder.invalid: "无法安装。请选择有效的游戏文件夹"
 overview.folder.version: "此文件夹中的框架版本: "
 overview.wrong.folder: "非游戏文件夹"
@@ -124,8 +125,8 @@ gui.fetching.version: "正在获取最新版本信息..."
 gui.github.contact: "正在连接 GitHub..."
 gui.github.failed: "连接 GitHub 失败!"
 gui.up.to.date: "前端已是最新!"
-gui.update.available.toast.body: "Restart the GUI to install it, or download it from the releases page."
-gui.update.available.toast.title: "GUI Update available!"
+gui.update.available.toast.body: "重启 GUI 即可安装，或从发布页面下载。"
+gui.update.available.toast.title: "GUI 有可用更新！"
 overview.update.gui.failed: "失败!"
 overview.update.gui.idle: "检查前端更新"
 overview.update.gui.running: "正在更新..."
@@ -141,9 +142,6 @@ extensions.title: "内容"
 config.tooltip.customize: "自定义配置选项"
 config.tooltip.install: "从压缩包 (zip 文件)安装扩展"
 config.tooltip.pack: "将当前扩展压缩为 zip 以分享"
-extensions.config.view: "查看配置文件"
-extensions.config.viewer.empty: "无数据"
-extensions.config.viewer.title: "配置文件查看器"
 extensions.folder.error.message: "文件夹或已安装的扩展可能缺失、无法访问，或属于之前的安装目录。请重新选择安装目录并确认文件管理器可用。详情请查看日志。"
 extensions.folder.error.title: "无法打开文件夹"
 extensions.folder.open: "打开扩展文件夹（ucp — 模块与插件）"
@@ -151,11 +149,6 @@ extensions.folder.open: "打开扩展文件夹（ucp — 模块与插件）"
 # -- Content / Extension lists and rows (active/available lists and row buttons) --
 activate: "启用"
 deactivate: "停用"
-extensions.conflict.status: "状态：{{status}}"
-extensions.conflict.status.applied: "已应用"
-extensions.conflict.status.overridden: "已被覆盖"
-extensions.conflict.title: "配置冲突信息"
-extensions.conflict.value: "值（{{qualifier}}）：{{value}}"
 extensions.customisations: "自定义"
 extensions.extension.modify: "修改此扩展"
 extensions.extension.priority.higher: "提升此扩展优先级；必要时覆盖低优先级扩展的设置。"
@@ -165,6 +158,15 @@ extensions.extension.shell.parent: "打开已安装扩展所在的文件夹"
 extensions.extension.shell.reveal: "在文件资源管理器中显示已安装的扩展"
 extensions.update.available: "有可用更新：{{version}}"
 extensions.update.statusbar: "安装此版本及其依赖项并切换到该版本"
+
+# -- Content / Conflict overlay (opened from the exclamation mark on an extension row) --
+extensions.conflict.qualifier.unspecified: "未指定"
+extensions.conflict.status: "状态：{{status}}"
+extensions.conflict.status.applied: "已应用"
+extensions.conflict.status.overridden: "已被覆盖"
+extensions.conflict.title: "配置冲突信息"
+extensions.conflict.value: "值（{{qualifier}}）：{{value}}"
+extensions.conflict.value.object: "<对象>"
 
 # -- Content / Activation dialogs (dialogs when activating or deactivating) --
 extensions.activate.warning: "你将丢失 {{n}} 项自定义设置。是否继续？\n\n将丢失的自定义设置：\n{{losses}}"
@@ -306,8 +308,11 @@ store.selection.instruction: " (在左侧选择要安装或卸载的内容)"
 store.selection.unknown: "（未知状态）"
 
 # -- Store / Install (install errors) --
+content.installation.download.corrupted: "下载已损坏：哈希值不匹配。"
 content.installation.download.source.missing.message: "部分内容缺少下载源：{{lst}}"
 content.installation.download.source.missing.title: "安装内容失败"
+content.installation.package.unsupported: "此内容没有使用受支持方式（github-binary）的安装包。"
+content.installation.report.row: "{{name}} 安装失败：{{reason}}"
 
 # -- Store / Old versions (remove-old-versions dialog) --
 store.removeOldVersions.dontWarn: "不再显示"
@@ -362,6 +367,7 @@ launch.options.free.envs: "自定义环境变量: "
 launch.options.game.data.path: "更改游戏数据目录: "
 launch.options.game.data.path.gone.message: "已移除游戏数据路径设置: \n{{gameFolder}}"
 launch.options.game.data.path.gone.title: "已达游戏数据目录数量上限"
+launch.options.game.data.path.reset: "使用默认游戏数据目录"
 launch.options.game.data.path.select.title: "选择游戏数据目录"
 launch.options.hide: "隐藏启动选项"
 launch.options.ucp.log.level: "文件日志级别: "
@@ -388,7 +394,7 @@ troubleshooting.launch.fail.title: "游戏无法启动?"
 
 # ==== 7. Footer: Status bar at the bottom of the window ====
 
-# -- Footer / Folder (current game folder) --
+# -- Footer / Folder (folder prefix, unused by the current UI) --
 footer.folder: "文件夹: "
 
 # -- Footer / Versions (GUI and framework versions) --
@@ -503,6 +509,11 @@ discovery.family.savestate.message: "同一扩展族的成员必须带来存档�
 discovery.family.savestate.title: "无法切换"
 discovery.family.selected: 已选配置
 discovery.family.switch: 选择配置
+
+# -- Shared / Config file viewer (opened from the Content and Customisations toolbars) --
+extensions.config.view: "查看配置文件"
+extensions.config.viewer.empty: "无数据"
+extensions.config.viewer.title: "配置文件查看器"
 
 # -- Shared / Profiles and Apply (loading, importing, exporting and applying a configuration) --
 config.load.changed.game: "游戏设置"

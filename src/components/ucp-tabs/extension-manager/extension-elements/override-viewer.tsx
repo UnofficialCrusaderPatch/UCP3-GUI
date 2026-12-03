@@ -18,6 +18,12 @@ const theme = {
   },
 } as Partial<Components>;
 
+const QUALIFIER_LABELS: Record<string, string> = {
+  required: 'config.qualifier.required',
+  suggested: 'config.qualifier.suggested',
+  unspecified: 'extensions.conflict.qualifier.unspecified',
+};
+
 export type OverrideViewerProps = {
   extension: Extension;
 };
@@ -35,10 +41,13 @@ export function OverrideViewer(
       key: 'extensions.conflict.value',
       args: {
         qualifier:
-          side.qualifier === 'required' || side.qualifier === 'suggested'
-            ? localize(`config.qualifier.${side.qualifier}`)
+          side.qualifier in QUALIFIER_LABELS
+            ? localize(QUALIFIER_LABELS[side.qualifier])
             : side.qualifier,
-        value: side.value instanceof Object ? '<object>' : `(${side.value})`,
+        value:
+          side.value instanceof Object
+            ? localize('extensions.conflict.value.object')
+            : `(${side.value})`,
       },
     });
   const statusLine = (status: string) =>

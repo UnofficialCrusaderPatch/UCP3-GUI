@@ -38,8 +38,7 @@ export async function downloadAndInstallContent(
   const zipSources = installableSources(contentElement);
 
   if (zipSources.length === 0) {
-    /* todo:locale: */
-    const msg = `No package found for this content that supports the methods: github-binary`;
+    const msg = 'content.installation.package.unsupported';
     setStatus({
       action: 'error',
       message: msg,
@@ -106,8 +105,7 @@ export async function downloadAndInstallContent(
 
   const hash = await getHexHashOfFile(destination);
   if (hash.toLowerCase() !== src.hash.toLowerCase()) {
-    /* todo:locale: */
-    const msg = 'hashes not equal, download was corrupted';
+    const msg = 'content.installation.download.corrupted';
     setStatus({
       action: 'error',
       message: msg,

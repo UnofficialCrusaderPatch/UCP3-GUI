@@ -39,6 +39,7 @@ overview.title: "Áttekintés"
 
 # -- Overview / Game folder (folder picker and recent folders) --
 old.folders: "Használj egyet a nemrégiben használt mappák közül:"
+old.folders.remove: "Eltávolítás a legutóbbi mappák közül"
 overview.folder.invalid: "Nem telepíthető. Válassz egy érvényes játék mappát"
 overview.folder.version: "Ebben a mappában található keretrendszer verziója:"
 overview.wrong.folder: "Nem játékmappa"
@@ -124,8 +125,8 @@ gui.fetching.version: "Legújabb verzió információinak lekérdezése..."
 gui.github.contact: "Kapcsolódás GitHub-hoz..."
 gui.github.failed: "GitHub kapcsolat sikertelen!"
 gui.up.to.date: "A frontend naprakész!"
-gui.update.available.toast.body: "Restart the GUI to install it, or download it from the releases page."
-gui.update.available.toast.title: "GUI Update available!"
+gui.update.available.toast.body: "Indítsd újra a GUI-t a telepítéshez, vagy töltsd le a kiadások oldaláról."
+gui.update.available.toast.title: "GUI-frissítés érhető el!"
 overview.update.gui.failed: "Sikertelen!"
 overview.update.gui.idle: "Frontend frissítések keresése"
 overview.update.gui.running: "Frissítés..."
@@ -141,9 +142,6 @@ extensions.title: "Tartalom"
 config.tooltip.customize: "Konfigurációs beállítások testreszabása"
 config.tooltip.install: "Kiegészítők telepítése ZIP fileből"
 config.tooltip.pack: "A jelenlegi kiegészítők becsomagolása ZIP fileba"
-extensions.config.view: "Konfigurációs fájl megtekintése"
-extensions.config.viewer.empty: "nincs adat"
-extensions.config.viewer.title: "Konfigurációs fájl nézet"
 extensions.folder.error.message: "A mappa vagy a telepített bővítmény hiányozhat, nem elérhető, vagy egy korábbi telepítéshez tartozik. Válaszd ki újra a telepítést, és ellenőrizd, hogy elérhető-e fájlkezelő. Részletek a naplóban."
 extensions.folder.error.title: "A mappa nem nyitható meg"
 extensions.folder.open: "Bővítmények mappájának megnyitása (ucp — modulok és bővítmények)"
@@ -151,11 +149,6 @@ extensions.folder.open: "Bővítmények mappájának megnyitása (ucp — modulo
 # -- Content / Extension lists and rows (active/available lists and row buttons) --
 activate: "Aktiválás"
 deactivate: "Kikapcsolás"
-extensions.conflict.status: "állapot: {{status}}"
-extensions.conflict.status.applied: "alkalmazva"
-extensions.conflict.status.overridden: "felülírva"
-extensions.conflict.title: "Konfigurációs ütközések"
-extensions.conflict.value: "Érték ({{qualifier}}): {{value}}"
 extensions.customisations: "Módosítások"
 extensions.extension.modify: "Bővítmény módosítása"
 extensions.extension.priority.higher: "Ennek a bővítménynek magasabb prioritást adj. Felülírja az alacsonyabb prioritású beállításokat, ha releváns."
@@ -165,6 +158,15 @@ extensions.extension.shell.parent: "A telepített bővítményt tartalmazó mapp
 extensions.extension.shell.reveal: "Telepített bővítmény megjelenítése a Fájlkezelőben"
 extensions.update.available: "Frissítés elérhető: {{version}}"
 extensions.update.statusbar: "Ennek a verziónak a telepítése a függőségeivel, és átváltás rá"
+
+# -- Content / Conflict overlay (opened from the exclamation mark on an extension row) --
+extensions.conflict.qualifier.unspecified: "Nincs megadva"
+extensions.conflict.status: "állapot: {{status}}"
+extensions.conflict.status.applied: "alkalmazva"
+extensions.conflict.status.overridden: "felülírva"
+extensions.conflict.title: "Konfigurációs ütközések"
+extensions.conflict.value: "Érték ({{qualifier}}): {{value}}"
+extensions.conflict.value.object: "<objektum>"
 
 # -- Content / Activation dialogs (dialogs when activating or deactivating) --
 extensions.activate.warning: "{{n}} testreszabást fogsz elveszíteni. Folytatod?\n\nElvesző testreszabások:\n{{losses}}"
@@ -306,8 +308,11 @@ store.selection.instruction: "(bal oldalt válaszd ki a tartalmat amit telepíte
 store.selection.unknown: "(ismeretlen állapot)"
 
 # -- Store / Install (install errors) --
+content.installation.download.corrupted: "A letöltés sérült: a hash nem egyezik."
 content.installation.download.source.missing.message: "Egyes tartalmaknak nincs letöltési forrása: {{lst}}"
 content.installation.download.source.missing.title: "Tartalom telepítése sikertelen"
+content.installation.package.unsupported: "Ennek a tartalomnak nincs támogatott módszert használó csomagja (github-binary)."
+content.installation.report.row: "{{name}} telepítése sikertelen: {{reason}}"
 
 # -- Store / Old versions (remove-old-versions dialog) --
 store.removeOldVersions.dontWarn: "Ne jelenjen meg többé"
@@ -362,6 +367,7 @@ launch.options.free.envs: "Egyéni környezeti változók:"
 launch.options.game.data.path: "Játékadatok könyvtárának módosítása:"
 launch.options.game.data.path.gone.message: "Játékadatok elérési út beállítása eltávolítva:\n{{gameFolder}}"
 launch.options.game.data.path.gone.title: "Elérted a játékadat könyvtárkorlátot"
+launch.options.game.data.path.reset: "Alapértelmezett játékadat-könyvtár használata"
 launch.options.game.data.path.select.title: "Válaszd ki a játékadatok könyvtárát"
 launch.options.hide: "Indítási beállítások elrejtése"
 launch.options.ucp.log.level: "Fájlnaplózási szint:"
@@ -388,7 +394,7 @@ troubleshooting.launch.fail.title: "Nem indul a játék?"
 
 # ==== 7. Footer: Status bar at the bottom of the window ====
 
-# -- Footer / Folder (current game folder) --
+# -- Footer / Folder (folder prefix, unused by the current UI) --
 footer.folder: "Mappa:"
 
 # -- Footer / Versions (GUI and framework versions) --
@@ -503,6 +509,11 @@ discovery.family.savestate.message: "Egy család tagjainak ugyanazokat a modulok
 discovery.family.savestate.title: "A váltás nem lehetséges"
 discovery.family.selected: Kiválasztott konfiguráció
 discovery.family.switch: Konfiguráció kiválasztása
+
+# -- Shared / Config file viewer (opened from the Content and Customisations toolbars) --
+extensions.config.view: "Konfigurációs fájl megtekintése"
+extensions.config.viewer.empty: "nincs adat"
+extensions.config.viewer.title: "Konfigurációs fájl nézet"
 
 # -- Shared / Profiles and Apply (loading, importing, exporting and applying a configuration) --
 config.load.changed.game: "Játékbeállítás"

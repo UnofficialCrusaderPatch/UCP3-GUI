@@ -39,6 +39,7 @@ overview.title: "Обзор"
 
 # -- Overview / Game folder (folder picker and recent folders) --
 old.folders: "Используйте одну из недавно использованных папок:"
+old.folders.remove: "Убрать из недавних папок"
 overview.folder.invalid: "Невозможно установить. Выберите правильную папку с игрой"
 overview.folder.version: "Версия основы в этой папке:"
 overview.wrong.folder: "Не папка с игрой"
@@ -124,8 +125,8 @@ gui.fetching.version: "Получение информации о последн
 gui.github.contact: "Связаться с GitHub..."
 gui.github.failed: "Связаться с GitHub не удалось!"
 gui.up.to.date: "Интерфейс обновлен до последней версии!"
-gui.update.available.toast.body: "Restart the GUI to install it, or download it from the releases page."
-gui.update.available.toast.title: "GUI Update available!"
+gui.update.available.toast.body: "Перезапустите GUI, чтобы установить обновление, или скачайте его со страницы релизов."
+gui.update.available.toast.title: "Доступно обновление GUI!"
 overview.update.gui.failed: "Не удалось!"
 overview.update.gui.idle: "Проверить обновления интерфейса"
 overview.update.gui.running: "Обновление..."
@@ -141,9 +142,6 @@ extensions.title: "Контент"
 config.tooltip.customize: "Настройка параметров конфигурации"
 config.tooltip.install: "Установка расширений из пакета (zip-файла)"
 config.tooltip.pack: "Заархивируйте текущие расширения в zip-файл для совместного использования"
-extensions.config.view: 'Просмотр файла конфигурации'
-extensions.config.viewer.empty: "нет данных"
-extensions.config.viewer.title: "Просмотр файла конфигурации"
 extensions.folder.error.message: "Папка или установленное расширение могут отсутствовать, быть недоступны или относиться к предыдущей установке. Выберите установку снова и проверьте наличие файлового менеджера. Подробности в журнале."
 extensions.folder.error.title: "Не удалось открыть папку"
 extensions.folder.open: "Открыть папку расширений (ucp — модули и плагины)"
@@ -151,11 +149,6 @@ extensions.folder.open: "Открыть папку расширений (ucp —
 # -- Content / Extension lists and rows (active/available lists and row buttons) --
 activate: "Активировать"
 deactivate: "Деактивировать"
-extensions.conflict.status: "статус: {{status}}"
-extensions.conflict.status.applied: "применено"
-extensions.conflict.status.overridden: "переопределено"
-extensions.conflict.title: "Сведения о конфликтах конфигурации"
-extensions.conflict.value: "Значение ({{qualifier}}): {{value}}"
 extensions.customisations: Настройки
 extensions.extension.modify: Модифицировать это расширение
 extensions.extension.priority.higher: Присвойте этому расширению более высокий приоритет. Оно будет перезаписывать настройки расширений с более низким приоритетом, когда это необходимо.
@@ -165,6 +158,15 @@ extensions.extension.shell.parent: "Открыть папку с установ�
 extensions.extension.shell.reveal: "Показать установленное расширение в Проводнике"
 extensions.update.available: "Доступно обновление: {{version}}"
 extensions.update.statusbar: "Установить эту версию с зависимостями и переключиться на неё"
+
+# -- Content / Conflict overlay (opened from the exclamation mark on an extension row) --
+extensions.conflict.qualifier.unspecified: "Не указано"
+extensions.conflict.status: "статус: {{status}}"
+extensions.conflict.status.applied: "применено"
+extensions.conflict.status.overridden: "переопределено"
+extensions.conflict.title: "Сведения о конфликтах конфигурации"
+extensions.conflict.value: "Значение ({{qualifier}}): {{value}}"
+extensions.conflict.value.object: "<объект>"
 
 # -- Content / Activation dialogs (dialogs when activating or deactivating) --
 extensions.activate.warning: "Вы потеряете {{n}} пользовательских настроек. Продолжить?\n\nБудут потеряны настройки:\n{{losses}}"
@@ -306,8 +308,11 @@ store.selection.instruction: "(выберите содержимое для ус
 store.selection.unknown: "(неизвестное состояние)"
 
 # -- Store / Install (install errors) --
+content.installation.download.corrupted: "Загрузка повреждена: хеш не совпадает."
 content.installation.download.source.missing.message: "У части контента отсутствует источник загрузки: {{lst}}"
 content.installation.download.source.missing.title: "Не удалось установить контент"
+content.installation.package.unsupported: "Ни один пакет этого контента не использует поддерживаемый способ (github-binary)."
+content.installation.report.row: "Не удалось установить {{name}}: {{reason}}"
 
 # -- Store / Old versions (remove-old-versions dialog) --
 store.removeOldVersions.dontWarn: "Больше не показывать"
@@ -362,6 +367,7 @@ launch.options.free.envs: "Пользовательские переменные
 launch.options.game.data.path: "Изменить каталог игровых данных:"
 launch.options.game.data.path.gone.message: "Удалена настройка пути к игровым данным для:\n{{gameFolder}}"
 launch.options.game.data.path.gone.title: "Достигнут предел каталога игровых данных"
+launch.options.game.data.path.reset: "Использовать каталог игровых данных по умолчанию"
 launch.options.game.data.path.select.title: "Выберите каталог данных игры"
 launch.options.hide: "Скрыть параметры запуска"
 launch.options.ucp.log.level: "Уровень журнала файлов:"
@@ -388,7 +394,7 @@ troubleshooting.launch.fail.title: "Игра не запускается?"
 
 # ==== 7. Footer: Status bar at the bottom of the window ====
 
-# -- Footer / Folder (current game folder) --
+# -- Footer / Folder (folder prefix, unused by the current UI) --
 footer.folder: "папка:"
 
 # -- Footer / Versions (GUI and framework versions) --
@@ -503,6 +509,11 @@ discovery.family.savestate.message: "Члены семейства должны 
 discovery.family.savestate.title: "Смена невозможна"
 discovery.family.selected: Выбранная конфигурация
 discovery.family.switch: Выбрать конфигурацию
+
+# -- Shared / Config file viewer (opened from the Content and Customisations toolbars) --
+extensions.config.view: 'Просмотр файла конфигурации'
+extensions.config.viewer.empty: "нет данных"
+extensions.config.viewer.title: "Просмотр файла конфигурации"
 
 # -- Shared / Profiles and Apply (loading, importing, exporting and applying a configuration) --
 config.load.changed.game: "Настройка игры"

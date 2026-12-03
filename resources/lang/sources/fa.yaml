@@ -39,6 +39,7 @@ overview.title: "مرور کلی"
 
 # -- Overview / Game folder (folder picker and recent folders) --
 old.folders: "یکی از پوشه‌های اخیر را انتخاب کنید:"
+old.folders.remove: "حذف از پوشه‌های اخیر"
 overview.folder.invalid: "نصب ممکن نیست؛ پوشهٔ بازی را درست انتخاب کنید"
 overview.folder.version: "نسخهٔ فریم‌ورک در این پوشه:"
 overview.wrong.folder: "پوشهٔ بازی نیست"
@@ -124,8 +125,8 @@ gui.fetching.version: "در حال دریافت اطلاعات نسخه…"
 gui.github.contact: "درحال تماس با GitHub…"
 gui.github.failed: "ارتباط با GitHub ناموفق!"
 gui.up.to.date: "رابط به‌روز است!"
-gui.update.available.toast.body: "Restart the GUI to install it, or download it from the releases page."
-gui.update.available.toast.title: "GUI Update available!"
+gui.update.available.toast.body: "برای نصب، GUI را دوباره راه‌اندازی کنید یا آن را از صفحهٔ انتشارها دانلود کنید."
+gui.update.available.toast.title: "به‌روزرسانی GUI در دسترس است!"
 overview.update.gui.failed: "ناموفق"
 overview.update.gui.idle: "بررسی به‌روزرسانی رابط"
 overview.update.gui.running: "درحال به‌روزرسانی…"
@@ -141,9 +142,6 @@ extensions.title: "محتوا"
 config.tooltip.customize: "گزینه‌های پیکربندی را شخصی‌سازی کن"
 config.tooltip.install: "نصب افزونه‌ها از یک بسته (zip)"
 config.tooltip.pack: "فشرده‌سازی افزونه‌های فعلی برای اشتراک‌گذاری"
-extensions.config.view: "مشاهدهٔ فایل پیکربندی"
-extensions.config.viewer.empty: "بدون داده"
-extensions.config.viewer.title: "نمایشگر فایل پیکربندی"
 extensions.folder.error.message: "ممکن است پوشه یا افزونهٔ نصب‌شده وجود نداشته باشد، در دسترس نباشد یا متعلق به نصب قبلی باشد. نصب بازی را دوباره انتخاب کنید و مطمئن شوید مدیر فایل در دسترس است. برای جزئیات گزارش را ببینید."
 extensions.folder.error.title: "باز کردن پوشه ممکن نشد"
 extensions.folder.open: "باز کردن پوشهٔ افزونه‌ها (ucp — ماژول‌ها و پلاگین‌ها)"
@@ -151,11 +149,6 @@ extensions.folder.open: "باز کردن پوشهٔ افزونه‌ها (ucp —
 # -- Content / Extension lists and rows (active/available lists and row buttons) --
 activate: "فعال‌سازی"
 deactivate: "غیرفعال‌سازی"
-extensions.conflict.status: "وضعیت: {{status}}"
-extensions.conflict.status.applied: "اعمال‌شده"
-extensions.conflict.status.overridden: "بازنویسی‌شده"
-extensions.conflict.title: "اطلاعات تعارض پیکربندی"
-extensions.conflict.value: "مقدار ({{qualifier}}): {{value}}"
 extensions.customisations: "شخصی‌سازی‌ها"
 extensions.extension.modify: "ویرایش افزونه"
 extensions.extension.priority.higher: "اولویت بالاتر برای این افزونه؛ تنظیمات افزونه‌های با اولویت کمتر را لغو می‌کند."
@@ -165,6 +158,15 @@ extensions.extension.shell.parent: "باز کردن پوشهٔ دربرگیرن�
 extensions.extension.shell.reveal: "نمایش افزونهٔ نصب‌شده در مرورگر فایل"
 extensions.update.available: "به‌روزرسانی موجود است: {{version}}"
 extensions.update.statusbar: "نصب این نسخه با وابستگی‌هایش و جایگزینی نسخهٔ فعلی"
+
+# -- Content / Conflict overlay (opened from the exclamation mark on an extension row) --
+extensions.conflict.qualifier.unspecified: "نامشخص"
+extensions.conflict.status: "وضعیت: {{status}}"
+extensions.conflict.status.applied: "اعمال‌شده"
+extensions.conflict.status.overridden: "بازنویسی‌شده"
+extensions.conflict.title: "اطلاعات تعارض پیکربندی"
+extensions.conflict.value: "مقدار ({{qualifier}}): {{value}}"
+extensions.conflict.value.object: "<شیء>"
 
 # -- Content / Activation dialogs (dialogs when activating or deactivating) --
 extensions.activate.warning: "تعداد {{n}} سفارشی‌سازی را از دست خواهید داد. آیا ادامه می‌دهید؟\n\nسفارشی‌سازی‌های از دست‌رفته:\n{{losses}}"
@@ -306,8 +308,11 @@ store.selection.instruction: "(از چپ محتوا را برای نصب/حذف 
 store.selection.unknown: "(وضعیت نامشخص)"
 
 # -- Store / Install (install errors) --
+content.installation.download.corrupted: "فایل دانلودشده خراب است: هش آن مطابقت ندارد."
 content.installation.download.source.missing.message: "برخی محتواها منبع دانلود ندارند: {{lst}}"
 content.installation.download.source.missing.title: "نصب محتوا ناموفق بود"
+content.installation.package.unsupported: "هیچ بسته‌ای از این محتوا از روش پشتیبانی‌شده (github-binary) استفاده نمی‌کند."
+content.installation.report.row: "نصب {{name}} ناموفق بود: {{reason}}"
 
 # -- Store / Old versions (remove-old-versions dialog) --
 store.removeOldVersions.dontWarn: "دیگر نشان داده نشود"
@@ -362,6 +367,7 @@ launch.options.free.envs: "متغیرهای ENV سفارشی:"
 launch.options.game.data.path: "تغییر مسیر دادهٔ بازی:"
 launch.options.game.data.path.gone.message: "تنظیم مسیر دادهٔ بازی حذف شد:\n{{gameFolder}}"
 launch.options.game.data.path.gone.title: "به حد مسیرهای دادهٔ بازی رسیدید"
+launch.options.game.data.path.reset: "استفاده از مسیر پیش‌فرض دادهٔ بازی"
 launch.options.game.data.path.select.title: "انتخاب مسیر دادهٔ بازی"
 launch.options.hide: "مخفی‌کردن گزینه‌های اجرا"
 launch.options.ucp.log.level: "سطح لاگ فایل:"
@@ -388,7 +394,7 @@ troubleshooting.launch.fail.title: "بازی اجرا نمی‌شود؟"
 
 # ==== 7. Footer: Status bar at the bottom of the window ====
 
-# -- Footer / Folder (current game folder) --
+# -- Footer / Folder (folder prefix, unused by the current UI) --
 footer.folder: "پوشه:"
 
 # -- Footer / Versions (GUI and framework versions) --
@@ -503,6 +509,11 @@ discovery.family.savestate.message: "اعضای یک خانواده باید ه�
 discovery.family.savestate.title: "تغییر ممکن نیست"
 discovery.family.selected: پیکربندی انتخاب‌شده
 discovery.family.switch: انتخاب پیکربندی
+
+# -- Shared / Config file viewer (opened from the Content and Customisations toolbars) --
+extensions.config.view: "مشاهدهٔ فایل پیکربندی"
+extensions.config.viewer.empty: "بدون داده"
+extensions.config.viewer.title: "نمایشگر فایل پیکربندی"
 
 # -- Shared / Profiles and Apply (loading, importing, exporting and applying a configuration) --
 config.load.changed.game: "تنظیم بازی"

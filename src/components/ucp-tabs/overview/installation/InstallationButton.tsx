@@ -100,10 +100,7 @@ export function InstallationButton() {
 
           const gameFolder = getStore().get(GAME_FOLDER_ATOM);
           if (gameFolder === '') {
-            createStatusToast(
-              ToastType.ERROR,
-              'Game folder in bad state. Cannot save framework to disk.', // TODO: needs localization
-            );
+            createStatusToast(ToastType.ERROR, 'overview.folder.invalid');
             return;
           }
 

@@ -96,6 +96,8 @@ export default function RecentFolders() {
                 <button
                   className="recent-folders-remove"
                   type="button"
+                  aria-label={localize('old.folders.remove')}
+                  title={localize('old.folders.remove')}
                   onClick={() => removeFromRecentFolders(recentFolder)}
                 >
                   <TrashFill color="white" />

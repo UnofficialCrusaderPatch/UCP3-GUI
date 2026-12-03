@@ -39,6 +39,7 @@ overview.title: "Overview"
 
 # -- Overview / Game folder (folder picker and recent folders) --
 old.folders: "Use one of the recently used folders:"
+old.folders.remove: "Remove from recent folders"
 overview.folder.invalid: "Cannot install. Select a valid game folder"
 overview.folder.version: "Framework version in this folder:"
 overview.wrong.folder: "Not a game folder"
@@ -141,9 +142,6 @@ extensions.title: "Content"
 config.tooltip.customize: "Customise configuration options"
 config.tooltip.install: "Install extensions from a pack (a zip file)"
 config.tooltip.pack: "Zip the current extensions to a zip file for sharing"
-extensions.config.view: 'View config file'
-extensions.config.viewer.empty: "no data"
-extensions.config.viewer.title: "Config File Viewer"
 extensions.folder.error.message: The folder or installed extension may be missing, inaccessible, or belong to a previous installation. Select the installation again and check that a file manager is available. See the log for details.
 extensions.folder.error.title: Could not open folder
 extensions.folder.open: Open extensions folder (ucp — modules and plugins)
@@ -151,11 +149,6 @@ extensions.folder.open: Open extensions folder (ucp — modules and plugins)
 # -- Content / Extension lists and rows (active/available lists and row buttons) --
 activate: "Activate"
 deactivate: "Deactivate"
-extensions.conflict.status: "status: {{status}}"
-extensions.conflict.status.applied: "applied"
-extensions.conflict.status.overridden: "overridden"
-extensions.conflict.title: "Configuration Conflict Information"
-extensions.conflict.value: "{{qualifier}} value: {{value}}"
 extensions.customisations: Customisations
 extensions.extension.modify: Modify this extension
 extensions.extension.priority.higher: Give this extension higher priority. It will override settings from lower priority extensions when relevant.
@@ -165,6 +158,15 @@ extensions.extension.shell.parent: Open the installed extension’s containing f
 extensions.extension.shell.reveal: Show installed extension in File Explorer
 extensions.update.available: "Update available: {{version}}"
 extensions.update.statusbar: "Install this version with its dependencies and switch to it"
+
+# -- Content / Conflict overlay (opened from the exclamation mark on an extension row) --
+extensions.conflict.qualifier.unspecified: "Unspecified"
+extensions.conflict.status: "status: {{status}}"
+extensions.conflict.status.applied: "applied"
+extensions.conflict.status.overridden: "overridden"
+extensions.conflict.title: "Configuration Conflict Information"
+extensions.conflict.value: "{{qualifier}} value: {{value}}"
+extensions.conflict.value.object: "<object>"
 
 # -- Content / Activation dialogs (dialogs when activating or deactivating) --
 extensions.activate.warning: "You will lose {{n}} customisations. Do you want to proceed?\n\nLosing customisations:\n{{losses}}"
@@ -306,8 +308,11 @@ store.selection.instruction: "(select content to install or uninstall on the lef
 store.selection.unknown: "(unknown state)"
 
 # -- Store / Install (install errors) --
+content.installation.download.corrupted: "The download is corrupted: its hash does not match."
 content.installation.download.source.missing.message: "Some content doesn't have a download source: {{lst}}"
 content.installation.download.source.missing.title: "Failed to install content"
+content.installation.package.unsupported: "No package of this content uses a supported method (github-binary)."
+content.installation.report.row: "Installation of {{name}} failed: {{reason}}"
 
 # -- Store / Old versions (remove-old-versions dialog) --
 store.removeOldVersions.dontWarn: "Don't show this again"
@@ -362,6 +367,7 @@ launch.options.free.envs: "Custom ENV Variables:"
 launch.options.game.data.path: "Change Game Data Directory:"
 launch.options.game.data.path.gone.message: "Removed game data path setting for:\n{{gameFolder}}"
 launch.options.game.data.path.gone.title: "Reached game data directory limit"
+launch.options.game.data.path.reset: "Use the default game data directory"
 launch.options.game.data.path.select.title: "Select game data directory"
 launch.options.hide: "Hide launch options"
 launch.options.ucp.log.level: "File Log Level:"
@@ -388,7 +394,7 @@ troubleshooting.launch.fail.title: "Game not running?"
 
 # ==== 7. Footer: Status bar at the bottom of the window ====
 
-# -- Footer / Folder (current game folder) --
+# -- Footer / Folder (folder prefix, unused by the current UI) --
 footer.folder: "folder:"
 
 # -- Footer / Versions (GUI and framework versions) --
@@ -503,6 +509,11 @@ discovery.family.savestate.message: "Members of a family must bring in the same 
 discovery.family.savestate.title: "Switch not possible"
 discovery.family.selected: Selected configuration
 discovery.family.switch: Select configuration
+
+# -- Shared / Config file viewer (opened from the Content and Customisations toolbars) --
+extensions.config.view: 'View config file'
+extensions.config.viewer.empty: "no data"
+extensions.config.viewer.title: "Config File Viewer"
 
 # -- Shared / Profiles and Apply (loading, importing, exporting and applying a configuration) --
 config.load.changed.game: "Game setting"

@@ -30,6 +30,7 @@ import {
   CONFIGURATION_SUGGESTIONS_REDUCER_ATOM,
 } from '../../../../../function/configuration/derived-state';
 import { createSpecifiedStyleIfSpecifiedAndTouched } from './specified/SpecifiedStyle';
+import RadioGroup from '../../../../general/radio-group';
 
 const LOGGER = new Logger('CreateUCP2SliderChoice.tsx');
 
@@ -126,6 +127,21 @@ function CreateUCP2SliderChoice(args: {
 
   const setStatusBarMessage = useSetAtom(STATUS_BAR_MESSAGE_ATOM);
 
+  const save = (newValue: typeof value) => {
+    setUserConfiguration({
+      type: 'set-multiple',
+      value: Object.fromEntries([[url, newValue]]),
+    });
+    setConfiguration({
+      type: 'set-multiple',
+      value: Object.fromEntries([[url, newValue]]),
+    });
+    setConfigurationTouched({
+      type: 'set-multiple',
+      value: Object.fromEntries([[url, true]]),
+    });
+  };
+
   // eslint-disable-next-line react/jsx-no-useless-fragment
   let headerElement = <></>;
   if (hasHeader) {
@@ -139,24 +155,9 @@ function CreateUCP2SliderChoice(args: {
           checked={
             value.enabled === undefined ? false : (value.enabled as boolean)
           }
-          onChange={(event) => {
-            setUserConfiguration({
-              type: 'set-multiple',
-              value: Object.fromEntries([
-                [url, { ...value, ...{ enabled: event.target.checked } }],
-              ]),
-            });
-            setConfiguration({
-              type: 'set-multiple',
-              value: Object.fromEntries([
-                [url, { ...value, ...{ enabled: event.target.checked } }],
-              ]),
-            });
-            setConfigurationTouched({
-              type: 'set-multiple',
-              value: Object.fromEntries([[url, true]]),
-            });
-          }}
+          onChange={(event) =>
+            save({ ...value, enabled: event.target.checked })
+          }
           disabled={isDisabled}
         />
         <label className="fs-6" htmlFor={`${url}-header`}>
@@ -166,7 +167,15 @@ function CreateUCP2SliderChoice(args: {
     );
   }
 
-  const radios = choices.map((choice: UCP2SliderChoiceContent) => {
+  const saveSlider = (name: string, slider: number) =>
+    save({
+      ...value,
+      choices: { ...value.choices, [name]: { ...value.choices[name], slider } },
+    });
+  const onClickRadio = (newValue: string) =>
+    save({ ...value, choice: newValue });
+
+  const options = choices.map((choice: UCP2SliderChoiceContent) => {
     const factor =
       1 /
       // eslint-disable-next-line no-nested-ternary
@@ -182,73 +191,13 @@ function CreateUCP2SliderChoice(args: {
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const [localValue, setLocalValue] = useAtom(localValueAtom);
 
-    const onClickRadio = (newValue: string) => {
-      setUserConfiguration({
-        type: 'set-multiple',
-        value: Object.fromEntries([
-          [url, { ...value, ...{ choice: newValue } }],
-        ]),
-      });
-      setConfiguration({
-        type: 'set-multiple',
-        value: Object.fromEntries([
-          [url, { ...value, ...{ choice: newValue } }],
-        ]),
-      });
-      setConfigurationTouched({
-        type: 'set-multiple',
-        value: Object.fromEntries([[url, true]]),
-      });
-      configuration[url] = newValue;
-    };
-
-    return (
-      // eslint-disable-next-line jsx-a11y/label-has-associated-control
-      <div
-        key={choice.name}
-        className={`form-check sword-checkbox `}
-        onMouseEnter={() => {
-          setStatusBarMessage(statusBarMessage);
-        }}
-        onMouseLeave={() => {
-          setStatusBarMessage(undefined);
-        }}
-      >
-        <div>
-          <input
-            type="radio"
-            className="form-check-input"
-            name={choice.name}
-            id={`${url}-radio-${choice.name}`}
-            disabled={isDisabled || !value.enabled}
-            checked={value.choice === choice.name}
-            onChange={() => {}}
-            onClick={() => {
-              onClickRadio(choice.name);
-            }}
-          />
-          <label
-            className="form-check-label"
-            htmlFor={`${url}-radio-${choice.name}`}
-          >
-            {choice.text}
-          </label>
-        </div>
-        {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
+    const slot = (state: { active: boolean; disabled: boolean }) => {
+      const rowDisabled = state.disabled || !state.active;
+      return (
         <div className="col" style={{ marginLeft: 0, marginBottom: 0 }}>
           <div className="row">
             <div className="col-auto">
-              <Form.Label
-                disabled={
-                  !isEnabled ||
-                  disabled ||
-                  !value.enabled ||
-                  value.choice !== choice.name ||
-                  isDisabled
-                }
-              >
-                {choice.min}
-              </Form.Label>
+              <Form.Label disabled={rowDisabled}>{choice.min}</Form.Label>
             </div>
             <div className="col-7">
               <Form.Range
@@ -258,53 +207,17 @@ function CreateUCP2SliderChoice(args: {
                 max={choice.max * factor}
                 step={choice.step * factor}
                 id={`${url}-slider`}
-                // size="sm"
-                // variant="primary"
                 value={localValue}
-                // tooltipLabel={(currentValue) =>
-                //  (currentValue / factor).toString()
-                // }
-                onMouseUp={() => {
-                  const newValue = { ...value };
-                  newValue.choices[choice.name].slider = localValue / factor;
-                  setUserConfiguration({
-                    type: 'set-multiple',
-                    value: Object.fromEntries([[url, newValue]]),
-                  });
-                  setConfiguration({
-                    type: 'set-multiple',
-                    value: Object.fromEntries([[url, newValue]]),
-                  });
-                  setConfigurationTouched({
-                    type: 'set-multiple',
-                    value: Object.fromEntries([[url, true]]),
-                  });
-                }}
+                onMouseUp={() => saveSlider(choice.name, localValue / factor)}
                 onChange={(event) => {
                   const rawValue = parseFloat(event.target.value);
                   setLocalValue(rawValue);
                 }}
-                disabled={
-                  !isEnabled ||
-                  disabled ||
-                  !value.enabled ||
-                  value.choice !== choice.name ||
-                  isDisabled
-                }
+                disabled={rowDisabled}
               />
             </div>
             <div className="col-1">
-              <Form.Label
-                disabled={
-                  !isEnabled ||
-                  disabled ||
-                  !value.enabled ||
-                  value.choice !== choice.name ||
-                  isDisabled
-                }
-              >
-                {choice.max}
-              </Form.Label>
+              <Form.Label disabled={rowDisabled}>{choice.max}</Form.Label>
             </div>
             <div className="col-2">
               <Form.Control
@@ -324,36 +237,18 @@ function CreateUCP2SliderChoice(args: {
                 value={localValue / factor}
                 onChange={(event) => {
                   const rawValue = parseFloat(event.target.value);
-                  const newLocalValue = rawValue * factor;
-                  setLocalValue(newLocalValue);
-                  const newValue = { ...value };
-                  newValue.choices[choice.name].slider = rawValue;
-                  setUserConfiguration({
-                    type: 'set-multiple',
-                    value: Object.fromEntries([[url, newValue]]),
-                  });
-                  setConfiguration({
-                    type: 'set-multiple',
-                    value: Object.fromEntries([[url, newValue]]),
-                  });
-                  setConfigurationTouched({
-                    type: 'set-multiple',
-                    value: Object.fromEntries([[url, true]]),
-                  });
+                  setLocalValue(rawValue * factor);
+                  saveSlider(choice.name, rawValue);
                 }}
-                disabled={
-                  !isEnabled ||
-                  disabled ||
-                  !value.enabled ||
-                  value.choice !== choice.name ||
-                  isDisabled
-                }
+                disabled={rowDisabled}
               />
             </div>
           </div>
         </div>
-      </div>
-    );
+      );
+    };
+
+    return { value: choice.name, label: choice.text, slot };
   });
 
   const [showPopover, setShowPopover] = useState(false);
@@ -393,10 +288,25 @@ function CreateUCP2SliderChoice(args: {
       </Accordion.Header>
       <Accordion.Body>
         <p>{text}</p>
-        <div // Radiogroup
-          className={isDisabled ? 'disabled' : ''}
+        <div
+          onMouseEnter={() => {
+            setStatusBarMessage(statusBarMessage);
+          }}
+          onMouseLeave={() => {
+            setStatusBarMessage(undefined);
+          }}
         >
-          {radios}
+          <RadioGroup
+            variant="sword"
+            name={url}
+            label={header}
+            className={isDisabled ? 'disabled' : ''}
+            value={value.choice}
+            options={options}
+            onSelect={onClickRadio}
+            onReselect={onClickRadio}
+            disabled={isDisabled || !value.enabled}
+          />
         </div>
       </Accordion.Body>
     </Accordion>

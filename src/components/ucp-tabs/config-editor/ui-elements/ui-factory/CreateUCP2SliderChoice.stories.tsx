@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, fireEvent, userEvent, within } from 'storybook/test';
+import { expect, fireEvent, userEvent, waitFor, within } from 'storybook/test';
 import CreateUCP2SliderChoice from './CreateUCP2SliderChoice';
 import { UCP2SliderChoiceDisplayConfigElement } from '../../../../../config/ucp/common';
 import { getConfigDefaults } from '../../../../../config/ucp/extension-util';
@@ -55,6 +55,82 @@ export const Off: Story = {
       Array(6).fill(true),
     );
   },
+};
+
+export const EnableToggle: Story = {
+  play: async ({ canvasElement, loaded }) => {
+    const header = within(canvasElement).getByRole('checkbox');
+    const write = async (on: boolean) => {
+      await userEvent.click(header);
+      const value = { ...(DEFINED[URL] as object), enabled: on };
+      await expect(storedSetting(loaded.store, URL)).toMatchObject({
+        user: value,
+        full: value,
+        touched: true,
+      });
+    };
+    await write(true);
+    await expect(controls(canvasElement).radios[0]).toBeEnabled();
+    await write(false);
+    await expect(controls(canvasElement).radios[0]).toBeDisabled();
+  },
+};
+
+export const ReselectDefault: Story = {
+  parameters: { configuration: { defined: { [URL]: enabled() } } },
+  play: async ({ canvasElement, loaded }) => {
+    const [first] = controls(canvasElement).radios;
+    await expect(first).toBeChecked();
+    await expect(storedSetting(loaded.store, URL).user).toBeUndefined();
+    await userEvent.click(first);
+    await expect(storedSetting(loaded.store, URL)).toMatchObject({
+      user: enabled(),
+      full: enabled(),
+      touched: true,
+    });
+  },
+};
+
+async function expectNoWrite(
+  canvasElement: HTMLElement,
+  store: Parameters<typeof storedSetting>[0],
+) {
+  const { radios, ranges, numbers } = controls(canvasElement);
+  const header = within(canvasElement).getByRole('checkbox');
+  await expect(
+    disabledStates([
+      header as HTMLInputElement,
+      ...radios,
+      ...ranges,
+      ...numbers,
+    ]),
+  ).toEqual(Array(7).fill(true));
+  await userEvent.click(radios[1]);
+  await userEvent.click(header);
+  await expect(storedSetting(store, URL)).toMatchObject({
+    user: enabled(),
+    touched: undefined,
+  });
+}
+
+export const ParentDisabled: Story = {
+  args: { disabled: true },
+  parameters: { configuration: saved() },
+  play: async ({ canvasElement, loaded }) =>
+    expectNoWrite(canvasElement, loaded.store),
+};
+
+const GATE = 'ucp.ai_addattack_gate';
+export const PredicateDisabled: Story = {
+  args: { spec: { ...SPEC, enabled: GATE } },
+  parameters: {
+    configuration: {
+      defined: { ...DEFINED, [GATE]: false },
+      user: { [URL]: enabled(), [GATE]: false },
+    },
+  },
+  play: async ({ canvasElement, loaded }) =>
+    expectNoWrite(canvasElement, loaded.store),
 };
 
 export const ActiveFirst: Story = {
@@ -146,33 +222,47 @@ export const RTL: Story = {
   },
 };
 
-/**
- * Known bug: the radios are named after the choice key, not the setting, so
- * arrow keys do not move the choice and equal keys of two settings form one
- * group.
- */
-export const KnownBugNoArrowKeys: Story = {
-  tags: ['known-bug'],
+export const ArrowKeys: Story = {
   parameters: { configuration: saved() },
-  play: async ({ canvasElement }) => {
-    await expect(
-      controls(canvasElement).radios.map((input) => input.name),
-    ).toEqual(['absolute', 'relative']);
+  play: async ({ canvasElement, loaded }) => {
+    const { radios } = controls(canvasElement);
+    await expect(radios.map((input) => input.name)).toEqual([URL, URL]);
+    await expect(radios.map((input) => input.id)).toEqual([
+      `${URL}-radio-absolute`,
+      `${URL}-radio-relative`,
+    ]);
+    radios[0].focus();
+    await userEvent.keyboard('{ArrowDown}');
+    await expect(radios[1]).toBeChecked();
+    await expect(storedSetting(loaded.store, URL).user).toEqual(
+      enabled({ choice: 'relative' }),
+    );
   },
 };
 
-/** Known bug: a typed number overwrites the default, so Reset cannot restore it. */
-export const KnownBugDefaultOverwritten: Story = {
-  tags: ['known-bug'],
+export const ResetRestoresDefault: Story = {
   parameters: { configuration: { defined: { [URL]: enabled() } } },
   play: async ({ canvasElement, loaded }) => {
     fireEvent.change(controls(canvasElement).numbers[0], {
       target: { value: '9' },
     });
-    await expect(
-      (storedSetting(loaded.store, URL).defined as ReturnType<typeof enabled>)
-        .choices.absolute.slider,
-    ).toBe(9);
+    let stored = storedSetting(loaded.store, URL);
+    await expect(stored.user).toEqual(
+      enabled({
+        choices: { absolute: { slider: 9 }, relative: { slider: 0.3 } },
+      }),
+    );
+    await expect(stored.defined).toEqual(enabled());
+    await userEvent.hover(canvasElement.querySelector('.ucp-accordion')!);
+    await userEvent.click(
+      await within(canvasElement).findByRole('button', { name: 'Reset' }),
+    );
+    stored = storedSetting(loaded.store, URL);
+    await expect(stored.user).toBeUndefined();
+    await expect(stored.full).toEqual(enabled());
+    await waitFor(() =>
+      expect(controls(canvasElement).numbers[0]).toHaveValue(5),
+    );
   },
 };
 

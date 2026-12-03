@@ -33,8 +33,9 @@ export const Any: Story = {
     const [any, all] = group.getAllByRole('radio') as HTMLInputElement[];
     await expect(group.getByRole('radio', { name: 'OR' })).toBe(any);
     await expect(any.checked).toBe(true);
-    await expect(any.name).not.toBe('');
-    await expect(any.name).toBe(all.name);
+    const { id } = screen.getByRole('dialog');
+    await expect([any.name, all.name]).toEqual([`${id}-mode`, `${id}-mode`]);
+    await expect([any.id, all.id]).toEqual([`${id}-any`, `${id}-all`]);
     await userEvent.click(all);
     await expect(args.onChange).toHaveBeenCalledOnce();
     await expect(args.onChange).toHaveBeenCalledWith({

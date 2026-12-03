@@ -6,6 +6,7 @@ import { Funnel, FunnelFill } from 'react-bootstrap-icons';
 import { LANGUAGE_ATOM } from '../../../../function/gui-settings/settings';
 import { DiscoveryFilter } from '../../../../function/content/discovery/search';
 import { useMessage } from '../../../general/message';
+import RadioGroup from '../../../general/radio-group';
 import './discovery.css';
 
 type FilterProps = {
@@ -208,31 +209,27 @@ export function DiscoveryFilterButton({
                 setOpen(false);
             }}
           >
-            <div
+            <RadioGroup
+              variant="caption"
+              captionClass="discovery-sword"
               className="discovery-tag-mode"
-              role="radiogroup"
-              aria-label={localize('discovery.tagFilter')}
-            >
-              <span>{localize('discovery.tagFilter')}</span>
-              {(['any', 'all'] as const).map((match) => (
-                <label
-                  className="discovery-sword"
-                  key={match}
-                  title={localize(`discovery.${match}.help`)}
-                  htmlFor={`${id}-${match}`}
-                >
-                  <input
-                    type="radio"
-                    id={`${id}-${match}`}
-                    name={`${id}-mode`}
-                    value={match}
-                    checked={filter.match === match}
-                    onChange={() => onChange({ ...filter, match })}
-                  />
-                  <span>{localize(`discovery.${match}`)}</span>
-                </label>
-              ))}
-            </div>
+              name={`${id}-mode`}
+              idPrefix={id}
+              label={localize('discovery.tagFilter')}
+              legend={<span>{localize('discovery.tagFilter')}</span>}
+              value={filter.match}
+              options={(['any', 'all'] as const).map((match) => ({
+                value: match,
+                label: localize(`discovery.${match}`),
+                title: localize(`discovery.${match}.help`),
+              }))}
+              onSelect={(match) =>
+                onChange({
+                  ...filter,
+                  match: match as DiscoveryFilter['match'],
+                })
+              }
+            />
             <div className="discovery-filter-categories">
               <label className="discovery-sword" htmlFor={`${id}-modules`}>
                 <input

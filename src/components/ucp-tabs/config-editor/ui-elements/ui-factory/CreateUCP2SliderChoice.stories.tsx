@@ -1,0 +1,200 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, fireEvent, userEvent, within } from 'storybook/test';
+import CreateUCP2SliderChoice from './CreateUCP2SliderChoice';
+import { UCP2SliderChoiceDisplayConfigElement } from '../../../../../config/ucp/common';
+import { getConfigDefaults } from '../../../../../config/ucp/extension-util';
+import { storedSetting, ucp2Option } from '../../../../../testing/stories';
+
+type Spec = UCP2SliderChoiceDisplayConfigElement;
+const SPEC = ucp2Option<Spec>('ucp.ai_addattack');
+const { url: URL } = SPEC;
+const DEFINED = getConfigDefaults([SPEC] as never);
+
+const enabled = (value = {}) => ({
+  enabled: true,
+  choice: 'absolute',
+  choices: { absolute: { slider: 5 }, relative: { slider: 0.3 } },
+  ...value,
+});
+const saved = (value = {}) => ({
+  defined: DEFINED,
+  user: { [URL]: enabled(value) },
+});
+const locked = {
+  defined: DEFINED,
+  locks: { [URL]: { lockedBy: 'Preset', lockedValue: enabled() } },
+};
+
+const meta = {
+  title: 'Radio/UCP2SliderChoice',
+  component: CreateUCP2SliderChoice,
+  args: { spec: SPEC, disabled: false, className: '' },
+  parameters: { configuration: { defined: DEFINED } },
+} satisfies Meta<typeof CreateUCP2SliderChoice>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+function controls(canvasElement: HTMLElement) {
+  const all = (selector: string) =>
+    Array.from(canvasElement.querySelectorAll<HTMLInputElement>(selector));
+  return {
+    radios: all('input[type=radio]'),
+    ranges: all('input[type=range]'),
+    numbers: all('input[type=number]'),
+  };
+}
+const disabledStates = (inputs: HTMLInputElement[]) =>
+  inputs.map((input) => input.disabled);
+
+export const Off: Story = {
+  play: async ({ canvasElement }) => {
+    const { radios, ranges, numbers } = controls(canvasElement);
+    await expect(radios.some((input) => input.checked)).toBe(false);
+    await expect(disabledStates([...radios, ...ranges, ...numbers])).toEqual(
+      Array(6).fill(true),
+    );
+  },
+};
+
+export const ActiveFirst: Story = {
+  parameters: { configuration: saved() },
+  play: async ({ canvasElement, loaded }) => {
+    const { radios, ranges, numbers } = controls(canvasElement);
+    await expect(radios[0]).toBeChecked();
+    await expect(disabledStates(ranges)).toEqual([false, true]);
+    await expect(disabledStates(numbers)).toEqual([false, true]);
+    fireEvent.change(ranges[0], { target: { value: '7' } });
+    await expect(storedSetting(loaded.store, URL).touched).toBeUndefined();
+    fireEvent.mouseUp(ranges[0]);
+    await expect(storedSetting(loaded.store, URL)).toMatchObject({
+      user: enabled({
+        choices: { absolute: { slider: 7 }, relative: { slider: 0.3 } },
+      }),
+      touched: true,
+    });
+  },
+};
+
+export const SwitchKeepsOtherSlider: Story = {
+  parameters: {
+    configuration: saved({
+      choices: { absolute: { slider: 7 }, relative: { slider: 0.3 } },
+    }),
+  },
+  play: async ({ canvasElement, loaded }) => {
+    await userEvent.click(controls(canvasElement).radios[1]);
+    await expect(storedSetting(loaded.store, URL)).toMatchObject({
+      user: {
+        enabled: true,
+        choice: 'relative',
+        choices: { absolute: { slider: 7 }, relative: { slider: 0.3 } },
+      },
+      touched: true,
+    });
+  },
+};
+
+export const StepScaling: Story = {
+  parameters: { configuration: saved({ choice: 'relative' }) },
+  play: async ({ canvasElement, loaded }) => {
+    const { ranges, numbers } = controls(canvasElement);
+    await expect(ranges[1]).toHaveValue('3');
+    fireEvent.change(numbers[1], { target: { value: '1.5' } });
+    await expect(ranges[1]).toHaveValue('15');
+    await expect(
+      (storedSetting(loaded.store, URL).user as ReturnType<typeof enabled>)
+        .choices.relative.slider,
+    ).toBe(1.5);
+  },
+};
+
+export const Locked: Story = {
+  parameters: { configuration: locked },
+  play: async ({ canvasElement }) => {
+    const { ranges, numbers } = controls(canvasElement);
+    await expect(within(canvasElement).getByRole('checkbox')).toBeDisabled();
+    await expect(disabledStates([...ranges, ...numbers])).toEqual(
+      Array(4).fill(true),
+    );
+  },
+};
+
+export const RTL: Story = {
+  args: { spec: ucp2Option<Spec>('ucp.ai_addattack', 'ar') },
+  globals: { direction: 'rtl' },
+  parameters: { configuration: saved() },
+  play: async ({ canvasElement }) => {
+    await expect(
+      canvasElement.querySelector('.ucp-accordion')!.closest('[dir]'),
+    ).toHaveAttribute('dir', 'rtl');
+    await expect(
+      Array.from(
+        canvasElement.querySelectorAll('.form-check > div:first-child'),
+        (row) => Array.from(row.children, (child) => child.tagName),
+      ),
+    ).toEqual(Array(2).fill(['INPUT', 'LABEL']));
+  },
+};
+
+/** Known bug: a locked choice can still be switched. */
+export const KnownBugLockedSwitchable: Story = {
+  tags: ['known-bug'],
+  parameters: { configuration: locked },
+  play: async ({ canvasElement, loaded }) => {
+    const { radios } = controls(canvasElement);
+    await expect(disabledStates(radios)).toEqual([false, false]);
+    await userEvent.click(radios[1]);
+    await expect(storedSetting(loaded.store, URL).user).toMatchObject({
+      choice: 'relative',
+    });
+  },
+};
+
+/**
+ * Known bug: the radios are named after the choice key, not the setting, so
+ * arrow keys do not move the choice and equal keys of two settings form one
+ * group.
+ */
+export const KnownBugNoArrowKeys: Story = {
+  tags: ['known-bug'],
+  parameters: { configuration: saved() },
+  play: async ({ canvasElement }) => {
+    await expect(
+      controls(canvasElement).radios.map((input) => input.name),
+    ).toEqual(['absolute', 'relative']);
+  },
+};
+
+/** Known bug: a typed number overwrites the default, so Reset cannot restore it. */
+export const KnownBugDefaultOverwritten: Story = {
+  tags: ['known-bug'],
+  parameters: { configuration: { defined: { [URL]: enabled() } } },
+  play: async ({ canvasElement, loaded }) => {
+    fireEvent.change(controls(canvasElement).numbers[0], {
+      target: { value: '9' },
+    });
+    await expect(
+      (storedSetting(loaded.store, URL).defined as ReturnType<typeof enabled>)
+        .choices.absolute.slider,
+    ).toBe(9);
+  },
+};
+
+/** Known bug: the range saves only on mouse-up; keyboard and touch changes are lost. */
+export const KnownBugRangeKeyboardNotSaved: Story = {
+  tags: ['known-bug'],
+  parameters: { configuration: saved() },
+  play: async ({ canvasElement, loaded }) => {
+    const [range] = controls(canvasElement).ranges;
+    fireEvent.keyDown(range, { key: 'ArrowRight' });
+    fireEvent.change(range, { target: { value: '6' } });
+    fireEvent.keyUp(range, { key: 'ArrowRight' });
+    fireEvent.touchEnd(range);
+    await expect(range).toHaveValue('6');
+    await expect(storedSetting(loaded.store, URL)).toMatchObject({
+      user: enabled(),
+      touched: undefined,
+    });
+  },
+};

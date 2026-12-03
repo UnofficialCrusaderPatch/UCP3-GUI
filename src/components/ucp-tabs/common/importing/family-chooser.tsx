@@ -4,7 +4,7 @@ import { createExtensionID } from '../../../../function/global/constants/extensi
 import Message from '../../../general/message';
 import { showModalOkCancel } from '../../../modals/modal-ok-cancel';
 
-function FamilyChooser({
+export function FamilyChooser({
   conflicts,
   onChange,
 }: {
@@ -52,7 +52,6 @@ function FamilyChooser({
 }
 
 /** Asks the player to keep one member per family; returns the names to leave out, or undefined on Cancel. */
-// eslint-disable-next-line import/prefer-default-export
 export async function chooseProfileFamilyMembers(
   conflicts: ProfileFamilyConflict[],
 ) {

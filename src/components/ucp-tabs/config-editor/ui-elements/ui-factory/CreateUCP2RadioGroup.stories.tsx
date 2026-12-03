@@ -1,0 +1,178 @@
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent, within } from 'storybook/test';
+import CreateUCP2RadioGroup from './CreateUCP2RadioGroup';
+import { UCP2RadioGroupDisplayConfigElement } from '../../../../../config/ucp/common';
+import { getConfigDefaults } from '../../../../../config/ucp/extension-util';
+import { storedSetting, ucp2Option } from '../../../../../testing/stories';
+
+type Spec = UCP2RadioGroupDisplayConfigElement;
+const TARGET = ucp2Option<Spec>('ucp.ai_attacktarget');
+const COLOR = ucp2Option<Spec>('ucp.o_playercolor');
+const SEED = ucp2Option<Spec>('ucp.o_seed_modification_possibility_title');
+
+const configuration = (spec: Spec, more = {}) => ({
+  defined: getConfigDefaults([spec] as never),
+  ...more,
+});
+const enabledColor = (value = {}) =>
+  configuration(COLOR, {
+    user: {
+      [COLOR.url]: { enabled: true, choice: 'red', note: 'kept', ...value },
+    },
+  });
+
+const meta = {
+  title: 'Radio/UCP2RadioGroup',
+  component: CreateUCP2RadioGroup,
+  args: { spec: TARGET, disabled: false, className: '' },
+  parameters: { configuration: configuration(TARGET) },
+} satisfies Meta<typeof CreateUCP2RadioGroup>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+const radios = (canvasElement: HTMLElement) =>
+  within(canvasElement).getAllByRole('radio') as HTMLInputElement[];
+
+export const HeaderOff: Story = {
+  args: { spec: { ...TARGET, hasHeader: false } as Spec },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.queryByRole('checkbox')).toBeNull();
+    await expect(
+      canvasElement.querySelector('.accordion-body label')!.textContent,
+    ).toBe(`${TARGET.header}${TARGET.text}`);
+    await expect(radios(canvasElement).every((input) => input.disabled)).toBe(
+      true,
+    );
+  },
+};
+
+export const EnableOff: Story = {
+  play: async ({ canvasElement, loaded }) => {
+    const canvas = within(canvasElement);
+    const inputs = radios(canvasElement);
+    await expect(inputs.some((input) => input.checked)).toBe(false);
+    await expect(inputs.every((input) => input.disabled)).toBe(true);
+    await userEvent.click(
+      canvas.getByRole('checkbox', { name: TARGET.header }),
+    );
+    await expect(storedSetting(loaded.store, TARGET.url)).toMatchObject({
+      user: { enabled: true, choice: '' },
+      full: { enabled: true, choice: '' },
+      touched: true,
+    });
+  },
+};
+
+export const EnabledWithChoice: Story = {
+  args: { spec: COLOR },
+  parameters: { configuration: enabledColor() },
+  play: async ({ canvasElement, loaded }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByLabelText('red')).toBeChecked();
+    await userEvent.click(canvas.getByLabelText('red'));
+    await expect(storedSetting(loaded.store, COLOR.url)).toMatchObject({
+      user: { enabled: true, choice: 'red', note: 'kept' },
+      touched: true,
+    });
+    await userEvent.click(canvas.getByLabelText('blue'));
+    await expect(storedSetting(loaded.store, COLOR.url)).toMatchObject({
+      user: { enabled: true, choice: 'blue', note: 'kept' },
+      full: { enabled: true, choice: 'blue', note: 'kept' },
+    });
+    await userEvent.click(canvas.getByRole('checkbox', { name: COLOR.header }));
+    await expect(storedSetting(loaded.store, COLOR.url).user).toEqual({
+      enabled: false,
+      choice: 'blue',
+      note: 'kept',
+    });
+  },
+};
+
+export const Subtext: Story = {
+  args: { spec: SEED },
+  parameters: { configuration: configuration(SEED) },
+  play: async ({ canvasElement }) => {
+    const subtexts = Array.from(
+      canvasElement.querySelectorAll('.form-check .fs-8'),
+      (element) => element.textContent,
+    );
+    await expect(subtexts).toEqual(
+      (SEED.contents as { choices: { subtext: string }[] }).choices.map(
+        (choice) => choice.subtext,
+      ),
+    );
+  },
+};
+
+export const NestedParentDisabled: Story = {
+  args: { spec: COLOR, disabled: true },
+  parameters: { configuration: enabledColor() },
+  play: async ({ canvasElement, loaded }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole('checkbox')).toBeDisabled();
+    await expect(radios(canvasElement).every((input) => input.disabled)).toBe(
+      true,
+    );
+    await userEvent.click(canvas.getByLabelText('blue'));
+    await expect(
+      storedSetting(loaded.store, COLOR.url).touched,
+    ).toBeUndefined();
+  },
+};
+
+export const Locked: Story = {
+  args: { spec: COLOR },
+  parameters: {
+    configuration: configuration(COLOR, {
+      locks: {
+        [COLOR.url]: {
+          lockedBy: 'Preset',
+          lockedValue: { enabled: true, choice: 'blue' },
+        },
+      },
+    }),
+  },
+  play: async ({ canvasElement, loaded }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole('checkbox')).toBeDisabled();
+    await expect(canvas.getByLabelText('blue')).toBeChecked();
+    await expect(radios(canvasElement).every((input) => input.disabled)).toBe(
+      true,
+    );
+    await userEvent.click(canvas.getByLabelText('red'));
+    await expect(storedSetting(loaded.store, COLOR.url).user).toBeUndefined();
+  },
+};
+
+export const RTL: Story = {
+  args: { spec: ucp2Option<Spec>('ucp.ai_attacktarget', 'ar') },
+  globals: { direction: 'rtl' },
+  play: async ({ canvasElement }) => {
+    await expect(
+      canvasElement.querySelector('.ucp-accordion')!.closest('[dir]'),
+    ).toHaveAttribute('dir', 'rtl');
+    await expect(
+      Array.from(canvasElement.querySelectorAll('.form-check'), (check) =>
+        Array.from(check.children, (child) => child.tagName),
+      ),
+    ).toEqual(Array(3).fill(['INPUT', 'LABEL']));
+  },
+};
+
+/**
+ * Known bug: the radios have no `name`, so in a browser arrow keys do not move
+ * the choice. jsdom's keyboard emulation groups unnamed radios, so the story
+ * checks the attribute.
+ */
+export const KnownBugNoArrowKeys: Story = {
+  tags: ['known-bug'],
+  args: { spec: COLOR },
+  parameters: { configuration: enabledColor() },
+  play: async ({ canvasElement }) => {
+    await expect(radios(canvasElement).map((input) => input.name)).toEqual(
+      Array(8).fill(''),
+    );
+  },
+};

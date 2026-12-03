@@ -178,7 +178,15 @@ export default function Launch() {
                 setDisplayAdvancedLaunchOptions(!displayAdvancedLaunchOptions)
               }
               className="ps-5"
-              label={<Message message="launch.options.view" />}
+              label={
+                <Message
+                  message={
+                    displayAdvancedLaunchOptions
+                      ? 'launch.options.hide'
+                      : 'launch.options.view'
+                  }
+                />
+              }
             />
             <Form.Switch
               label={<Message message="launch.options.autoSave" />}
@@ -225,6 +233,7 @@ export default function Launch() {
                   </h5>
                   <input
                     type="checkbox"
+                    aria-label={localize('launch.options.console.show')}
                     checked={consoleShow}
                     onChange={() => setConsoleShow(!consoleShow)}
                   />
@@ -247,6 +256,7 @@ export default function Launch() {
                   </h5>
                   <input
                     type="checkbox"
+                    aria-label={localize('launch.options.disable.security')}
                     checked={noSecurity}
                     onChange={() => setNoSecurity(!noSecurity)}
                   />

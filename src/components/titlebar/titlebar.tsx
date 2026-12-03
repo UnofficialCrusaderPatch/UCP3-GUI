@@ -49,7 +49,8 @@ export default function Titlebar() {
           title="titlebar.alt.minimize"
         />
       </div>
-      <div
+      <button
+        type="button"
         className="titlebar-button"
         id="titlebar-maximize"
         onClick={() => currentWindow.toggleMaximize()}
@@ -57,7 +58,7 @@ export default function Titlebar() {
         {isMax ? (
           <SvgHelper
             href={`${maximizeExitIcon}#fullscreen-exit`}
-            title="titlebar.alt.maximize"
+            title="titlebar.alt.restore"
           />
         ) : (
           <SvgHelper
@@ -65,7 +66,7 @@ export default function Titlebar() {
             title="titlebar.alt.maximize"
           />
         )}
-      </div>
+      </button>
       <div
         className="titlebar-button"
         id="titlebar-close"

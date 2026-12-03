@@ -206,9 +206,9 @@ impl ZipWriterHelper {
             .ok_or(String::from("zip.id.missing"))?
             .writer
             .finish()
-            .map(|mut buf_writer| buf_writer.flush())
+            .map_err(|err| err.to_string())?
+            .flush()
             .map_err(|err| err.to_string())
-            .map(|_| ())
     }
 
     // can not take app handle, since handle mutex needs to be kept in outer scope

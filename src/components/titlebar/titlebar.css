@@ -54,6 +54,8 @@
   width: 40px;
   height: 30px;
   padding: 0px 10px 0px 10px;
+  border: 0;
+  background: none;
   color: var(--ucp-main-grey);
 }
 

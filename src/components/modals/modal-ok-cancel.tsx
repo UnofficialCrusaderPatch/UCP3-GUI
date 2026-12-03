@@ -1,9 +1,8 @@
 /* eslint-disable react/require-default-props */
-import { Modal, Button } from 'react-bootstrap';
 import { ReactNode, useState } from 'react';
 import { AbstractModalWindowProperties, registerModal } from './abstract-modal';
 import { MessageType } from '../../localization/localization';
-import Message from '../general/message';
+import ModalFrame from './modal-frame';
 
 export interface OkCancelModalWindowProperties
   extends AbstractModalWindowProperties<boolean, boolean> {
@@ -45,45 +44,28 @@ function ModalOkCancel(props: OkCancelModalWindowProperties) {
   };
 
   return (
-    <Modal
+    <ModalFrame
       show={show}
       onHide={internalHandleClose}
       className="text-dark"
-      style={{ whiteSpace: 'pre-line' }}
-      // prevents escaping the modal:
-      backdrop="static"
-      keyboard={false}
+      title={title}
+      message={message}
+      alternativeMessageSource={alternativeMessageSource}
+      buttons={[
+        {
+          variant: 'secondary',
+          message: cancel !== undefined ? cancel : 'cancel',
+          onClick: internalHandleClose,
+        },
+        {
+          variant: 'primary',
+          message: ok !== undefined ? ok : 'ok',
+          onClick: internalHandleAction,
+        },
+      ]}
     >
-      <Modal.Header>
-        <Modal.Title>
-          <Message
-            message={title}
-            alternativeSource={alternativeMessageSource}
-          />
-        </Modal.Title>
-      </Modal.Header>
-      <Modal.Body>
-        <Message
-          message={message}
-          alternativeSource={alternativeMessageSource}
-        />
-        {children}
-      </Modal.Body>
-      <Modal.Footer>
-        <Button variant="secondary" onClick={internalHandleClose}>
-          <Message
-            message={cancel !== undefined ? cancel : 'cancel'}
-            alternativeSource={alternativeMessageSource}
-          />
-        </Button>
-        <Button variant="primary" onClick={internalHandleAction}>
-          <Message
-            message={ok !== undefined ? ok : 'ok'}
-            alternativeSource={alternativeMessageSource}
-          />
-        </Button>
-      </Modal.Footer>
-    </Modal>
+      {children}
+    </ModalFrame>
   );
 }
 

@@ -61,6 +61,6 @@ export async function activateUCP(): Promise<Result<void, MessageType>> {
       return copyResult;
     }
     default:
-      return Result.err('Received unknown UCP state. This should not happen.');
+      return Result.err('bink.unknown.state');
   }
 }

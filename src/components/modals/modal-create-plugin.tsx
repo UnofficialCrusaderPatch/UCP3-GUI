@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Modal, Button, Form } from 'react-bootstrap';
 import { AbstractModalWindowProperties, registerModal } from './abstract-modal';
-import Message from '../general/message';
+import Message, { useMessage } from '../general/message';
 
 type Create = {
   type: 'create';
@@ -41,6 +41,8 @@ function CreatePluginModal(props: CreatePluginModalWindowProperties) {
 
   const [show, setShow] = useState(true);
 
+  const localize = useMessage(alternativeMessageSource);
+
   const [pluginName, setPluginName] = useState('');
   const [pluginAuthor, setPluginAuthor] = useState('');
   const [pluginVersion, setPluginVersion] = useState('1.0.0');
@@ -65,7 +67,7 @@ function CreatePluginModal(props: CreatePluginModalWindowProperties) {
       backdrop="static"
       keyboard={false}
     >
-      <Modal.Header closeButton>
+      <Modal.Header closeButton closeLabel={localize('close')}>
         <Modal.Title>
           <Message
             message={title}
@@ -75,7 +77,9 @@ function CreatePluginModal(props: CreatePluginModalWindowProperties) {
       </Modal.Header>
       <Modal.Body>
         <Form>
-          <Form.Label>Plugin name:</Form.Label>
+          <Form.Label>
+            <Message message="modal.create.plugin.name" />
+          </Form.Label>
           <Form.Control
             id="create-plugin-name"
             type="text"
@@ -84,7 +88,9 @@ function CreatePluginModal(props: CreatePluginModalWindowProperties) {
               setPluginName(sanitizePluginName(e.target.value));
             }}
           />
-          <Form.Label>Plugin author:</Form.Label>
+          <Form.Label>
+            <Message message="modal.create.plugin.author" />
+          </Form.Label>
           <Form.Control
             id="create-plugin-author"
             type="text"
@@ -93,7 +99,9 @@ function CreatePluginModal(props: CreatePluginModalWindowProperties) {
               setPluginAuthor(e.target.value);
             }}
           />
-          <Form.Label>Plugin version (format: 1.0.0):</Form.Label>
+          <Form.Label>
+            <Message message="modal.create.plugin.version" />
+          </Form.Label>
           <Form.Control
             id="create-plugin-version"
             type="text"

@@ -111,7 +111,12 @@ export default function GameDataPath() {
             configPath.ifPresent(setGameDataPath);
           }}
         />
-        <button type="button" onClick={() => setGameDataPath()}>
+        <button
+          type="button"
+          aria-label={localize('launch.options.game.data.path.reset')}
+          title={localize('launch.options.game.data.path.reset')}
+          onClick={() => setGameDataPath()}
+        >
           <TrashFill />
         </button>
       </div>

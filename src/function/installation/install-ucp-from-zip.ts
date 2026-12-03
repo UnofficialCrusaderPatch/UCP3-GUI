@@ -8,7 +8,11 @@ import { createRealBink } from '../ucp-files/create-real-bink';
 import { activateUCP } from '../ucp-files/activate-ucp';
 import { getStore } from '../../hooks/jotai/base';
 import { initializeUCPVersion } from '../ucp-files/ucp-version';
-import { MessageType } from '../../localization/localization';
+import {
+  GUI_LOCALIZATION_ATOM,
+  MessageType,
+  SimpleMessageType,
+} from '../../localization/localization';
 import Logger from '../../util/scripts/logging';
 import { saveFirstTimeUseConfiguration } from '../game-folder/modifications/activate-first-time-use-extensions';
 import { UCP_CONFIG_YML } from '../global/constants/file-constants';
@@ -16,6 +20,17 @@ import {
   BundledUpdateRollbackError,
   updateBundledExtensions,
 } from './update-bundled-extensions';
+
+// Bink results carry catalog messages; the installation reason is their text
+async function throwLocalized(result: Result<void, MessageType>) {
+  try {
+    result.throwIfErr();
+  } catch (message) {
+    const localize = await getStore().get(GUI_LOCALIZATION_ATOM);
+    // eslint-disable-next-line @typescript-eslint/no-throw-literal
+    throw localize(message as SimpleMessageType);
+  }
+}
 
 // eslint-disable-next-line import/prefer-default-export
 export async function installUCPFromZip(
@@ -27,7 +42,7 @@ export async function installUCPFromZip(
     const config = `${gameFolder}/${UCP_CONFIG_YML}`;
     const emptyFolder =
       !(await exists(`${gameFolder}/ucp`)) && !(await exists(config));
-    (await createRealBink()).throwIfErr();
+    await throwLocalized(await createRealBink());
 
     createStatusToast(ToastType.INFO, 'zip.extract');
     await extractZipToPath(zipFilePath, gameFolder);
@@ -51,7 +66,7 @@ export async function installUCPFromZip(
     getStore().set(UCP_FILES_STATE_ATOM);
 
     // Activate the UCP by default when installing
-    (await activateUCP()).throwIfErr();
+    await throwLocalized(await activateUCP());
 
     // An installation into an empty folder ends with a profile that loads: its
     // first configuration, or one from the archive or saved meanwhile

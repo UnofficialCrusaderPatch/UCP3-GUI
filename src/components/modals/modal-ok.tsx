@@ -1,9 +1,8 @@
 import './modals.css';
 
-import { Modal, Button } from 'react-bootstrap';
 import { useState } from 'react';
 import { AbstractModalWindowProperties, registerModal } from './abstract-modal';
-import Message from '../general/message';
+import ModalFrame from './modal-frame';
 
 export interface OkModalWindowProperties
   extends Omit<AbstractModalWindowProperties<void, void>, 'handleClose'> {}
@@ -33,39 +32,24 @@ function ModalOk(props: OkModalWindowProperties) {
   }
 
   return (
-    <Modal
+    <ModalFrame
       bsPrefix="modal ucp-modal"
       show={show}
       onHide={internalHandleAction}
       className={`text-dark ${extraClassInfo}`}
-      style={{ whiteSpace: 'pre-line' }}
-      // prevents escaping the modal:
-      backdrop="static"
-      keyboard={false}
-    >
-      <Modal.Header>
-        <Modal.Title className="h5">
-          <Message
-            message={title}
-            alternativeSource={alternativeMessageSource}
-          />
-        </Modal.Title>
-      </Modal.Header>
-      <Modal.Body className="fs-8">
-        <Message
-          message={message}
-          alternativeSource={alternativeMessageSource}
-        />
-      </Modal.Body>
-      <Modal.Footer>
-        <Button variant="primary" onClick={internalHandleAction}>
-          <Message
-            message={ok !== undefined ? ok : 'ok'}
-            alternativeSource={alternativeMessageSource}
-          />
-        </Button>
-      </Modal.Footer>
-    </Modal>
+      titleClassName="h5"
+      bodyClassName="fs-8"
+      title={title}
+      message={message}
+      alternativeMessageSource={alternativeMessageSource}
+      buttons={[
+        {
+          variant: 'primary',
+          message: ok !== undefined ? ok : 'ok',
+          onClick: internalHandleAction,
+        },
+      ]}
+    />
   );
 }
 

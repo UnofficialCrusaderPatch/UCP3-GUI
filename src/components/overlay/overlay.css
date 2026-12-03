@@ -1,10 +1,10 @@
 .overlay {
   position: absolute;
-  background-color: rgba(0, 0, 0, 0.521);
+  background-color: var(--ucp-menu-shade);
   backdrop-filter: blur(1px);
   height: 100%;
   width: 100%;
   overflow: hidden;
   z-index: 10;
-  outline: none
+  outline: none;
 }

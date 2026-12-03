@@ -16,7 +16,7 @@
 }
 
 body {
-  font-family: 'River Avenue';
+  font-family: var(--ucp-main-font);
   overflow: hidden;
 }
 
@@ -135,7 +135,7 @@ input[type='number']::-webkit-inner-spin-button {
   background-image: url('/src/assets/ucp3/parchment_bg.png');
   overflow-y: scroll;
   overflow-x: clip;
-  font-family: 'River Avenue';
+  font-family: var(--ucp-main-font);
 }
 
 .parchment-box-bg-default {
@@ -150,7 +150,7 @@ input[type='number']::-webkit-inner-spin-button {
   background-color: rgba(var(--bs-dark-rgb), var(--bs-bg-opacity)) !important;
   overflow-y: scroll;
   overflow-x: clip;
-  font-family: 'River Avenue';
+  font-family: var(--ucp-main-font);
 }
 
 .ornament-border {

@@ -1,31 +1,21 @@
-import 'components/ucp-tabs/config-editor/ui-elements/ui-factory/specified/specified.css';
-import { Accordion } from 'react-bootstrap';
-import { useAtomValue, useSetAtom } from 'jotai';
-import { useState, useRef } from 'react';
+import { useAtomValue } from 'jotai';
 import {
   ChoiceContents,
   DisplayConfigElement,
   UCP2RadioGroupDisplayConfigElement,
 } from '../../../../../config/ucp/common';
-import { STATUS_BAR_MESSAGE_ATOM } from '../../../../footer/footer';
-import {
-  CONFIGURATION_TOUCHED_REDUCER_ATOM,
-  CONFIGURATION_FULL_REDUCER_ATOM,
-  CONFIGURATION_USER_REDUCER_ATOM,
-} from '../../../../../function/configuration/state';
+import { CONFIGURATION_FULL_REDUCER_ATOM } from '../../../../../function/configuration/state';
 import Logger from '../../../../../util/scripts/logging';
 import { parseEnabledLogic } from '../enabled-logic';
 import { createStatusBarMessage } from './StatusBarMessage';
-import { ConfigPopover } from './popover/ConfigPopover';
 import {
   CONFIGURATION_DEFAULTS_REDUCER_ATOM,
   CONFIGURATION_LOCKS_REDUCER_ATOM,
   CONFIGURATION_SUGGESTIONS_REDUCER_ATOM,
 } from '../../../../../function/configuration/derived-state';
-import { createSpecifiedStyleIfSpecifiedAndTouched } from './specified/SpecifiedStyle';
 import useConfigurationWrite from './useConfigurationWrite';
 import RadioGroup from '../../../../general/radio-group';
-import Checkbox from '../../../../general/checkbox';
+import UCP2Frame from './UCP2Frame';
 
 const LOGGER = new Logger('CreateUCP2RadioGroup.tsx');
 
@@ -90,95 +80,48 @@ function CreateUCP2RadioGroup(args: {
   const isDisabled =
     disabled || !isEnabled || configurationLocks[url] !== undefined;
 
-  const setStatusBarMessage = useSetAtom(STATUS_BAR_MESSAGE_ATOM);
-
-  // eslint-disable-next-line react/jsx-no-useless-fragment
-  let headerElement = <></>;
-  if (hasHeader) {
-    headerElement = (
-      <Checkbox
-        variant="sword"
-        className="sword-checkbox"
-        inputClassName="me-2"
-        labelClassName="fs-6"
-        id={`${url}-header`}
-        label={header}
-        checked={
-          value.enabled === undefined ? false : (value.enabled as boolean)
-        }
-        onChange={(checked) => {
-          write({ ...value, ...{ enabled: checked } });
-        }}
-        disabled={isDisabled}
-      />
-    );
-  }
-
-  const [showPopover, setShowPopover] = useState(false);
-  const ref = useRef(null);
-
   const onRadioClick = (newValue: string) => {
     write({ ...value, ...{ choice: newValue } });
   };
 
-  const configurationTouched = useAtomValue(CONFIGURATION_TOUCHED_REDUCER_ATOM);
-  const userConfiguration = useAtomValue(CONFIGURATION_USER_REDUCER_ATOM);
-  const specifiedStyle = createSpecifiedStyleIfSpecifiedAndTouched(
-    userConfiguration,
-    configurationTouched,
-    url,
-  );
-
   return (
-    <Accordion
-      bsPrefix="ucp-accordion ui-element"
-      className={`col sword-checkbox ${(spec.style || {}).className} ${specifiedStyle}`}
-      style={{ marginLeft: 0, marginBottom: 0, ...(spec.style || {}).css }}
-      onMouseEnter={() => {
-        if (isEnabled) {
-          setShowPopover(true);
-          setStatusBarMessage(statusBarMessage);
-        }
+    <UCP2Frame
+      spec={spec}
+      className="col sword-checkbox"
+      style={{ marginLeft: 0, marginBottom: 0 }}
+      headerClassName="sword-checkbox"
+      enabled={value.enabled}
+      onEnable={(checked) => {
+        write({ ...value, ...{ enabled: checked } });
       }}
-      onMouseLeave={() => {
-        setShowPopover(false);
-        setStatusBarMessage(undefined);
-      }}
-      ref={ref}
+      disabled={isDisabled}
+      hoverHints={isEnabled}
+      statusBarMessage={statusBarMessage}
     >
-      <ConfigPopover show={showPopover} url={url} theRef={ref} />
-      <Accordion.Header
-        bsPrefix="ucp-accordion-header ucp-accordion-header-left-button"
-        as="div"
-      >
-        {headerElement}
-      </Accordion.Header>
-      <Accordion.Body>
-        <div>
-          <label className="form-check-label" htmlFor={`${url}-choice`}>
-            {!hasHeader && header}
-            {text}
-          </label>
-        </div>
-        <div className="row">
-          <RadioGroup
-            variant="sword"
-            name={url}
-            label={header}
-            className={!value.enabled || isDisabled ? 'disabled' : ''}
-            value={value.choice}
-            options={choices.map((choice) => ({
-              value: choice.name,
-              label: choice.text,
-              description: choice.subtext,
-            }))}
-            onSelect={onRadioClick}
-            onReselect={onRadioClick}
-            disabled={!value.enabled || isDisabled}
-          />
-        </div>
-      </Accordion.Body>
-    </Accordion>
+      <div>
+        <label className="form-check-label" htmlFor={`${url}-choice`}>
+          {!hasHeader && header}
+          {text}
+        </label>
+      </div>
+      <div className="row">
+        <RadioGroup
+          variant="sword"
+          name={url}
+          label={header}
+          className={!value.enabled || isDisabled ? 'disabled' : ''}
+          value={value.choice}
+          options={choices.map((choice) => ({
+            value: choice.name,
+            label: choice.text,
+            description: choice.subtext,
+          }))}
+          onSelect={onRadioClick}
+          onReselect={onRadioClick}
+          disabled={!value.enabled || isDisabled}
+        />
+      </div>
+    </UCP2Frame>
   );
 }
 

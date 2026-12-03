@@ -1,6 +1,13 @@
 import { createStore } from 'jotai';
 import type { StoryContext } from '@storybook/react-vite';
-import { expect, mocked, screen, waitFor } from 'storybook/test';
+import {
+  expect,
+  mocked,
+  screen,
+  userEvent,
+  waitFor,
+  within,
+} from 'storybook/test';
 import { parse } from 'yaml';
 // eslint-disable-next-line import/no-unresolved
 import optionsYml from '../../tests/sample-data/data-1/ucp/modules/ucp-2.15.0/options.yml?raw';
@@ -17,6 +24,7 @@ import {
 } from '../function/configuration/state';
 import { CONFIGURATION_DEFAULTS_REDUCER_ATOM } from '../function/configuration/derived-state';
 import { getStore } from '../hooks/jotai/base';
+import { STATUS_BAR_MESSAGE_ATOM } from '../components/footer/footer';
 import { sleep } from '../util/scripts/util';
 
 const LOCALES = { en: enYml, ar: arYml };
@@ -122,4 +130,40 @@ function selectorOf(element: Element | null, input: HTMLElement) {
 /** A checkbox's markup as `parent > input + next sibling`, with ids, classes and `[for]` on the label that names it. */
 export function checkboxMarkup(input: HTMLElement) {
   return `${selectorOf(input.parentElement, input)} > ${selectorOf(input, input)} + ${selectorOf(input.nextElementSibling, input)}`;
+}
+
+/**
+ * Checks a UCP 2 option frame under a disabled parent, with the setting saved
+ * and touched: the header button folds the body out, and hovering shows the
+ * parent hint and the Reset popover until the pointer leaves. Returns the frame.
+ */
+export async function expectLegacyFrame(
+  canvasElement: HTMLElement,
+  store: ReturnType<typeof createStore>,
+  url: string,
+) {
+  const frame = canvasElement.querySelector<HTMLElement>('.ucp-accordion')!;
+  const fold = frame.querySelector<HTMLElement>('.accordion-button')!;
+  await expect(fold).toHaveAttribute('aria-expanded', 'false');
+  await userEvent.click(fold);
+  await expect(fold).toHaveAttribute('aria-expanded', 'true');
+  await waitFor(() =>
+    expect(frame.querySelector('.accordion-collapse')).toHaveClass('show'),
+  );
+  store.set(CONFIGURATION_TOUCHED_REDUCER_ATOM, {
+    type: 'set-multiple',
+    value: { [url]: true },
+  });
+  await userEvent.hover(frame);
+  await expect(store.get(STATUS_BAR_MESSAGE_ATOM)).toEqual({
+    key: 'config.option.change.parent',
+  });
+  const canvas = within(canvasElement);
+  await canvas.findByRole('button', { name: 'Reset' });
+  await userEvent.unhover(frame);
+  await expect(store.get(STATUS_BAR_MESSAGE_ATOM)).toBeUndefined();
+  await waitFor(() =>
+    expect(canvas.queryByRole('button', { name: 'Reset' })).toBeNull(),
+  );
+  return frame;
 }

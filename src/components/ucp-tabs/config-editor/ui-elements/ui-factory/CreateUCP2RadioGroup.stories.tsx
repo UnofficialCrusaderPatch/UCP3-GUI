@@ -194,7 +194,10 @@ export const ArrowKeys: Story = {
 
 export const Frame: Story = {
   args: {
-    spec: { ...COLOR, style: { className: 'extension', css: { order: 2 } } },
+    spec: {
+      ...COLOR,
+      style: { className: 'extension', css: { marginLeft: 12, order: 2 } },
+    },
     disabled: true,
   },
   parameters: { configuration: enabledColor() },
@@ -215,7 +218,7 @@ export const Frame: Story = {
       '    div.accordion-body',
     ]);
     await expect(frame.getAttribute('style')).toBe(
-      'margin-left: 0px; margin-bottom: 0px; order: 2;',
+      'margin-left: 12px; margin-bottom: 0px; order: 2;',
     );
   },
 };

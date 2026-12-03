@@ -23,6 +23,7 @@ export function FamilyChooser({
           captionClass="d-block"
           className="mb-2"
           name={`${id}-${family}`}
+          idPrefix={`${id}-${family}`}
           legend={
             <legend className="fs-6">
               <Message

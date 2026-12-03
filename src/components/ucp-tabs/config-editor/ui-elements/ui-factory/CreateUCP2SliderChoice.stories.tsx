@@ -57,6 +57,82 @@ export const Off: Story = {
   },
 };
 
+export const EnableToggle: Story = {
+  play: async ({ canvasElement, loaded }) => {
+    const header = within(canvasElement).getByRole('checkbox');
+    const write = async (on: boolean) => {
+      await userEvent.click(header);
+      const value = { ...(DEFINED[URL] as object), enabled: on };
+      await expect(storedSetting(loaded.store, URL)).toMatchObject({
+        user: value,
+        full: value,
+        touched: true,
+      });
+    };
+    await write(true);
+    await expect(controls(canvasElement).radios[0]).toBeEnabled();
+    await write(false);
+    await expect(controls(canvasElement).radios[0]).toBeDisabled();
+  },
+};
+
+export const ReselectDefault: Story = {
+  parameters: { configuration: { defined: { [URL]: enabled() } } },
+  play: async ({ canvasElement, loaded }) => {
+    const [first] = controls(canvasElement).radios;
+    await expect(first).toBeChecked();
+    await expect(storedSetting(loaded.store, URL).user).toBeUndefined();
+    await userEvent.click(first);
+    await expect(storedSetting(loaded.store, URL)).toMatchObject({
+      user: enabled(),
+      full: enabled(),
+      touched: true,
+    });
+  },
+};
+
+async function expectNoWrite(
+  canvasElement: HTMLElement,
+  store: Parameters<typeof storedSetting>[0],
+) {
+  const { radios, ranges, numbers } = controls(canvasElement);
+  const header = within(canvasElement).getByRole('checkbox');
+  await expect(
+    disabledStates([
+      header as HTMLInputElement,
+      ...radios,
+      ...ranges,
+      ...numbers,
+    ]),
+  ).toEqual(Array(7).fill(true));
+  await userEvent.click(radios[1]);
+  await userEvent.click(header);
+  await expect(storedSetting(store, URL)).toMatchObject({
+    user: enabled(),
+    touched: undefined,
+  });
+}
+
+export const ParentDisabled: Story = {
+  args: { disabled: true },
+  parameters: { configuration: saved() },
+  play: async ({ canvasElement, loaded }) =>
+    expectNoWrite(canvasElement, loaded.store),
+};
+
+const GATE = 'ucp.ai_addattack_gate';
+export const PredicateDisabled: Story = {
+  args: { spec: { ...SPEC, enabled: GATE } },
+  parameters: {
+    configuration: {
+      defined: { ...DEFINED, [GATE]: false },
+      user: { [URL]: enabled(), [GATE]: false },
+    },
+  },
+  play: async ({ canvasElement, loaded }) =>
+    expectNoWrite(canvasElement, loaded.store),
+};
+
 export const ActiveFirst: Story = {
   parameters: { configuration: saved() },
   play: async ({ canvasElement, loaded }) => {
@@ -151,6 +227,10 @@ export const ArrowKeys: Story = {
   play: async ({ canvasElement, loaded }) => {
     const { radios } = controls(canvasElement);
     await expect(radios.map((input) => input.name)).toEqual([URL, URL]);
+    await expect(radios.map((input) => input.id)).toEqual([
+      `${URL}-radio-absolute`,
+      `${URL}-radio-relative`,
+    ]);
     radios[0].focus();
     await userEvent.keyboard('{ArrowDown}');
     await expect(radios[1]).toBeChecked();

@@ -213,6 +213,8 @@ export function DiscoveryFilterButton({
               variant="caption"
               captionClass="discovery-sword"
               className="discovery-tag-mode"
+              name={`${id}-mode`}
+              idPrefix={id}
               label={localize('discovery.tagFilter')}
               legend={<span>{localize('discovery.tagFilter')}</span>}
               value={filter.match}

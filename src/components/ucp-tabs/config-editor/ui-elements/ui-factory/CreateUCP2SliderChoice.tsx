@@ -127,46 +127,6 @@ function CreateUCP2SliderChoice(args: {
 
   const setStatusBarMessage = useSetAtom(STATUS_BAR_MESSAGE_ATOM);
 
-  // eslint-disable-next-line react/jsx-no-useless-fragment
-  let headerElement = <></>;
-  if (hasHeader) {
-    headerElement = (
-      <div className="sword-checkbox d-flex align-items-center">
-        <input
-          type="checkbox"
-          className="me-2"
-          id={`${url}-header`}
-          key={`${url}-header`}
-          checked={
-            value.enabled === undefined ? false : (value.enabled as boolean)
-          }
-          onChange={(event) => {
-            setUserConfiguration({
-              type: 'set-multiple',
-              value: Object.fromEntries([
-                [url, { ...value, ...{ enabled: event.target.checked } }],
-              ]),
-            });
-            setConfiguration({
-              type: 'set-multiple',
-              value: Object.fromEntries([
-                [url, { ...value, ...{ enabled: event.target.checked } }],
-              ]),
-            });
-            setConfigurationTouched({
-              type: 'set-multiple',
-              value: Object.fromEntries([[url, true]]),
-            });
-          }}
-          disabled={isDisabled}
-        />
-        <label className="fs-6" htmlFor={`${url}-header`}>
-          {header}
-        </label>
-      </div>
-    );
-  }
-
   const save = (newValue: typeof value) => {
     setUserConfiguration({
       type: 'set-multiple',
@@ -181,6 +141,32 @@ function CreateUCP2SliderChoice(args: {
       value: Object.fromEntries([[url, true]]),
     });
   };
+
+  // eslint-disable-next-line react/jsx-no-useless-fragment
+  let headerElement = <></>;
+  if (hasHeader) {
+    headerElement = (
+      <div className="sword-checkbox d-flex align-items-center">
+        <input
+          type="checkbox"
+          className="me-2"
+          id={`${url}-header`}
+          key={`${url}-header`}
+          checked={
+            value.enabled === undefined ? false : (value.enabled as boolean)
+          }
+          onChange={(event) =>
+            save({ ...value, enabled: event.target.checked })
+          }
+          disabled={isDisabled}
+        />
+        <label className="fs-6" htmlFor={`${url}-header`}>
+          {header}
+        </label>
+      </div>
+    );
+  }
+
   const saveSlider = (name: string, slider: number) =>
     save({
       ...value,

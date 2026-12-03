@@ -18,14 +18,13 @@ export type RadioOption = {
 function RadioGroup(props: {
   /** Defaults to a generated name. */
   name?: string;
-  /** Inputs get the id `${idPrefix}-radio-${value}`. Defaults to the name. */
+  /** Inputs get the id `${idPrefix}-${value}`. Defaults to `${name}-radio`. */
   idPrefix?: string;
   /** Accessible group name. A fieldset is named by its legend instead. */
   label?: string;
   as?: 'div' | 'fieldset';
-  /** Rendered before the options. */
   legend?: ReactNode;
-  /** '' or undefined selects nothing. */
+  /** The checked option's value; none is checked if no option has it. */
   value: string | undefined;
   options: RadioOption[];
   onSelect: (value: string) => void;
@@ -42,7 +41,7 @@ function RadioGroup(props: {
   const generatedName = useId();
   const {
     name = generatedName,
-    idPrefix = name,
+    idPrefix = `${name}-radio`,
     label,
     as: Wrapper = 'div',
     legend,
@@ -77,7 +76,7 @@ function RadioGroup(props: {
               —
             </span>
           );
-        const id = `${idPrefix}-radio-${option.value}`;
+        const id = `${idPrefix}-${option.value}`;
         const checked = option.value === value;
         const input = (
           <input

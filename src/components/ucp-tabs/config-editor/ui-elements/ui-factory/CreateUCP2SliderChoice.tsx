@@ -220,7 +220,7 @@ function CreateUCP2SliderChoice(args: {
             className="form-check-input"
             name={choice.name}
             id={`${url}-radio-${choice.name}`}
-            disabled={!value.enabled}
+            disabled={isDisabled || !value.enabled}
             checked={value.choice === choice.name}
             onChange={() => {}}
             onClick={() => {

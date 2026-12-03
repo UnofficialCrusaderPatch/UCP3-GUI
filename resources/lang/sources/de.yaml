@@ -1,7 +1,6 @@
 # ==== 1. Top bar: Title bar and the buttons along the top of the window ====
 
 # -- Top bar / Window controls (title bar, top right) --
-title: "Willkommen beim Unofficial Crusader Patch 3"
 titlebar.alt.close: "Schließen"
 titlebar.alt.icon: "Symbol"
 titlebar.alt.maximize: "Maximieren"
@@ -9,7 +8,6 @@ titlebar.alt.minimize: "Minimieren"
 titlebar.alt.restore: "Wiederherstellen"
 
 # -- Top bar / Language selector (language button in the top bar) --
-language.selection: "Sprachauswahl"
 select.language: "Sprache der GUI auswählen:"
 
 # -- Top bar / Reload (reload button in the top bar) --
@@ -38,10 +36,8 @@ credits.title: "Mitwirkende & Lizenz"
 overview.title: "Übersicht"
 
 # -- Overview / Game folder (folder picker and recent folders) --
-old.folders: "Einen zuletzt verwendeten Ordner wählen:"
 old.folders.remove: "Aus den zuletzt verwendeten Ordnern entfernen"
 overview.folder.invalid: "Installieren nicht möglich - wähle einen gültigen Spielordner"
-overview.folder.version: "Framework-Version in diesem Ordner:"
 overview.wrong.folder: "Kein Spielordner"
 select.folder: "Wähle einen Stronghold-Crusader-Installationsordner:"
 
@@ -77,33 +73,22 @@ overview.framework.update.idle: "Nach Framework-Updates suchen"
 overview.framework.update.uptodate: "Framework ist bereits aktuell"
 overview.install.failed.unknown.reason: "Download/Installation fehlgeschlagen.\nManuell herunterladen: {{url}}\n\nFehler: {{error}}"
 overview.require.reload.text: "Installation erfordert Neuladen. Jetzt neu laden?"
-overview.update.failed: "Fehlgeschlagen!"
-overview.update.idle: "Neueste Framework-Version installieren"
-overview.update.running: "Aktualisiere …"
 overview.update.success: "Aktualisiert!"
 overview.update.toast.title: "Framework-Update"
 overview.zip.failed: "Fehlgeschlagen!"
 overview.zip.idle: "Framework aus ZIP installieren"
-overview.zip.running: "Verarbeite …"
 overview.zip.success: "Entpackt!"
 overview.zip.toast.title: "ZIP-Installation"
 ucp.download.cancelled: "Download vom Benutzer abgebrochen."
 ucp.download.download: "Neue Framework-Version wird heruntergeladen."
 ucp.download.downloaded: "Neue Framework-Version {{version}} wurde heruntergeladen und im Spielordner gespeichert."
-ucp.download.failed: "Neue Framework-Version konnte nicht heruntergeladen werden: {{error}}"
 ucp.download.request: "Neueste Framework-Version herunterladen?\n\n{{version}}"
 ucp.install.failed: "Framework-Installation fehlgeschlagen: {{error}}"
 ucp.install.zip.remove.failed: "Installations-ZIP konnte nicht gelöscht werden: {{error}}"
 ucp.install.zip.remove.failed.title: "Datei konnte nicht entfernt werden"
 ucp.installing: "Update wird in den Spielordner installiert"
-ucp.version.available: "Update verfügbar!"
-ucp.version.check: "Nach aktueller Framework-Version suchen …"
 ucp.version.not.available: "Keine Updates verfügbar."
-ucp.version.yaml.load: "Aktuelle Framework-Version wird geprüft."
 zip.extract: "ZIP-Datei wird entpackt."
-zip.extract.error: "Fehler beim Entpacken. Einige Dateien könnten verbleiben. Fehler: {{error}}"
-zip.read: "ZIP-Datei wird gelesen."
-zip.read.error: "Fehler beim Lesen der ZIP-Datei: {{error}}"
 
 # -- Overview / Framework removal (uninstall button and its confirmations) --
 overview.uninstall.idle: "Framework aus diesem Ordner entfernen"
@@ -114,24 +99,8 @@ overview.uninstall.toast.title: "Framework deinstallieren"
 overview.uninstall.tooltip: "Alle Spuren des Frameworks entfernen (löscht auch alle Module & Plugins!)"
 
 # -- Overview / GUI updates (frontend update button and toasts) --
-gui.download.ask: "Neueste Frontend-Version herunterladen?\n\n{{version}}"
-gui.download.done: "Neue Version unter {{path}} gespeichert"
-gui.download.failed: "Download der neueren Version fehlgeschlagen."
-gui.download.not: "Aktualisierung abgebrochen."
-gui.download.progress: "Neuere Version wird heruntergeladen …"
-gui.download.write: "Datei wird geschrieben …"
-gui.failed.version: "Neueste Versionsinformation konnte nicht abgerufen werden …"
-gui.fetching.version: "Versionsinformation wird abgerufen …"
-gui.github.contact: "Kontakt zu GitHub …"
-gui.github.failed: "Kontakt zu GitHub fehlgeschlagen!"
-gui.up.to.date: "Frontend ist auf dem neuesten Stand!"
 gui.update.available.toast.body: "GUI neu starten, um es zu installieren, oder von der Release-Seite herunterladen."
 gui.update.available.toast.title: "GUI-Update verfügbar!"
-overview.update.gui.failed: "Fehlgeschlagen!"
-overview.update.gui.idle: "Nach Frontend-Updates suchen"
-overview.update.gui.running: "Aktualisiere …"
-overview.update.gui.success: "Aktualisiert!"
-overview.update.gui.toast.title: "Frontend-Update"
 
 # ==== 3. Content: Second tab: installed extensions, activation and order ====
 
@@ -169,8 +138,6 @@ extensions.conflict.value: "Wert ({{qualifier}}): {{value}}"
 extensions.conflict.value.object: "<Objekt>"
 
 # -- Content / Activation dialogs (dialogs when activating or deactivating) --
-extensions.activate.warning: "Du verlierst {{n}} Anpassungen. Möchtest du fortfahren?\n\nVerlorene Anpassungen:\n{{losses}}"
-extensions.activate.warning.title: "Verlust von Anpassungen"
 extensions.activated: "Aktive Erweiterungen"
 extensions.activation.dependency.conflicts.error.message: "Die Erweiterung konnte aufgrund fehlender Erweiterungen oder Abhängigkeitskonflikten nicht aktiviert werden.\n\nProtokoll:\n\n{{log}}"
 extensions.activation.dependency.conflicts.error.title: "Erweiterung konnte nicht aktiviert werden"
@@ -184,8 +151,6 @@ extensions.configuration.invalid.confirm: "Ungültige Erweiterungskonfiguration.
 extensions.deactivate.config.loss.warning.message: "Das Deaktivieren der Erweiterungen {{extensions}} führt dazu, dass deine Einstellungen für die folgenden Optionen verloren gehen. Fortfahren?\n\n{{entries}}"
 extensions.deactivate.config.loss.warning.title: "Warnung vor Konfigurationsverlust"
 extensions.deactivate.dependencies.error.title: "Erweiterung deaktivieren: Fehler in Abhängigkeiten"
-extensions.deactivate.warning: "Das Deaktivieren der Erweiterungen {{name}} führt dazu, dass deine Einstellungen für die folgenden Optionen verloren gehen. Fortfahren?\n\n{{entries}}"
-extensions.deactivate.warning.title: "Warnung"
 extensions.dependencies.missing.message: "Bitte beachte die folgenden fehlenden Abhängigkeiten:\n\n{{messages}}\n\nVersuche, sie über den Store zu installieren"
 extensions.dependencies.missing.title: "Fehler: Fehlende Abhängigkeiten"
 extensions.discovery.error.message: "Diese Erweiterungen wurden übersprungen, da sie Fehler oder Inkompatibilitäten enthalten:\n\n{{errors}}"
@@ -217,36 +182,28 @@ extensions.pack.install.success: "Das Erweiterungspaket wurde installiert."
 config.title: "Anpassungen"
 
 # -- Customisations / Toolbar (buttons above the options) --
-advanced.mode: "Erweiterter Modus"
 config.tooltip.export: "Aktuelle Konfiguration unter anderem Namen speichern"
 config.tooltip.import: "Konfiguration aus Datei laden und aktuelle überschreiben"
 config.tooltip.plugin: "Aus der aktuellen Konfiguration ein Plugin erstellen"
 config.tooltip.reset: "Alle manuellen Anpassungen rückgängig machen"
 
 # -- Customisations / Options (table of contents, search, option controls and creator qualifiers) --
-config.allow.override: "Benutzer-Override erlauben"
 config.customize: "Anpassen"
 config.element.unsupported.type: "Element {{url}} wurde nicht erstellt - nicht unterstützter Typ: {{type}}"
 config.file.inactive.extension.message: "Die Erweiterung „{{extension}}“ ist nicht aktiv. Aktiviere sie, sonst läuft das Spiel möglicherweise nicht."
 config.file.inactive.extension.title: "Erweiterung nicht aktiv"
-config.filter: "Anzeige: {{displayed}} von {{all}}"
 config.general: "Allgemein"
 config.mode.creator: "Ersteller-Modus"
 config.option.change.parent: "Wert kann aufgrund eines übergeordneten Elements nicht geändert werden"
 config.option.change.required: "Wert kann nicht geändert werden, da Erweiterung '{{lockedBy}}' den Wert {{lockedValue}} erfordert"
 config.option.disabled: "Wert kann nicht geändert werden, da er deaktiviert ist. Grund: '{{valueStatement}}' ergibt 'false'"
 config.option.suggestion: "'{{suggestedBy}}' schlägt den Wert '{{suggestedValue}}' vor"
-config.popover.required: "Erforderlich"
 config.popover.reset: "Zurücksetzen"
-config.popover.suggested: "Vorgeschlagen"
-config.qualifier.action: "Zwischen erforderlich und vorgeschlagen wechseln."
-config.qualifier.all: "Alle Plätze"
 config.qualifier.empty: "Keine bearbeitbaren Werte in dieser Gruppe."
 config.qualifier.group: "Alle bearbeitbaren Optionen dieser Gruppe"
 config.qualifier.mixed: "Gemischt"
 config.qualifier.required: "Erforderlich"
 config.qualifier.single: "Diese Einstellung"
-config.qualifier.slot: "Dieser Platz"
 config.qualifier.suggested: "Vorgeschlagen"
 config.search: "Suchen"
 config.table.of.contents: "Inhaltsverzeichnis"
@@ -394,14 +351,10 @@ troubleshooting.launch.fail.title: "Spiel startet nicht?"
 
 # ==== 7. Footer: Status bar at the bottom of the window ====
 
-# -- Footer / Folder (folder prefix, unused by the current UI) --
-footer.folder: "Ordner:"
-
 # -- Footer / Versions (GUI and framework versions) --
 footer.version.gui: "Frontend-Version: {{version}}"
 footer.version.no.ucp: "nicht installiert"
 footer.version.ucp: "Framework-Version: {{version}}"
-footer.version.unknown: "unbekannter Zustand"
 
 # -- Footer / Framework state (framework state text) --
 footer.state.active: "aktiv"
@@ -425,12 +378,8 @@ cancel: "Abbrechen"
 close: "Schließen"
 copy: "Kopieren"
 create: "Erstellen"
-export: "Exportieren"
-import: "Importieren"
 no: "Nein"
 ok: "Ok"
-reset: "Zurücksetzen"
-save: "Speichern"
 yes: "Ja"
 
 # -- Shared / Dialog titles (generic dialog titles) --
@@ -439,9 +388,7 @@ warning: "Warnung"
 
 # -- Shared / Status words (counters and loading states) --
 errors: "{{count}} Fehler"
-failed: "Fehlgeschlagen"
 loading: "Lade …"
-messages: "{{count}} Nachrichten"
 warnings: "{{count}} Warnungen"
 
 # -- Shared / Files (file pickers and their filters) --
@@ -491,7 +438,6 @@ discovery.tag.sounds: "Sounds"
 discovery.tag.textures: "Texturen"
 discovery.tag.tools: "Werkzeuge"
 discovery.tagFilter: "Tagfilter"
-discovery.tags: "Tags"
 discovery.wholeWords: "Ganze Wörter"
 discovery.wholeWords.help: "Nur ganze Wörter finden; keine Wortteile oder Tippfehler"
 
@@ -537,7 +483,6 @@ config.status.failed.unknown: "Konfiguration konnte nicht geladen werden - unbek
 config.status.missing.dependencies: "Konfiguration konnte nicht importiert werden. Abhängigkeiten fehlen."
 config.status.missing.extension: "Konfiguration konnte nicht importiert werden. Fehlende Erweiterung: {{extension}}"
 config.status.no.file: "Keine Datei ausgewählt"
-config.status.nothing.active: "Nichts anzuzeigen - keine Erweiterungen aktiv: {{number}}"
 config.tooltip.apply: "Konfiguration anwenden (vor Spielstart erforderlich)"
 
 # -- Shared / Extension editing (creator toolbar on Content and Customisations) --

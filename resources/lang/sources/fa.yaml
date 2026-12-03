@@ -1,7 +1,6 @@
 # ==== 1. Top bar: Title bar and the buttons along the top of the window ====
 
 # -- Top bar / Window controls (title bar, top right) --
-title: "به Unofficial Crusader Patch 3 خوش آمدید"
 titlebar.alt.close: "بستن"
 titlebar.alt.icon: "آیکون"
 titlebar.alt.maximize: "بیشینه"
@@ -9,7 +8,6 @@ titlebar.alt.minimize: "کمینه"
 titlebar.alt.restore: "بازگردانی"
 
 # -- Top bar / Language selector (language button in the top bar) --
-language.selection: "انتخاب زبان"
 select.language: "زبان رابط را انتخاب کنید:"
 
 # -- Top bar / Reload (reload button in the top bar) --
@@ -38,10 +36,8 @@ credits.title: "اعتبارات و مجوز"
 overview.title: "مرور کلی"
 
 # -- Overview / Game folder (folder picker and recent folders) --
-old.folders: "یکی از پوشه‌های اخیر را انتخاب کنید:"
 old.folders.remove: "حذف از پوشه‌های اخیر"
 overview.folder.invalid: "نصب ممکن نیست؛ پوشهٔ بازی را درست انتخاب کنید"
-overview.folder.version: "نسخهٔ فریم‌ورک در این پوشه:"
 overview.wrong.folder: "پوشهٔ بازی نیست"
 select.folder: "برای شروع پوشهٔ نصب Stronghold Crusader را انتخاب کنید:"
 
@@ -77,33 +73,22 @@ overview.framework.update.idle: "بررسی به‌روزرسانی فریم‌�
 overview.framework.update.uptodate: "فریم‌ورک به‌روز است"
 overview.install.failed.unknown.reason: "دانلود/نصب ناموفق.\nzip را دستی دانلود کنید: {{url}}\n\nخطا: {{error}}"
 overview.require.reload.text: "نصب نیاز به بازخوانی دارد. الان بازخوانی شود؟"
-overview.update.failed: "ناموفق"
-overview.update.idle: "نصب آخرین نسخهٔ فریم‌ورک"
-overview.update.running: "درحال به‌روزرسانی..."
 overview.update.success: "به‌روزرسانی شد"
 overview.update.toast.title: "به‌روزرسانی فریم‌ورک"
 overview.zip.failed: "ناموفق"
 overview.zip.idle: "نصب فریم‌ورک از zip در پوشه"
-overview.zip.running: "درحال پردازش…"
 overview.zip.success: "استخراج شد"
 overview.zip.toast.title: "نصب ZIP"
 ucp.download.cancelled: "دانلود لغو شد."
 ucp.download.download: "دانلود نسخهٔ جدید فریم‌ورک."
 ucp.download.downloaded: "فریم‌ورک {{version}} دانلود شد و در پوشهٔ بازی ذخیره شد."
-ucp.download.failed: "دانلود فریم‌ورک ناموفق بود: {{error}}"
 ucp.download.request: "آخرین نسخهٔ فریم‌ورک را دانلود می‌کنید؟\n\n{{version}}"
 ucp.install.failed: "نصب فریم‌ورک ناموفق بود: {{error}}"
 ucp.install.zip.remove.failed: "حذف فایل zip نصب ناموفق بود: {{error}}"
 ucp.install.zip.remove.failed.title: "حذف فایل ممکن نشد"
 ucp.installing: "در حال نصب به‌روزرسانی در پوشهٔ بازی"
-ucp.version.available: "به‌روزرسانی موجود است!"
-ucp.version.check: "بررسی آخرین نسخهٔ فریم‌ورک"
 ucp.version.not.available: "به‌روزرسانی در دسترس نیست."
-ucp.version.yaml.load: "در حال بررسی نسخهٔ فعلی فریم‌ورک"
 zip.extract: "در حال استخراج zip"
-zip.extract.error: "خطا در استخراج zip. ممکن است فایل‌هایی باقی بماند. خطا: {{error}}"
-zip.read: "در حال خواندن zip"
-zip.read.error: "خطا در خواندن zip: {{error}}"
 
 # -- Overview / Framework removal (uninstall button and its confirmations) --
 overview.uninstall.idle: "حذف فریم‌ورک از این پوشه"
@@ -114,24 +99,8 @@ overview.uninstall.toast.title: "حذف فریم‌ورک"
 overview.uninstall.tooltip: "همهٔ آثار فریم‌ورک را حذف می‌کند (تمام افزونه‌ها)"
 
 # -- Overview / GUI updates (frontend update button and toasts) --
-gui.download.ask: "آخرین نسخهٔ رابط را دانلود می‌کنید؟\n\n{{version}}"
-gui.download.done: "نسخهٔ جدید در {{path}} دانلود شد"
-gui.download.failed: "دانلود نسخهٔ جدید ناموفق بود."
-gui.download.not: "به‌روزرسانی لغو شد."
-gui.download.progress: "در حال دانلود نسخهٔ جدید…"
-gui.download.write: "در حال نوشتن فایل…"
-gui.failed.version: "دریافت نسخهٔ جدید ممکن نیست…"
-gui.fetching.version: "در حال دریافت اطلاعات نسخه…"
-gui.github.contact: "درحال تماس با GitHub…"
-gui.github.failed: "ارتباط با GitHub ناموفق!"
-gui.up.to.date: "رابط به‌روز است!"
 gui.update.available.toast.body: "برای نصب، GUI را دوباره راه‌اندازی کنید یا آن را از صفحهٔ انتشارها دانلود کنید."
 gui.update.available.toast.title: "به‌روزرسانی GUI در دسترس است!"
-overview.update.gui.failed: "ناموفق"
-overview.update.gui.idle: "بررسی به‌روزرسانی رابط"
-overview.update.gui.running: "درحال به‌روزرسانی…"
-overview.update.gui.success: "به‌روزرسانی شد"
-overview.update.gui.toast.title: "به‌روزرسانی رابط"
 
 # ==== 3. Content: Second tab: installed extensions, activation and order ====
 
@@ -169,8 +138,6 @@ extensions.conflict.value: "مقدار ({{qualifier}}): {{value}}"
 extensions.conflict.value.object: "<شیء>"
 
 # -- Content / Activation dialogs (dialogs when activating or deactivating) --
-extensions.activate.warning: "تعداد {{n}} سفارشی‌سازی را از دست خواهید داد. آیا ادامه می‌دهید؟\n\nسفارشی‌سازی‌های از دست‌رفته:\n{{losses}}"
-extensions.activate.warning.title: "از دست رفتن سفارشی‌سازی‌ها"
 extensions.activated: "افزونه‌های فعال"
 extensions.activation.dependency.conflicts.error.message: "به‌دلیل نبود افزونه‌های لازم یا تعارض وابستگی‌ها، فعال‌سازی افزونه ممکن نشد.\n\nگزارش:\n\n{{log}}"
 extensions.activation.dependency.conflicts.error.title: "افزونه فعال نشد"
@@ -184,8 +151,6 @@ extensions.configuration.invalid.confirm: "پیکربندی افزونه نام�
 extensions.deactivate.config.loss.warning.message: "غیرفعال‌کردن افزونه‌های {{extensions}} باعث از دست رفتن تنظیمات شما برای گزینه‌های زیر می‌شود. ادامه می‌دهید؟\n\n{{entries}}"
 extensions.deactivate.config.loss.warning.title: "هشدار از دست رفتن پیکربندی"
 extensions.deactivate.dependencies.error.title: "غیرفعال‌سازی افزونه: خطا در وابستگی‌ها"
-extensions.deactivate.warning: "غیرفعال‌کردن افزونه‌های {{name}} باعث از دست رفتن تنظیمات شما برای گزینه‌های زیر می‌شود. ادامه می‌دهید؟\n\n{{entries}}"
-extensions.deactivate.warning.title: "هشدار"
 extensions.dependencies.missing.message: "وابستگی‌های زیر یافت نشد:\n\n{{messages}}\n\nآن‌ها را از فروشگاه نصب کنید"
 extensions.dependencies.missing.title: "خطا: وابستگی‌های گمشده"
 extensions.discovery.error.message: "این افزونه‌ها به‌دلیل داشتن خطا یا ناسازگاری نادیده گرفته شدند:\n\n{{errors}}"
@@ -217,36 +182,28 @@ extensions.pack.install.success: "بستهٔ افزونه نصب شد."
 config.title: "شخصی‌سازی‌ها"
 
 # -- Customisations / Toolbar (buttons above the options) --
-advanced.mode: "حالت پیشرفته"
 config.tooltip.export: "ذخیرهٔ پیکربندی فعلی در فایل دیگر"
 config.tooltip.import: "خواندن پیکربندی از فایل و جایگزینی پیکربندی فعلی"
 config.tooltip.plugin: "ایجاد افزونه از پیکربندی فعلی"
 config.tooltip.reset: "لغو همهٔ شخصی‌سازی‌های دستی"
 
 # -- Customisations / Options (table of contents, search, option controls and creator qualifiers) --
-config.allow.override: "اجازهٔ تغییر توسط کاربر"
 config.customize: "شخصی‌سازی"
 config.element.unsupported.type: "عنصر {{url}} به‌دلیل نوع پشتیبانی‌نشده ایجاد نشد: {{type}}"
 config.file.inactive.extension.message: "افزونهٔ «{{extension}}» فعال نیست. آن را فعال کنید، وگرنه ممکن است بازی اجرا نشود."
 config.file.inactive.extension.title: "افزونه فعال نیست"
-config.filter: "نمایش: {{displayed}} از {{all}}"
 config.general: "عمومی"
 config.mode.creator: "حالت سازنده"
 config.option.change.parent: "به‌دلیل وابستگی به عنصر والد نمی‌توان مقدار را تغییر داد"
 config.option.change.required: "افزونهٔ '{{lockedBy}}' مقدار {{lockedValue}} را الزام می‌کند"
 config.option.disabled: "امکان تغییر وجود ندارد؛ غیرفعال است. علت: '{{valueStatement}}' برابر false است"
 config.option.suggestion: "'{{suggestedBy}}' مقدار '{{suggestedValue}}' را پیشنهاد می‌کند"
-config.popover.required: "ضروری"
 config.popover.reset: "بازنشانی"
-config.popover.suggested: "پیشنهادی"
-config.qualifier.action: "تغییر بین الزامی و پیشنهادی."
-config.qualifier.all: "همه جایگاه‌ها"
 config.qualifier.empty: "هیچ مقدار قابل ویرایشی در این گروه وجود ندارد."
 config.qualifier.group: "همه گزینه‌های قابل ویرایش این گروه"
 config.qualifier.mixed: "ترکیبی"
 config.qualifier.required: "الزامی"
 config.qualifier.single: "این تنظیم"
-config.qualifier.slot: "این جایگاه"
 config.qualifier.suggested: "پیشنهادی"
 config.search: "جستجو"
 config.table.of.contents: "فهرست مطالب"
@@ -394,14 +351,10 @@ troubleshooting.launch.fail.title: "بازی اجرا نمی‌شود؟"
 
 # ==== 7. Footer: Status bar at the bottom of the window ====
 
-# -- Footer / Folder (folder prefix, unused by the current UI) --
-footer.folder: "پوشه:"
-
 # -- Footer / Versions (GUI and framework versions) --
 footer.version.gui: "نسخهٔ رابط: {{version}}"
 footer.version.no.ucp: "نصب نشده"
 footer.version.ucp: "نسخهٔ فریم‌ورک: {{version}}"
-footer.version.unknown: "وضعیت نامشخص"
 
 # -- Footer / Framework state (framework state text) --
 footer.state.active: "فعال"
@@ -425,12 +378,8 @@ cancel: "انصراف"
 close: "بستن"
 copy: "کپی"
 create: "ایجاد"
-export: "صدور"
-import: "وارد کردن"
 no: "خیر"
 ok: "باشه"
-reset: "بازنشانی"
-save: "ذخیره"
 yes: "بله"
 
 # -- Shared / Dialog titles (generic dialog titles) --
@@ -439,9 +388,7 @@ warning: "هشدار"
 
 # -- Shared / Status words (counters and loading states) --
 errors: "{{count}} خطا"
-failed: "ناموفق"
 loading: "درحال بارگذاری…"
-messages: "{{count}} پیام"
 warnings: "{{count}} هشدار"
 
 # -- Shared / Files (file pickers and their filters) --
@@ -491,7 +438,6 @@ discovery.tag.sounds: "صداها"
 discovery.tag.textures: "بافت‌ها"
 discovery.tag.tools: "ابزارها"
 discovery.tagFilter: "فیلتر برچسب"
-discovery.tags: "برچسب‌ها"
 discovery.wholeWords: "واژهٔ کامل"
 discovery.wholeWords.help: "فقط واژه‌های کامل؛ بدون بخش‌های واژه یا غلط املایی"
 
@@ -537,7 +483,6 @@ config.status.failed.unknown: "بارگزاری پیکربندی با خطای �
 config.status.missing.dependencies: "وارد کردن پیکربندی ممکن نشد. وابستگی‌ها موجود نیستند."
 config.status.missing.extension: "وارد کردن پیکربندی ممکن نشد. افزونهٔ گمشده: {{extension}}"
 config.status.no.file: "فایلی انتخاب نشده است"
-config.status.nothing.active: "موردی برای نمایش نیست؛ هیچ افزونه‌ای فعال نیست: {{number}}"
 config.tooltip.apply: "پیکربندی را اعمال کن (پیش از اجرای بازی لازم است)"
 
 # -- Shared / Extension editing (creator toolbar on Content and Customisations) --

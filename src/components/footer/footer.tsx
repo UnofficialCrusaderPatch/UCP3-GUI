@@ -78,33 +78,45 @@ function VersionAndState() {
       break;
   }
 
+  const showHint = (message: MessageType) => () => setStatusBarMessage(message);
+  const hideHint = () => setStatusBarMessage(undefined);
+
   return (
     <span className="footer__version-and-state">
-      <span>{`GUI ${guiVersion}`}</span>
-      <span className="px-3">{`UCP ${ucpFooterVersionString}`}</span>
+      <span
+        onMouseEnter={showHint({
+          key: 'footer.version.gui',
+          args: { version: guiVersion },
+        })}
+        onMouseLeave={hideHint}
+      >{`GUI ${guiVersion}`}</span>
+      <span
+        className="px-3"
+        onMouseEnter={showHint({
+          key: 'footer.version.ucp',
+          args: { version: ucpFooterVersionString },
+        })}
+        onMouseLeave={hideHint}
+      >{`UCP ${ucpFooterVersionString}`}</span>
 
       <CircleFill
         color={
           UCP_STATE_COLOR_MAP.get(ucpState) ??
           UCP_STATE_COLOR_MAP.get(UCPFilesState.UNKNOWN)
         }
-        onMouseEnter={() => {
-          setStatusBarMessage({
-            key: 'footer.state.prefix',
-            args: {
-              // no safe nesting support
-              state: localize(
-                `footer.state.${
-                  UCP_STATE_MAP.get(ucpState) ??
-                  UCP_STATE_MAP.get(UCPFilesState.UNKNOWN)
-                }`,
-              ),
-            },
-          });
-        }}
-        onMouseLeave={() => {
-          setStatusBarMessage(undefined);
-        }}
+        onMouseEnter={showHint({
+          key: 'footer.state.prefix',
+          args: {
+            // no safe nesting support
+            state: localize(
+              `footer.state.${
+                UCP_STATE_MAP.get(ucpState) ??
+                UCP_STATE_MAP.get(UCPFilesState.UNKNOWN)
+              }`,
+            ),
+          },
+        })}
+        onMouseLeave={hideHint}
       />
     </span>
   );

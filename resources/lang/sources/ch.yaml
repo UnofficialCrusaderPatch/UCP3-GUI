@@ -1,7 +1,6 @@
 # ==== 1. Top bar: Title bar and the buttons along the top of the window ====
 
 # -- Top bar / Window controls (title bar, top right) --
-title: "欢迎使用 Unofficial Crusader Patch 3"
 titlebar.alt.close: "关闭"
 titlebar.alt.icon: "图标"
 titlebar.alt.maximize: "最大化"
@@ -9,7 +8,6 @@ titlebar.alt.minimize: "最小化"
 titlebar.alt.restore: "还原"
 
 # -- Top bar / Language selector (language button in the top bar) --
-language.selection: "语言选择"
 select.language: "选择 GUI 语言: "
 
 # -- Top bar / Reload (reload button in the top bar) --
@@ -38,10 +36,8 @@ credits.title: "致谢与许可证"
 overview.title: "概览"
 
 # -- Overview / Game folder (folder picker and recent folders) --
-old.folders: "使用最近使用的文件夹: "
 old.folders.remove: "从最近文件夹中移除"
 overview.folder.invalid: "无法安装。请选择有效的游戏文件夹"
-overview.folder.version: "此文件夹中的框架版本: "
 overview.wrong.folder: "非游戏文件夹"
 select.folder: "浏览到 Stronghold Crusader 安装目录以开始: "
 
@@ -77,33 +73,22 @@ overview.framework.update.idle: "检查模组框架更新"
 overview.framework.update.uptodate: "模组框架已是最新版本"
 overview.install.failed.unknown.reason: "下载或安装失败。\n可以手动从此处下载框架 zip: {{url}}\n\n错误: {{error}}"
 overview.require.reload.text: "安装过程需要重新加载, 立即重新加载?"
-overview.update.failed: "失败!"
-overview.update.idle: "安装最新框架版本"
-overview.update.running: "正在更新..."
 overview.update.success: "已更新!"
 overview.update.toast.title: "框架更新"
 overview.zip.failed: "失败!"
 overview.zip.idle: "从 Zip 安装框架到文件夹"
-overview.zip.running: "处理中..."
 overview.zip.success: "已解压!"
 overview.zip.toast.title: "Zip 安装"
 ucp.download.cancelled: "用户已取消下载。"
 ucp.download.download: "正在下载新框架版本。"
 ucp.download.downloaded: "已下载新框架版本: {{version}}, 正在保存到游戏文件夹。"
-ucp.download.failed: "下载新框架版本失败: {{error}}"
 ucp.download.request: "是否下载最新框架版本?\n\n{{version}}"
 ucp.install.failed: "安装框架失败: {{error}}"
 ucp.install.zip.remove.failed: "无法删除安装 zip, 文件仍保留, 原因: {{error}}"
 ucp.install.zip.remove.failed.title: "无法删除文件"
 ucp.installing: "正在将更新安装到游戏文件夹"
-ucp.version.available: "有更新可用!"
-ucp.version.check: "检查最新框架版本。"
 ucp.version.not.available: "无更新可用。"
-ucp.version.yaml.load: "正在检查当前框架版本。"
 zip.extract: "正在解压 zip 文件。"
-zip.extract.error: "解压 zip 内容时出错。部分文件可能残留。错误: {{error}}"
-zip.read: "正在读取 zip 文件。"
-zip.read.error: "读取 zip 文件时出错: {{error}}"
 
 # -- Overview / Framework removal (uninstall button and its confirmations) --
 overview.uninstall.idle: "从此文件夹卸载模组框架"
@@ -114,24 +99,8 @@ overview.uninstall.toast.title: "卸载模组框架"
 overview.uninstall.tooltip: "删除游戏目录中框架的所有痕迹。注意: 会删除所有扩展 (模块和插件)!"
 
 # -- Overview / GUI updates (frontend update button and toasts) --
-gui.download.ask: "是否下载最新前端版本?\n\n{{version}}"
-gui.download.done: "新版本已下载至: {{path}}"
-gui.download.failed: "下载新版本失败。"
-gui.download.not: "更新已取消。"
-gui.download.progress: "正在下载新版本..."
-gui.download.write: "正在写入文件..."
-gui.failed.version: "无法获取最新版本信息..."
-gui.fetching.version: "正在获取最新版本信息..."
-gui.github.contact: "正在连接 GitHub..."
-gui.github.failed: "连接 GitHub 失败!"
-gui.up.to.date: "前端已是最新!"
 gui.update.available.toast.body: "重启 GUI 即可安装，或从发布页面下载。"
 gui.update.available.toast.title: "GUI 有可用更新！"
-overview.update.gui.failed: "失败!"
-overview.update.gui.idle: "检查前端更新"
-overview.update.gui.running: "正在更新..."
-overview.update.gui.success: "已更新!"
-overview.update.gui.toast.title: "前端更新"
 
 # ==== 3. Content: Second tab: installed extensions, activation and order ====
 
@@ -169,8 +138,6 @@ extensions.conflict.value: "值（{{qualifier}}）：{{value}}"
 extensions.conflict.value.object: "<对象>"
 
 # -- Content / Activation dialogs (dialogs when activating or deactivating) --
-extensions.activate.warning: "你将丢失 {{n}} 项自定义设置。是否继续？\n\n将丢失的自定义设置：\n{{losses}}"
-extensions.activate.warning.title: "自定义设置将丢失"
 extensions.activated: "已启用的扩展"
 extensions.activation.dependency.conflicts.error.message: "由于缺少扩展或存在依赖冲突，无法启用该扩展。\n\n日志：\n\n{{log}}"
 extensions.activation.dependency.conflicts.error.title: "无法启用扩展"
@@ -184,8 +151,6 @@ extensions.configuration.invalid.confirm: "扩展配置无效。新配置有 {{c
 extensions.deactivate.config.loss.warning.message: "停用扩展 {{extensions}} 将导致以下选项的设置丢失，是否继续？\n\n{{entries}}"
 extensions.deactivate.config.loss.warning.title: "配置丢失警告"
 extensions.deactivate.dependencies.error.title: "停用扩展：依赖错误"
-extensions.deactivate.warning: "停用扩展 {{name}} 将导致以下选项的设置丢失，是否继续？\n\n{{entries}}"
-extensions.deactivate.warning.title: "警告"
 extensions.dependencies.missing.message: "请注意以下缺失依赖: \n\n{{messages}}\n\n可在商店内安装它们"
 extensions.dependencies.missing.title: "错误: 缺少依赖"
 extensions.discovery.error.message: "以下扩展因包含错误或不兼容内容而被跳过：\n\n{{errors}}"
@@ -217,36 +182,28 @@ extensions.pack.install.success: "扩展包已安装。"
 config.title: "自定义"
 
 # -- Customisations / Toolbar (buttons above the options) --
-advanced.mode: "高级模式"
 config.tooltip.export: "将当前配置另存为文件"
 config.tooltip.import: "从文件打开配置并覆盖当前配置"
 config.tooltip.plugin: "根据当前配置创建插件"
 config.tooltip.reset: "撤销所有手动自定义"
 
 # -- Customisations / Options (table of contents, search, option controls and creator qualifiers) --
-config.allow.override: "允许用户覆盖"
 config.customize: "自定义"
 config.element.unsupported.type: "未创建元素 {{url}}, 不支持的类型: {{type}}"
 config.file.inactive.extension.message: "扩展“{{extension}}”未激活。请激活它，否则游戏可能无法运行。"
 config.file.inactive.extension.title: "扩展未激活"
-config.filter: "显示: {{displayed}} / {{all}}"
 config.general: "常规"
 config.mode.creator: "创作者模式"
 config.option.change.parent: "由于父元素限制, 无法更改值"
 config.option.change.required: "无法更改值, 扩展 '{{lockedBy}}' 需要值 {{lockedValue}}"
 config.option.disabled: "无法更改值, 因为其已被禁用。原因: '{{valueStatement}}' 结果为 'false'"
 config.option.suggestion: "'{{suggestedBy}}' 建议使用值 '{{suggestedValue}}'"
-config.popover.required: "必填"
 config.popover.reset: "重置"
-config.popover.suggested: "建议"
-config.qualifier.action: "切换必需或建议。"
-config.qualifier.all: "所有位置"
 config.qualifier.empty: "此组中没有可编辑的值。"
 config.qualifier.group: "此组中的所有可编辑选项"
 config.qualifier.mixed: "混合"
 config.qualifier.required: "必需"
 config.qualifier.single: "此设置"
-config.qualifier.slot: "此位置"
 config.qualifier.suggested: "建议"
 config.search: "搜索"
 config.table.of.contents: "目录"
@@ -394,14 +351,10 @@ troubleshooting.launch.fail.title: "游戏无法启动?"
 
 # ==== 7. Footer: Status bar at the bottom of the window ====
 
-# -- Footer / Folder (folder prefix, unused by the current UI) --
-footer.folder: "文件夹: "
-
 # -- Footer / Versions (GUI and framework versions) --
 footer.version.gui: "前端版本: {{version}}"
 footer.version.no.ucp: "未安装"
 footer.version.ucp: "框架版本: {{version}}"
-footer.version.unknown: "状态未知"
 
 # -- Footer / Framework state (framework state text) --
 footer.state.active: "已启用"
@@ -425,12 +378,8 @@ cancel: "取消"
 close: "关闭"
 copy: "复制"
 create: "创建"
-export: "导出"
-import: "导入"
 no: "否"
 ok: "确定"
-reset: "重置"
-save: "保存"
 yes: "是"
 
 # -- Shared / Dialog titles (generic dialog titles) --
@@ -439,9 +388,7 @@ warning: "警告"
 
 # -- Shared / Status words (counters and loading states) --
 errors: "{{count}} 个错误"
-failed: "失败"
 loading: "加载中..."
-messages: "{{count}} 条消息"
 warnings: "{{count}} 条警告"
 
 # -- Shared / Files (file pickers and their filters) --
@@ -491,7 +438,6 @@ discovery.tag.sounds: "音效"
 discovery.tag.textures: "纹理"
 discovery.tag.tools: "工具"
 discovery.tagFilter: "标签筛选"
-discovery.tags: "标签"
 discovery.wholeWords: "整词"
 discovery.wholeWords.help: "仅匹配完整词语，不匹配词语片段或拼写错误"
 
@@ -537,7 +483,6 @@ config.status.failed.unknown: "加载配置失败: 未知错误"
 config.status.missing.dependencies: "无法导入配置。缺少依赖项。"
 config.status.missing.extension: "无法导入配置。缺少扩展: {{extension}}"
 config.status.no.file: "未选择文件"
-config.status.nothing.active: "无内容可显示, 未启用扩展: {{number}}"
 config.tooltip.apply: "应用配置 (启动游戏前必须)"
 
 # -- Shared / Extension editing (creator toolbar on Content and Customisations) --

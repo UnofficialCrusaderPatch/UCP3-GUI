@@ -1,7 +1,6 @@
 # ==== 1. Top bar: Title bar and the buttons along the top of the window ====
 
 # -- Top bar / Window controls (title bar, top right) --
-title: "Üdvözöl az Unofficial Crusader Patch 3"
 titlebar.alt.close: "Bezárás"
 titlebar.alt.icon: "Ikon"
 titlebar.alt.maximize: "Maximalizálás"
@@ -9,7 +8,6 @@ titlebar.alt.minimize: "Minimalizálás"
 titlebar.alt.restore: "Előző méret"
 
 # -- Top bar / Language selector (language button in the top bar) --
-language.selection: "Nyelvválasztás"
 select.language: "Válaszd ki a felület nyelvét!"
 
 # -- Top bar / Reload (reload button in the top bar) --
@@ -38,10 +36,8 @@ credits.title: "Készítők és licenc"
 overview.title: "Áttekintés"
 
 # -- Overview / Game folder (folder picker and recent folders) --
-old.folders: "Használj egyet a nemrégiben használt mappák közül:"
 old.folders.remove: "Eltávolítás a legutóbbi mappák közül"
 overview.folder.invalid: "Nem telepíthető. Válassz egy érvényes játék mappát"
-overview.folder.version: "Ebben a mappában található keretrendszer verziója:"
 overview.wrong.folder: "Nem játékmappa"
 select.folder: "Tallózz egy Stronghold Crusader telepítési mappát a kezdéshez."
 
@@ -77,33 +73,22 @@ overview.framework.update.idle: "Frissítések ellenőrzése a modding keretrend
 overview.framework.update.uptodate: "A modding keretrendszer naprakész"
 overview.install.failed.unknown.reason: "A letöltés és/vagy telepítés sikertelen.\nA modolási keretrendszer ZIP fájlját itt tudod elérni: {{url}} \n\nHibaüzenet: {{error}}"
 overview.require.reload.text: "A telepítéshez újratöltés szükséges. Újratöltöd most?"
-overview.update.failed: "Sikertelen!"
-overview.update.idle: "Legújabb keretrendszer verzió telepítése"
-overview.update.running: "Frissítés..."
 overview.update.success: "Frissítve!"
 overview.update.toast.title: "Keretrendszer frissítés"
 overview.zip.failed: "Sikertelen!"
 overview.zip.idle: "Modolási keretrendszer telepítése mappába ZIP fájlból"
-overview.zip.running: "Feldolgozás..."
 overview.zip.success: "Kicsomagolva!"
 overview.zip.toast.title: "ZIP Telepítés"
 ucp.download.cancelled: "A felhasználó megszakította a letöltést."
 ucp.download.download: "Új keretrendszer-verzió letöltése."
 ucp.download.downloaded: "Új keretrendszer-verzió letöltve: {{version}}. Mentés a játék mappájába."
-ucp.download.failed: "Nem sikerült letölteni az új keretrendszer-verziót: {{error}}"
 ucp.download.request: "Szeretnéd letölteni a legújabb keretrendszer-verziót?\n\n{{version}}"
 ucp.install.failed: "Nem sikerült telepíteni a keretrendszert: {{error}}"
 ucp.install.zip.remove.failed: "Nem sikerült eltávolítani a telepítési zip fájlt. A fájl megmaradt, mert: {{error}}"
 ucp.install.zip.remove.failed.title: "A fájl nem távolítható el"
 ucp.installing: "Frissítés telepítése a játék mappájába"
-ucp.version.available: "Frissítés elérhető!"
-ucp.version.check: "Legújabb keretrendszer-verzió ellenőrzése."
 ucp.version.not.available: "Nincsenek elérhető frissítések."
-ucp.version.yaml.load: "Jelenlegi keretrendszer-verzió ellenőrzése."
 zip.extract: "ZIP fájl kicsomagolása."
-zip.extract.error: "Hiba történt a ZIP tartalmának kicsomagolásakor. Néhány fájl megmaradhat. Hiba: {{error}}"
-zip.read: "ZIP fájl olvasása."
-zip.read.error: "Hiba történt a ZIP fájl olvasásakor: {{error}}"
 
 # -- Overview / Framework removal (uninstall button and its confirmations) --
 overview.uninstall.idle: "Modding keretrendszer eltávolítása ebből a mappából"
@@ -114,24 +99,8 @@ overview.uninstall.toast.title: "Modolási keretrendszer eltávolítása"
 overview.uninstall.tooltip: "Minden modolási keretrendszer fájl eltávolítása a játékmappából. MEGJEGYZÉS: Minden kiegészítő (modul ÉS bővítmény) törlésre kerül!"
 
 # -- Overview / GUI updates (frontend update button and toasts) --
-gui.download.ask: "Le szeretnéd tölteni a legutóbbi Framework verziót? \n\n{{version}}"
-gui.download.done: "Új verzió letöltve ide: {{path}}"
-gui.download.failed: "Új verzió letöltése sikertelen"
-gui.download.not: "Frissítés megszakítva"
-gui.download.progress: "Friss verzió letöltése..."
-gui.download.write: "Fájl írása..."
-gui.failed.version: "Új verzió információinak lekérdezése sikertelen..."
-gui.fetching.version: "Legújabb verzió információinak lekérdezése..."
-gui.github.contact: "Kapcsolódás GitHub-hoz..."
-gui.github.failed: "GitHub kapcsolat sikertelen!"
-gui.up.to.date: "A frontend naprakész!"
 gui.update.available.toast.body: "Indítsd újra a GUI-t a telepítéshez, vagy töltsd le a kiadások oldaláról."
 gui.update.available.toast.title: "GUI-frissítés érhető el!"
-overview.update.gui.failed: "Sikertelen!"
-overview.update.gui.idle: "Frontend frissítések keresése"
-overview.update.gui.running: "Frissítés..."
-overview.update.gui.success: "Frissítve!"
-overview.update.gui.toast.title: "Frontend frissítés"
 
 # ==== 3. Content: Second tab: installed extensions, activation and order ====
 
@@ -169,8 +138,6 @@ extensions.conflict.value: "Érték ({{qualifier}}): {{value}}"
 extensions.conflict.value.object: "<objektum>"
 
 # -- Content / Activation dialogs (dialogs when activating or deactivating) --
-extensions.activate.warning: "{{n}} testreszabást fogsz elveszíteni. Folytatod?\n\nElvesző testreszabások:\n{{losses}}"
-extensions.activate.warning.title: "Testreszabások elvesztése"
 extensions.activated: "Aktivált kiegészítők"
 extensions.activation.dependency.conflicts.error.message: "A bővítmény nem aktiválható hiányzó bővítmények vagy függőségi ütközések miatt.\n\nNapló:\n\n{{log}}"
 extensions.activation.dependency.conflicts.error.title: "Nem sikerült aktiválni a bővítményt"
@@ -184,8 +151,6 @@ extensions.configuration.invalid.confirm: "Érvénytelen bővítménykonfigurác
 extensions.deactivate.config.loss.warning.message: "A(z) {{extensions}} bővítmények deaktiválása miatt elvesznek az alábbi opciók beállításai. Folytatod?\n\n{{entries}}"
 extensions.deactivate.config.loss.warning.title: "Konfigurációvesztés figyelmeztetés"
 extensions.deactivate.dependencies.error.title: "Bővítmény deaktiválása: függőségi hiba"
-extensions.deactivate.warning: "A(z) {{name}} bővítmények deaktiválása miatt elvesznek az alábbi opciók beállításai. Folytatod?\n\n{{entries}}"
-extensions.deactivate.warning.title: "Figyelmeztetés"
 extensions.dependencies.missing.message: "Figyelmeztetés: A következő előfeltételek állnak fenn:\n\n{{messages}}\n\nPróbáld meg az Áruházból telepíteni."
 extensions.dependencies.missing.title: "Error: hiányzó előfeltételek"
 extensions.discovery.error.message: "Ezek a bővítmények kimaradtak, mert hibákat vagy inkompatibilitásokat tartalmaznak:\n\n{{errors}}"
@@ -217,36 +182,28 @@ extensions.pack.install.success: "A bővítménycsomag telepítve."
 config.title: "Testreszabások"
 
 # -- Customisations / Toolbar (buttons above the options) --
-advanced.mode: "Speciális mód"
 config.tooltip.export: "Jelenlegi konfiguráció mentése másik fájlba"
 config.tooltip.import: "Konfiguráció megnyitása egy fájlból, felülírva az aktuális beállításokat"
 config.tooltip.plugin: "Bővítmény létrehozása az aktuális konfigurációból"
 config.tooltip.reset: "Minden manuális testreszabás visszavonása"
 
 # -- Customisations / Options (table of contents, search, option controls and creator qualifiers) --
-config.allow.override: "Felhasználói felülírás engedélyezése"
 config.customize: "Testreszabás"
 config.element.unsupported.type: "Az elem {{url}} nem jött létre a nem támogatott típus miatt: {{type}}"
 config.file.inactive.extension.message: "A(z) „{{extension}}” bővítmény nem aktív. Aktiváld, különben a játék futtatása sikertelen lehet."
 config.file.inactive.extension.title: "A bővítmény nem aktív"
-config.filter: "Megjelenítés: {{displayed}} / {{all}}"
 config.general: "Általános"
 config.mode.creator: "Készítő mód"
 config.option.change.parent: "Érték változtatása nem lehetséges egy anyaelem miatt"
 config.option.change.required: "Nem lehet módosítani az értéket, mert a(z) '{{lockedBy}}' kiegészítő ezt az értéket igényli: {{lockedValue}}"
 config.option.disabled: "Nem lehet módosítani az értéket, mert le van tiltva. Indok: '{{valueStatement}}' értéke 'false'"
 config.option.suggestion: "'{{suggestedBy}}' javasolt értéke: '{{suggestedValue}}'"
-config.popover.required: "Kötelező"
 config.popover.reset: "Visszaállítás"
-config.popover.suggested: "Javasolt"
-config.qualifier.action: "Váltás a kötelező és javasolt között."
-config.qualifier.all: "Minden hely"
 config.qualifier.empty: "Ebben a csoportban nincs szerkeszthető érték."
 config.qualifier.group: "A csoport összes szerkeszthető beállítása"
 config.qualifier.mixed: "Vegyes"
 config.qualifier.required: "Kötelező"
 config.qualifier.single: "Ez a beállítás"
-config.qualifier.slot: "Ez a hely"
 config.qualifier.suggested: "Javasolt"
 config.search: "Keresés"
 config.table.of.contents: "Tartalomjegyzék"
@@ -394,14 +351,10 @@ troubleshooting.launch.fail.title: "Nem indul a játék?"
 
 # ==== 7. Footer: Status bar at the bottom of the window ====
 
-# -- Footer / Folder (folder prefix, unused by the current UI) --
-footer.folder: "Mappa:"
-
 # -- Footer / Versions (GUI and framework versions) --
 footer.version.gui: "Frontend verziója: {{version}}"
 footer.version.no.ucp: "Nincs telepítve"
 footer.version.ucp: "Keretrendszer verziója {{version}}"
-footer.version.unknown: "Ismeretlen állapot"
 
 # -- Footer / Framework state (framework state text) --
 footer.state.active: "Aktív"
@@ -425,12 +378,8 @@ cancel: "Mégse"
 close: "Bezárás"
 copy: "Másolás"
 create: "Létrehozás"
-export: "Exportálás"
-import: "Importálás"
 no: "Nem"
 ok: "Rendben"
-reset: "Visszaállítás"
-save: "Mentés"
 yes: "Igen"
 
 # -- Shared / Dialog titles (generic dialog titles) --
@@ -439,9 +388,7 @@ warning: "Figyelmeztetés"
 
 # -- Shared / Status words (counters and loading states) --
 errors: "{{count}} hiba"
-failed: "Sikertelen"
 loading: "Betöltés..."
-messages: "{{count}} üzenet"
 warnings: "{{count}} figyelmeztetés"
 
 # -- Shared / Files (file pickers and their filters) --
@@ -491,7 +438,6 @@ discovery.tag.sounds: "Hangok"
 discovery.tag.textures: "Textúrák"
 discovery.tag.tools: "Eszközök"
 discovery.tagFilter: "Címkeszűrő"
-discovery.tags: "Címkék"
 discovery.wholeWords: "Egész szavak"
 discovery.wholeWords.help: "Csak teljes szavak keresése, szórészletek és elírások nélkül"
 
@@ -537,7 +483,6 @@ config.status.failed.unknown: "A konfiguráció betöltése sikertelen: ismeretl
 config.status.missing.dependencies: "Nem sikerült importálni a konfigurációt. Hiányzó függőségek."
 config.status.missing.extension: "Nem sikerült importálni a konfigurációt. Hiányzó kiegészítő: {{extension}}"
 config.status.no.file: "Nincs kiválasztva fájl"
-config.status.nothing.active: "Nincs megjeleníthető tartalom, nincs aktív kiegészítő: {{number}}"
 config.tooltip.apply: "A konfiguráció alkalmazása (szükséges a játék elindítása előtt)"
 
 # -- Shared / Extension editing (creator toolbar on Content and Customisations) --

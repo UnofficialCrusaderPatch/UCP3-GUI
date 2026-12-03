@@ -19,6 +19,7 @@ import languages from '../resources/lang/languages.yaml?raw';
 
 sb.mock('../src/tauri/tauri-files.ts', { spy: true });
 sb.mock('../src/hooks/jotai/base.ts', { spy: true });
+sb.mock('../src/function/game-folder/utils.ts', { spy: true });
 
 /** `parameters.configuration`: option defaults, saved user values and locks. */
 type StoryConfiguration = {

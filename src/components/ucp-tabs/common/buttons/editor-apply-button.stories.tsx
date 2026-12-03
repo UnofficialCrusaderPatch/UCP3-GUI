@@ -1,8 +1,9 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryContext, StoryObj } from '@storybook/react-vite';
 import { mockIPC } from '@tauri-apps/api/mocks';
-import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
+import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test';
 import { parse } from 'yaml';
 import EditorApplyButton from './editor-apply-button';
+import { ModalWindow } from '../../../modals/abstract-modal';
 import { STATUS_BAR_MESSAGE_ATOM } from '../../../footer/footer';
 import {
   CONFIGURATION_FULL_REDUCER_ATOM,
@@ -12,7 +13,11 @@ import { EXTENSION_STATE_REDUCER_ATOM } from '../../../../function/extensions/st
 import { EXTENSION_EDITOR_STATE_ATOM } from '../extension-editor/extension-editor-state';
 import { Extension } from '../../../../config/ucp/common';
 import { testingMockIPC } from '../../../../testing/mocks';
-import { storyIsDefaultStore } from '../../../../testing/stories';
+import {
+  applyCaption,
+  modalClosed,
+  storyIsDefaultStore,
+} from '../../../../testing/stories';
 
 const meta = {
   title: 'Button/Editor apply',
@@ -38,57 +43,74 @@ const ARCHER = {
 /** Files the save wrote through Tauri's file API, by path. */
 const written: { [path: string]: string } = {};
 
+/** The editor is open on an extension while Archer is active. */
+function editingExtension({ loaded }: Pick<StoryContext, 'loaded'>) {
+  const state = loaded.store.get(EXTENSION_STATE_REDUCER_ATOM);
+  loaded.store.set(EXTENSION_STATE_REDUCER_ATOM, {
+    ...state,
+    extensions: [ARCHER],
+    activeExtensions: [ARCHER],
+    explicitlyActivatedExtensions: [ARCHER],
+  });
+  loaded.store.set(CONFIGURATION_FULL_REDUCER_ATOM, {
+    type: 'set-multiple',
+    value: { 'Archer.role': 'melee' },
+  });
+  loaded.store.set(EXTENSION_EDITOR_STATE_ATOM, {
+    state: 'active',
+    extension: {
+      name: 'Applied',
+      version: '1.0.0',
+      definition: { dependencies: {} },
+      config: {},
+      // The extension's own file access; the save writes through it.
+      io: { handle: fn(async (save) => save({ path: 'C:/applied' })) },
+    } as unknown as Extension,
+  });
+}
+
+/** Answers file writes through Tauri's IPC with `onWrite`. */
+function answerFileWrites(onWrite: (path: string, text: string) => unknown) {
+  const ipc = testingMockIPC();
+  const { __TAURI_IPC__: previous } = window;
+  mockIPC((cmd, args) => {
+    const { message } = args as {
+      message?: { cmd?: string; path?: string; contents?: number[] };
+    };
+    if (message?.cmd !== 'writeFile') return ipc(cmd, args);
+    return onWrite(
+      message.path!,
+      new TextDecoder().decode(Uint8Array.from(message.contents!)),
+    );
+  });
+  // Later stories get the IPC handler they had before.
+  return () => {
+    Object.assign(window, { __TAURI_IPC__: previous });
+  };
+}
+
 export const Active: Story = {
   parameters: { configuration: { user: { 'Archer.role': 'melee' } } },
   beforeEach: [
     storyIsDefaultStore,
-    ({ loaded }) => {
-      const state = loaded.store.get(EXTENSION_STATE_REDUCER_ATOM);
-      loaded.store.set(EXTENSION_STATE_REDUCER_ATOM, {
-        ...state,
-        extensions: [ARCHER],
-        activeExtensions: [ARCHER],
-        explicitlyActivatedExtensions: [ARCHER],
-      });
-      loaded.store.set(CONFIGURATION_FULL_REDUCER_ATOM, {
-        type: 'set-multiple',
-        value: { 'Archer.role': 'melee' },
-      });
-      loaded.store.set(EXTENSION_EDITOR_STATE_ATOM, {
-        state: 'active',
-        extension: {
-          name: 'Applied',
-          version: '1.0.0',
-          definition: { dependencies: {} },
-          config: {},
-          // The extension's own file access; the save writes through it.
-          io: { handle: fn(async (save) => save({ path: 'C:/applied' })) },
-        } as unknown as Extension,
-      });
-    },
+    editingExtension,
     () => {
       Object.keys(written).forEach((path) => delete written[path]);
-      const ipc = testingMockIPC();
-      const { __TAURI_IPC__: previous } = window;
-      mockIPC((cmd, args) => {
-        const { message } = args as {
-          message?: { cmd?: string; path?: string; contents?: number[] };
-        };
-        if (message?.cmd !== 'writeFile') return ipc(cmd, args);
-        written[message.path!] = new TextDecoder().decode(
-          Uint8Array.from(message.contents!),
-        );
+      return answerFileWrites((path, text) => {
+        written[path] = text;
         return null;
       });
-      // Later stories get the IPC handler they had before.
-      return () => {
-        Object.assign(window, { __TAURI_IPC__: previous });
-      };
     },
   ],
   play: async ({ canvasElement, loaded }) => {
     const button = within(canvasElement).getByRole('button');
-    await expect(button).toHaveTextContent('Saved!');
+    await expect(button).toHaveClass('ucp-button ucp-button-variant', {
+      exact: true,
+    });
+    await expect(applyCaption(button)).toEqual({
+      text: 'Saved!',
+      checkMark: true,
+    });
     await userEvent.hover(button);
     await expect(loaded.store.get(STATUS_BAR_MESSAGE_ATOM)).toBe(
       'config.tooltip.apply',
@@ -98,7 +120,10 @@ export const Active: Story = {
       value: { 'Archer.role': true },
     });
     await waitFor(() =>
-      expect(button).toHaveTextContent('Save to extension *'),
+      expect(applyCaption(button)).toEqual({
+        text: 'Save to extension *',
+        checkMark: false,
+      }),
     );
     await userEvent.click(button);
     await waitFor(() => expect(button).toHaveTextContent('Saved!'));
@@ -128,5 +153,41 @@ export const Active: Story = {
     await expect(loaded.store.get(CONFIGURATION_TOUCHED_REDUCER_ATOM)).toEqual(
       {},
     );
+  },
+};
+
+export const Rejected: Story = {
+  parameters: { configuration: { user: { 'Archer.role': 'melee' } } },
+  decorators: [
+    (Story) => (
+      <>
+        <Story />
+        <ModalWindow />
+      </>
+    ),
+  ],
+  beforeEach: [
+    storyIsDefaultStore,
+    editingExtension,
+    () =>
+      answerFileWrites(() => {
+        throw Error('disk full');
+      }),
+  ],
+  play: async ({ canvasElement, loaded }) => {
+    loaded.store.set(CONFIGURATION_TOUCHED_REDUCER_ATOM, {
+      type: 'set-multiple',
+      value: { 'Archer.role': true },
+    });
+    const button = within(canvasElement).getByRole('button');
+    const dirty = { text: 'Save to extension *', checkMark: false };
+    await waitFor(() => expect(applyCaption(button)).toEqual(dirty));
+    await userEvent.click(button);
+    const dialog = await screen.findByRole('dialog');
+    await expect(dialog).toHaveTextContent('ERROR');
+    await expect(dialog).toHaveTextContent('Error: disk full');
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Ok' }));
+    await modalClosed();
+    await expect(applyCaption(button)).toEqual(dirty);
   },
 };

@@ -1,8 +1,48 @@
-activate: "Activate"
-advanced.mode: "Advanced mode"
-applied: "Applied"
-apply: "Apply"
-back: "Back"
+# ==== 1. Top bar: Title bar and the buttons along the top of the window ====
+
+# -- Top bar / Window controls (title bar, top right) --
+title: "Welcome to Unofficial Crusader Patch 3"
+titlebar.alt.close: "Close"
+titlebar.alt.icon: "Icon"
+titlebar.alt.maximize: "Maximize"
+titlebar.alt.minimize: "Minimize"
+
+# -- Top bar / Language selector (language button in the top bar) --
+language.selection: "Language Selection"
+select.language: "Select the language for the GUI:"
+
+# -- Top bar / Reload (reload button in the top bar) --
+reload: "Reload"
+
+# -- Top bar / News (News button and window; also shown on Overview) --
+news.button: "News"
+news.none: "No news today"
+news.title: "News"
+
+# -- Top bar / Troubleshooting (Troubleshooting button and window) --
+troubleshooting.button: "Troubleshooting"
+troubleshooting.logs.gui.export: "Export crash logs"
+troubleshooting.logs.gui.export.fail: "Export failed:\n{{reason}}"
+troubleshooting.logs.gui.view: "View frontend logs"
+troubleshooting.title: "Troubleshooting"
+
+# -- Top bar / Credits (Credits & License button and window) --
+credits.open: "Credits & License"
+credits.title: "Credits & License"
+
+# ==== 2. Overview: First tab: game folder, framework and GUI updates ====
+
+# -- Overview / Tab (tab name) --
+overview.title: "Overview"
+
+# -- Overview / Game folder (folder picker and recent folders) --
+old.folders: "Use one of the recently used folders:"
+overview.folder.invalid: "Cannot install. Select a valid game folder"
+overview.folder.version: "Framework version in this folder:"
+overview.wrong.folder: "Not a game folder"
+select.folder: "Browse to a Stronghold Crusader installation folder to get started:"
+
+# -- Overview / Framework activation (activate/deactivate switch and binkw32 checks) --
 bink.all.same: "All binkw32 are the same. Try resetting the folder via a fresh install or data verification."
 bink.copy.error: "Failed to properly copy binkw32: {{error}}"
 bink.copy.real.error: "Failed to properly copy binkw32_real: {{error}}"
@@ -14,211 +54,6 @@ bink.not.installed: "There was no UCP modding framework installation found."
 bink.real.invalid.missing: "There is no binkw32_real.dll and the binkw32.dll can not be verified to be real.\nTry cleaning or resetting the game folder."
 bink.real.unknown: "The binkw32_real.dll has an unknown hash.\nProceed with caution."
 bink.unknown.state: "The binkw32.dlls in the game folder are in an unknown state."
-cancel: "Cancel"
-close: "Close"
-config.allow.override: "Allow user override"
-config.customize: "Customise"
-config.element.unsupported.type: "Element {{url}} not created because of unsupported type: {{type}}"
-config.load.fail.title: "Configuration not loaded"
-config.load.changed.title: "Loaded settings changed"
-config.load.changed.message: "Some saved settings differ from the configuration produced by the active extensions. Conflicting saved preferences have been repaired. Review the changes below; Customisations now shows the settings that will be saved for the game. Apply or save to update the file on disk."
-config.load.changed.preference: "Saved preference"
-config.load.changed.game: "Game setting"
-config.load.changed.unset: "not set"
-config.load.fail.message: "There were errors in the loading process: \n\n{{err}}"
-config.load.family.cancelled: "The saved setup was not loaded because no configuration was chosen for a family."
-config.load.family.legend: "Family: {{family}}"
-config.load.family.message: "This saved setup selects more than one configuration from the same family, but only one can be active. Choose the one to keep for each family. Nothing is loaded until you choose, and the setup file itself only changes when you apply."
-config.load.family.title: "Choose one configuration per family"
-config.load.skip.title: "Extensions not loaded"
-config.load.skip.message: "There were errors in the extension load process"
-config.option.change.parent: Can't change value because of a parent element
-config.option.disabled: "Can't change value because it is disabled. Reason: '{{valueStatement}}' evaluates to 'false'"
-config.option.change.required: "Can't change value because extension '{{lockedBy}}' requires value {{lockedValue}}"
-config.option.suggestion: "'{{suggestedBy}}' suggests value '{{suggestedValue}}'"
-config.filter: "Showing: {{displayed}} out of {{all}}"
-config.general: "General"
-config.mode.creator: "Creator mode"
-config.not.valid: "Not a valid config file"
-config.popover.required: "Required"
-config.popover.reset: "Reset"
-config.popover.suggested: "Suggested"
-config.search: "Search"
-config.status.cancelled: "Config export cancelled"
-config.status.exported: "Configuration exported!"
-config.status.failed.unknown: "Failed to load config: unknown error"
-config.status.missing.extension: "Could not import configuration. Missing extension: {{extension}}"
-config.status.no.file: "No file selected"
-config.status.nothing.active: "Nothing to display, no extensions are active: {{number}}"
-config.table.of.contents: "Table of Contents"
-config.title: "Customisations"
-config.tooltip.apply: "Apply the configuration (necessary before launching the game)"
-config.tooltip.customize: "Customise configuration options"
-config.tooltip.export: "Save the current configuration to a different file"
-config.tooltip.import: "Open a configuration from a file, overwriting your current configuration"
-config.tooltip.install: "Install extensions from a pack (a zip file)"
-config.tooltip.pack: "Zip the current extensions to a zip file for sharing"
-config.tooltip.plugin: "Create a plugin from your current configuration"
-config.tooltip.reset: "Undo all manual customizations"
-confirm: "Confirm"
-content.installation.download.source.missing.title: "Failed to install content"
-content.installation.download.source.missing.message: "Some content doesn't have a download source: {{lst}}"
-content.uninstallation.permanent.warning.title: "Permanent removal warning"
-content.uninstallation.permanent.warning.message: "The following content has been removed from the online store, removal will be permanent, are you sure you want to continue?\n\n{{lst}}"
-content.uninstallation.dependencies.error.title: "Removal of dependencies"
-content.uninstallation.dependencies.error.message: "Cannot deinstall the selected extensions. Deinstallation of the selected content will lead to unresolved dependencies for the following extensions:\n{{lst}}"
-content.uninstallation.errors.title: "Deinstallation errors"
-content.uninstallation.errors.message: "There were one or more extensions which failed to uninstall:\n\n{{report}}"
-create: "Create"
-credits.open: "Credits & License"
-credits.title: "Credits & License"
-deactivate: "Deactivate"
-editor.saved: Saved!
-error.capitalized: ERROR
-error.reason: "{{reason}}"
-errors: "{{count}} errors"
-export: "Export"
-extensions.change.warning.message: Changing the active extensions will reset your configuration. Proceed anyway?
-extensions.change.warning.title: Lose your configuration?
-extensions.config.view: 'View config file'
-extensions.customisations: Customisations
-extensions.activated: "Activated extensions"
-extensions.activation.dependency.conflicts.error.title: Could not activate extension
-extensions.activation.dependency.conflicts.error.message: "Could not activate extension due to missing extensions or dependency conflicts.\n\nLog:\n\n{{log}}"
-extensions.activation.required.repair.by: "required by {{extension}}"
-extensions.activation.required.repair.message: "The new extension setup requires different values for {{n}} of your saved settings. If you continue, these saved settings are changed to the required values and keep them after the requiring extensions are removed. Cancel leaves your current setup unchanged."
-extensions.activation.required.repair.title: "Required settings will change"
-extensions.available: "Available extensions"
-extensions.deactivate.dependencies.error.title: "Deactivating extension: Error in dependencies"
-extensions.deactivate.config.loss.warning.title: "Config loss warning"
-extensions.deactivate.config.loss.warning.message: "Deactivating extensions {{extensions}} will lead you to lose your settings for the options below, proceed?\n\n{{entries}}`"
-extensions.dependencies.missing.title: "Error: missing dependencies"
-extensions.dependencies.missing.message: "Please be aware of the following missing dependencies:\n\n{{messages}}\n\nTry installing them by visiting the Store"
-extensions.discovery.error.title: "Errors while discovering extensions"
-extensions.discovery.error.message: "These extensions were skipped because they contain errors or incompatiblities:\n\n "
-extensions.editor.dependencies.warning.title: "Dependency errors"
-extensions.editor.dependencies.warning.message: "The new extension contains dependency errors. Do you want to proceed anyway?\n\n{{messages}}"
-extensions.extension.customisations.clear: Clear customisations
-extensions.extension.customisations.saveCurrent.title: Save current config?
-extensions.extension.customisations.saveCurrent.message: Customizing an extension will drop current unsaved changes to your config. Save your current config and changes?
-extensions.extension.customisations.stop: Stop modifying
-extensions.extension.priority.higher: Give this extension higher priority. It will override settings from lower priority extensions when relevant.
-extensions.extension.priority.lower: Give this extension lower priority. Its settings can be overridden by higher priority extensions when relevant.
-extensions.extension.modify: Modify this extension
-extensions.extension.shell.open: "Open in Explorer"
-extensions.install.dragdrop.confirmation.title: Install extension?
-extensions.install.dragdrop.confirmation.message: "Install extensions? {{path}}"
-extensions.install.dragdrop.installing.toast.title: "Installing extension..."
-extensions.install.dragdrop.installing.toast.message: "Installing in the background"
-extensions.install.fail.title: "Cannot install"
-extensions.install.fail.message: "Reason: {{reason}}"
-extensions.install.errors.title: "Installation errors"
-extensions.install.errors.message: "There were one or more extensions which failed to install:\n\n{{report}}"
-extensions.install.uncaught.title: Uncaught exception
-extensions.is.dependency: "Cannot deactivate this because this is a dependency of {{dependencies}}"
-extensions.pack.create.path.error.title: "Error in path"
-extensions.pack.create.path.error.message: "Path does not exist: {{path}}"
-extensions.pack.install.naming.error.title: "An error occurred"
-extensions.pack.install.naming.error.message: "An error occurred trying to install {{entry}}. Not all files could be placed."
-extensions.title: "Content"
-extensions.upgrade.all.statusbar: "Upgrade all extensions to newer versions available on this machine"
-extensions.upgrade.confirmation.title: "Upgrade extensions?"
-extensions.upgrade.confirmation.body: "Are you sure you want to upgrade the following extensions to newer versions?\n\nIn case of new dependency issues, the configuration needs to be rebuild manually.\n\nIn case new versions require different configurations, your customisations may be lost.\n\nUpgrades to be performed:\n{{upgrades}}"
-extensions.upgrade.toast.success.title: "Upgrade complete"
-extensions.upgrade.toast.success.body: "Extensions succesfully upgraded"
-extensions.update.available: "Update available: {{version}}"
-extensions.update.statusbar: "Install this version with its dependencies and switch to it"
-extensions.viewer: "Extension information"
-extensions.viewer.relations: "Dependencies"
-extensions.viewer.relations.dependencies: "Depends on"
-extensions.viewer.relations.dependents: "Required by (active)"
-extensions.viewer.relations.none: "None"
-extensions.viewer.relations.unresolved: "unresolved"
-extensions.viewer.relations.cycle: "cycle"
-extensions.priority.note: "Note: extensions listed higher can override lower extensions"
-extensions.reload.required.title: "GUI reload required"
-extensions.reload.required.message: "The GUI needs to reload as content needs to be reloaded from disk.\n\nIf you don't want to reload, click cancel"
-extensions.deactivate.warning.title: "Warning"
-extensions.deactivate.warning: "Deactivating extensions {{name}} will lead you to lose your settings for the options below, proceed?\n\n{{entries}}"
-extensions.activate.warning: "You will lose {{n}} customisations. Do you want to proceed?\n\nLosing customisations:\n{{losses}}"
-extensions.activate.warning.title: "Losing customisations"
-failed: "Failed"
-file.all: "All files"
-file.config: "Config files"
-file.zip: "Zip files"
-footer.folder: "folder:"
-footer.state.active: "active"
-footer.state.bink.real.copy.missing: "Real bink missing, but current bink is real bink"
-footer.state.bink.ucp.missing: "Real bink different, but framework's custom bink missing"
-footer.state.bink.version.differences: "bink version differences"
-footer.state.inactive: "inactive"
-footer.state.invalid: "Invalid file set"
-footer.state.not.installed: "not installed"
-footer.state.prefix: "Framework state: {{state}}"
-footer.state.unknown: "unknown"
-footer.state.wrong.folder: "wrong folder"
-footer.version.gui: "Frontend version: {{version}}"
-footer.version.no.ucp: "not installed"
-footer.version.ucp: "Framework version: {{version}}"
-footer.version.unknown: "unknown state"
-framework.version.update.available.toast.title: "New modding framework available!"
-framework.version.update.available.toast.body: "Install it from the Overview tab"
-gui.download.ask: "Do you want to download the latest frontend version?\n\n{{version}}"
-gui.download.done: "New version downloaded to: {{path}}"
-gui.download.failed: "Downloading newer version failed."
-gui.download.not: "Update canceled."
-gui.download.progress: "Downloading newer version..."
-gui.download.write: "Writing file..."
-gui.failed.version: "Unable to get latest version info..."
-gui.update.available.toast.title: "GUI Update available!"
-gui.update.available.toast.body: "Restart the GUI to install it, or download it from the releases page."
-gui.fetching.version: "Fetching latest version info..."
-gui.github.contact: "Contacting GitHub..."
-gui.github.failed: "Contacting GitHub failed!"
-gui.up.to.date: "Frontend is up to date!"
-import: "Import"
-info.name: "Name"
-info.region: "Type"
-info.sha: "SHA-Start"
-info.sha.copy: "Click to copy entire SHA-256"
-info.version: "Version"
-language.selection: "Language Selection"
-launch: "Launch"
-launch.error.title: "Error while trying to launch"
-launch.unsaved.continue: "Continue?"
-launch.unsaved.warning: "There are changes in your config that have not been applied yet, hit Apply to apply them. You can find this button in the Content tab.\n\nContinue with starting the game without these changes?"
-launch.options.autoSave: "Save (apply) configuration before launching the game"
-launch.options: "Launch Options"
-launch.options.console.show: "Show Console"
-launch.options.console.show.help: "Show/Hide the Console window when running the game."
-launch.options.disable.security: "Disable Security"
-launch.options.disable.security.help: "Disable Security system permitting Console scripts and arbitrary code to be executed on your machine"
-launch.options.allow.multiple.instances: "Allow Multiple Games"
-launch.options.allow.multiple.instances.help: "Let the game start while another Crusader game is running, e.g. to test a LAN match on one PC (UCP 3.0.8 or newer). Both games share saves and settings unless one uses its own game data directory."
-launch.options.free.args: "Custom Launch Arguments:"
-launch.options.free.envs: "Custom ENV Variables:"
-launch.options.game.data.path: "Change Game Data Directory:"
-launch.options.game.data.path.gone.message: "Removed game data path setting for:\n{{gameFolder}}"
-launch.options.game.data.path.gone.title: "Reached game data directory limit"
-launch.options.game.data.path.select.title: "Select game data directory"
-launch.options.hide: "Hide launch options"
-launch.options.ucp.log.level: "File Log Level:"
-launch.options.ucp.log.level.console: "Console Log Level:"
-launch.options.view: "View launch options"
-launch.ucp2.check.fail: "Failed to check {{file}} for UCP2 installation. Reason: {{reason}}"
-launch.ucp2.check.message: "{{file}} seems to contain an UCP2 installation.\nPlease uninstall UCP2 and reload this GUI."
-launch.ucp2.check.title: "UCP2 detected!"
-launch.unsaved: "Note: you have unsaved changes in your configuration"
-loading: "Loading..."
-locked.files: "Some game files are locked, is the game running? Close the game first. If the game is not running, make sure the GUI has security access to the files in the game folder."
-messages: "{{count}} messages"
-modal.create.plugin.modpack: "Also create a modpack"
-news.title: "News"
-news.button: "News"
-news.none: "No news today"
-no: "No"
-ok: "Ok"
-old.folders: "Use one of the recently used folders:"
 overview.activate.do.activate: "Activate framework"
 overview.activate.do.deactivate: "Deactivate framework"
 overview.activate.invalid: "Invalid framework State"
@@ -226,8 +61,10 @@ overview.activate.not.installed: "Modding framework not installed"
 overview.activate.toast.title: "Activate modding framework"
 overview.activate.tooltip: "Enable or prevent modding framework from running at all at game start"
 overview.activate.unknown: "Unknown framework State"
-overview.folder.invalid: "Cannot install. Select a valid game folder"
-overview.folder.version: "Framework version in this folder:"
+
+# -- Overview / Framework install and update (install, update and ZIP install buttons with their toasts) --
+framework.version.update.available.toast.body: "Install it from the Overview tab"
+framework.version.update.available.toast.title: "New modding framework available!"
 overview.framework.install: "Install the modding framework"
 overview.framework.update.available: "Update modding framework installation"
 overview.framework.update.downloading: "Downloading... {{currentPercent}} ({{currentSize}} MB/{{totalSize}} MB)"
@@ -237,86 +74,16 @@ overview.framework.update.idle: "Check for updates for the modding framework"
 overview.framework.update.uptodate: "Modding framework is already the latest version"
 overview.install.failed.unknown.reason: "Download and/or installation failed.\nYou can try downloading the modding framework zip file manually from here: {{url}} \n\nError was: {{error}}"
 overview.require.reload.text: "The installation process requires a reload, reload now?"
-overview.title: "Overview"
-overview.uninstall.idle: "Uninstall modding framework from this folder"
-overview.uninstall.question: "This will uninstall the ucp-folder and all known attached files.\nThe deletion will therefore delete every plugin or module in the ucp-folder, even if they are custom and were not initially provided, and the current configuration file in the folder.\n\nAre you sure?"
-overview.uninstall.question.really: "Are you absolutely sure?\nThe files can not be recovered!"
-overview.uninstall.success: "Successfully uninstalled framework!"
-overview.uninstall.toast.title: "Uninstall modding framework"
-overview.uninstall.tooltip: "Remove every trace of the modding framework in the game folder. NOTE: Deletes all extensions (modules AND plugins)!"
 overview.update.failed: "Failed!"
-overview.update.gui.failed: "Failed!"
-overview.update.gui.idle: "Check for frontend updates"
-overview.update.gui.running: "Updating..."
-overview.update.gui.success: "Updated!"
-overview.update.gui.toast.title: "Frontend update"
 overview.update.idle: "Install the latest framework version"
 overview.update.running: "Updating..."
 overview.update.success: "Updated!"
 overview.update.toast.title: "Framework Update"
-overview.wrong.folder: "Not a game folder"
 overview.zip.failed: "Failed!"
 overview.zip.idle: "Install modding framework to folder from Zip"
 overview.zip.running: "Processing..."
 overview.zip.success: "Extracted!"
 overview.zip.toast.title: "ZIP Installation"
-plugin.create: "Create new plugin"
-plugin.create.exists.title: "Plugin already exists"
-plugin.create.exists.message: "The plugin already exists, cannot proceed:\n{{pluginDir}}"
-reload: "Reload"
-require.reload.title: "Reload required"
-require.reload.message: "The GUI will now reload."
-reset: "Reset"
-sandbox.close: "Close"
-sandbox.open: "Open Menu"
-sandbox.save: "Save"
-sandbox.save.close: "Save and Close"
-save: "Save"
-select.folder: "Browse to a Stronghold Crusader installation folder to get started:"
-select.folder.browse: "Browse..."
-select.language: "Select the language for the GUI:"
-store.content.online: "Online Content"
-store.content.description: "Description"
-store.content.status.change: "This content's status changed. Please restart the GUI to finalize."
-store.content.uninstall: Uninstall
-store.filter.installed: "Show / Hide installed content"
-store.element.installed.locally: This content is installed but not available online (deprecation)
-store.element.installed.online: This content is already installed and available online
-store.element.install.available: This content is available for installation
-store.element.status.processing: Processing...
-store.fetching.connection: Fetching online content... Do you have an internet connection?
-store.fetching.failed: "Failed to fetch online content:"
-store.loading: "Loading..."
-store.removeOldVersions.dontWarn: "Don't show this again"
-store.removeOldVersions.message: "These versions are no longer used and will be removed. Saves made with them may not load, and the Store may no longer offer them. Cancel keeps them this time."
-store.removeOldVersions.title: "Remove old versions"
-store.selection.instruction: "(select content to install or uninstall on the left)"
-store.selection.fetch.failed: "*(failed to fetch online description, displaying a short inline description below if available)*  \n\n{{inline}}"
-store.selection.description.authorsize: "`author(s):` {{author}} `size:` {{size}}"
-store.tab: "Store"
-store.tab.processing: "Some content is still processing, please wait until finished. Waiting for ... {{lock}}"
-store.toolbar.install: "Install"
-store.toolbar.removeOldVersions: "Remove old versions after an update"
-store.toolbar.install.selected: "Install selected content"
-store.toolbar.install.cannot: "Selection includes already installed content"
-store.toolbar.install.noselection: "Select at least one content element"
-store.toolbar.install.notidle: Cannot install content when other content is processing. Please wait first
-store.toolbar.uninstall.cannot: "Cannot uninstall online content"
-store.toolbar.uninstall.notidle: "Cannot install content that is not idle. Please wait and then restart"
-store.toolbar.uninstall.selected: "Uninstall selected content"
-store.toolbar.uninstall.noselection: Select at least one extension to uninstall
-title: "Welcome to Unofficial Crusader Patch 3"
-titlebar.alt.close: "Close"
-titlebar.alt.icon: "Icon"
-titlebar.alt.maximize: "Maximize"
-titlebar.alt.minimize: "Minimize"
-troubleshooting.button: "Troubleshooting"
-troubleshooting.launch.fail.title: "Game not running?"
-troubleshooting.launch.fail.body: "Check out Troubleshooting"
-troubleshooting.logs.gui.view: "View frontend logs"
-troubleshooting.logs.gui.export: "Export crash logs"
-troubleshooting.logs.gui.export.fail: "Export failed:\n{{reason}}"
-troubleshooting.title: "Troubleshooting"
 ucp.download.cancelled: "User cancelled the download."
 ucp.download.download: "Downloading new framework version."
 ucp.download.downloaded: "Downloaded new framework version: {{version}}. Saving to game folder."
@@ -329,103 +96,450 @@ ucp.version.available: "Update is available!"
 ucp.version.check: "Check for latest framework version."
 ucp.version.not.available: "No updates available."
 ucp.version.yaml.load: "Checking current framework version."
-warning: "Warning"
-warnings: "{{count}} warnings"
-yes: "Yes"
 zip.extract: "Extracting zip-file."
 zip.extract.error: "Error while extracting zip content. Some files may remain. Error: {{error}}"
 zip.read: "Reading zip-file."
 zip.read.error: "Error while reading zip file: {{error}}"
 
-config.qualifier.required: "Required"
-config.qualifier.suggested: "Suggested"
-config.qualifier.mixed: "Mixed"
+# -- Overview / Framework removal (uninstall button and its confirmations) --
+overview.uninstall.idle: "Uninstall modding framework from this folder"
+overview.uninstall.question: "This will uninstall the ucp-folder and all known attached files.\nThe deletion will therefore delete every plugin or module in the ucp-folder, even if they are custom and were not initially provided, and the current configuration file in the folder.\n\nAre you sure?"
+overview.uninstall.question.really: "Are you absolutely sure?\nThe files can not be recovered!"
+overview.uninstall.success: "Successfully uninstalled framework!"
+overview.uninstall.toast.title: "Uninstall modding framework"
+overview.uninstall.tooltip: "Remove every trace of the modding framework in the game folder. NOTE: Deletes all extensions (modules AND plugins)!"
+
+# -- Overview / GUI updates (frontend update button and toasts) --
+gui.download.ask: "Do you want to download the latest frontend version?\n\n{{version}}"
+gui.download.done: "New version downloaded to: {{path}}"
+gui.download.failed: "Downloading newer version failed."
+gui.download.not: "Update canceled."
+gui.download.progress: "Downloading newer version..."
+gui.download.write: "Writing file..."
+gui.failed.version: "Unable to get latest version info..."
+gui.fetching.version: "Fetching latest version info..."
+gui.github.contact: "Contacting GitHub..."
+gui.github.failed: "Contacting GitHub failed!"
+gui.up.to.date: "Frontend is up to date!"
+gui.update.available.toast.body: "Restart the GUI to install it, or download it from the releases page."
+gui.update.available.toast.title: "GUI Update available!"
+overview.update.gui.failed: "Failed!"
+overview.update.gui.idle: "Check for frontend updates"
+overview.update.gui.running: "Updating..."
+overview.update.gui.success: "Updated!"
+overview.update.gui.toast.title: "Frontend update"
+
+# ==== 3. Content: Second tab: installed extensions, activation and order ====
+
+# -- Content / Tab (tab name) --
+extensions.title: "Content"
+
+# -- Content / Toolbar (buttons above the lists) --
+config.tooltip.customize: "Customise configuration options"
+config.tooltip.install: "Install extensions from a pack (a zip file)"
+config.tooltip.pack: "Zip the current extensions to a zip file for sharing"
+extensions.folder.error.message: The folder or installed extension may be missing, inaccessible, or belong to a previous installation. Select the installation again and check that a file manager is available. See the log for details.
+extensions.folder.error.title: Could not open folder
+extensions.folder.open: Open extensions folder (ucp — modules and plugins)
+
+# -- Content / Extension lists and rows (active/available lists and row buttons) --
+activate: "Activate"
+deactivate: "Deactivate"
+extensions.customisations: Customisations
+extensions.extension.modify: Modify this extension
+extensions.extension.priority.higher: Give this extension higher priority. It will override settings from lower priority extensions when relevant.
+extensions.extension.priority.lower: Give this extension lower priority. Its settings can be overridden by higher priority extensions when relevant.
+extensions.extension.shell.open: "Open in Explorer"
+extensions.extension.shell.parent: Open the installed extension’s containing folder
+extensions.extension.shell.reveal: Show installed extension in File Explorer
+extensions.update.available: "Update available: {{version}}"
+extensions.update.statusbar: "Install this version with its dependencies and switch to it"
+
+# -- Content / Activation dialogs (dialogs when activating or deactivating) --
+extensions.activate.warning: "You will lose {{n}} customisations. Do you want to proceed?\n\nLosing customisations:\n{{losses}}"
+extensions.activate.warning.title: "Losing customisations"
+extensions.activated: "Activated extensions"
+extensions.activation.dependency.conflicts.error.message: "Could not activate extension due to missing extensions or dependency conflicts.\n\nLog:\n\n{{log}}"
+extensions.activation.dependency.conflicts.error.title: Could not activate extension
+extensions.activation.required.repair.by: "required by {{extension}}"
+extensions.activation.required.repair.message: "The new extension setup requires different values for {{n}} of your saved settings. If you continue, these saved settings are changed to the required values and keep them after the requiring extensions are removed. Cancel leaves your current setup unchanged."
+extensions.activation.required.repair.title: "Required settings will change"
+extensions.available: "Available extensions"
+extensions.change.warning.message: Changing the active extensions will reset your configuration. Proceed anyway?
+extensions.change.warning.title: Lose your configuration?
+extensions.config.view: 'View config file'
+extensions.deactivate.config.loss.warning.message: "Deactivating extensions {{extensions}} will lead you to lose your settings for the options below, proceed?\n\n{{entries}}`"
+extensions.deactivate.config.loss.warning.title: "Config loss warning"
+extensions.deactivate.dependencies.error.title: "Deactivating extension: Error in dependencies"
+extensions.deactivate.warning: "Deactivating extensions {{name}} will lead you to lose your settings for the options below, proceed?\n\n{{entries}}"
+extensions.deactivate.warning.title: "Warning"
+extensions.dependencies.missing.message: "Please be aware of the following missing dependencies:\n\n{{messages}}\n\nTry installing them by visiting the Store"
+extensions.dependencies.missing.title: "Error: missing dependencies"
+extensions.discovery.error.message: "These extensions were skipped because they contain errors or incompatiblities:\n\n "
+extensions.discovery.error.title: "Errors while discovering extensions"
+extensions.is.dependency: "Cannot deactivate this because this is a dependency of {{dependencies}}"
+extensions.priority.note: "Note: extensions listed higher can override lower extensions"
+
+# -- Content / Extension details (information panel and dependency view) --
+extensions.viewer: "Extension information"
+extensions.viewer.relations: "Dependencies"
+extensions.viewer.relations.cycle: "cycle"
+extensions.viewer.relations.dependencies: "Depends on"
+extensions.viewer.relations.dependents: "Required by (active)"
+extensions.viewer.relations.none: "None"
+extensions.viewer.relations.unresolved: "unresolved"
+
+# -- Content / Extension packs (install and create pack dialogs) --
+extensions.pack.create.path.error.message: "Path does not exist: {{path}}"
+extensions.pack.create.path.error.title: "Error in path"
+extensions.pack.install.naming.error.message: "An error occurred trying to install {{entry}}. Not all files could be placed."
+extensions.pack.install.naming.error.title: "An error occurred"
+
+# ==== 4. Customisations: Third tab: option editor of the active extensions ====
+
+# -- Customisations / Tab (tab name) --
+config.title: "Customisations"
+
+# -- Customisations / Toolbar (buttons above the options) --
+advanced.mode: "Advanced mode"
+config.tooltip.export: "Save the current configuration to a different file"
+config.tooltip.import: "Open a configuration from a file, overwriting your current configuration"
+config.tooltip.plugin: "Create a plugin from your current configuration"
+config.tooltip.reset: "Undo all manual customizations"
+
+# -- Customisations / Options (table of contents, search, option controls and creator qualifiers) --
+config.allow.override: "Allow user override"
+config.customize: "Customise"
+config.element.unsupported.type: "Element {{url}} not created because of unsupported type: {{type}}"
+config.filter: "Showing: {{displayed}} out of {{all}}"
+config.general: "General"
+config.mode.creator: "Creator mode"
+config.option.change.parent: Can't change value because of a parent element
+config.option.change.required: "Can't change value because extension '{{lockedBy}}' requires value {{lockedValue}}"
+config.option.disabled: "Can't change value because it is disabled. Reason: '{{valueStatement}}' evaluates to 'false'"
+config.option.suggestion: "'{{suggestedBy}}' suggests value '{{suggestedValue}}'"
+config.popover.required: "Required"
+config.popover.reset: "Reset"
+config.popover.suggested: "Suggested"
 config.qualifier.action: "Switch between required and suggested."
-config.qualifier.empty: "No editable values in this group."
-config.qualifier.single: "This setting"
-config.qualifier.group: "All editable options in this group"
 config.qualifier.all: "All slots"
+config.qualifier.empty: "No editable values in this group."
+config.qualifier.group: "All editable options in this group"
+config.qualifier.mixed: "Mixed"
+config.qualifier.required: "Required"
+config.qualifier.single: "This setting"
 config.qualifier.slot: "This slot"
-discovery.search: "Search names and descriptions"
-discovery.tags: "Tags"
-discovery.indexing: "Loading descriptions…"
-discovery.incomplete: "Some descriptions are unavailable."
-discovery.retry: "Retry"
-discovery.empty: "No matching extensions."
+config.qualifier.suggested: "Suggested"
+config.search: "Search"
+config.table.of.contents: "Table of Contents"
+
+# -- Customisations / Plugin export (create-plugin dialog) --
+modal.create.plugin.modpack: "Also create a modpack"
+plugin.create: "Create new plugin"
+plugin.create.exists.message: "The plugin already exists, cannot proceed:\n{{pluginDir}}"
+plugin.create.exists.title: "Plugin already exists"
+
+# -- Customisations / Custom menus (sandbox window opened from an option) --
+sandbox.close: "Close"
+sandbox.open: "Open Menu"
+sandbox.save: "Save"
+sandbox.save.close: "Save and Close"
+
+# ==== 5. Store: Fourth tab: online content to install, update or remove ====
+
+# -- Store / Tab and loading (tab name and loading messages) --
+store.fetching.connection: Fetching online content... Do you have an internet connection?
+store.fetching.failed: "Failed to fetch online content:"
+store.loading: "Loading..."
+store.tab: "Store"
+store.tab.processing: "Some content is still processing, please wait until finished. Waiting for ... {{lock}}"
+
+# -- Store / Toolbar (install/uninstall buttons and filters) --
+store.filter.installed: "Show / Hide installed content"
+store.toolbar.install: "Install"
+store.toolbar.install.cannot: "Selection includes already installed content"
+store.toolbar.install.noselection: "Select at least one content element"
+store.toolbar.install.notidle: Cannot install content when other content is processing. Please wait first
+store.toolbar.install.selected: "Install selected content"
+store.toolbar.removeOldVersions: "Remove old versions after an update"
+store.toolbar.uninstall.cannot: "Cannot uninstall online content"
+store.toolbar.uninstall.dependencies: "Cannot uninstall: other extensions still need this content.\n{{lst}}"
+store.toolbar.uninstall.noselection: Select at least one extension to uninstall
+store.toolbar.uninstall.notidle: "Cannot install content that is not idle. Please wait and then restart"
+store.toolbar.uninstall.selected: "Uninstall selected content"
+
+# -- Store / Content list (rows and their state icons) --
+store.content.description: "Description"
+store.content.online: "Online Content"
+store.content.status.change: "This content's status changed. Please restart the GUI to finalize."
+store.content.uninstall: Uninstall
+store.element.activated.uninstall: "Select to deactivate and uninstall {{name}}."
+store.element.install.available: This content is available for installation
+store.element.installed.locally: This content is installed but not available online (deprecation)
+store.element.installed.online: This content is already installed and available online
+store.element.status.processing: Processing...
+store.element.uninstall.dependents: "Other installed packages depend on this package. Uninstall lets you review and remove those packages together."
+
+# -- Store / Details (description pane on the right) --
+store.selection.description.authorsize: "`author(s):` {{author}} `size:` {{size}}"
+store.selection.fetch.failed: "*(failed to fetch online description, displaying a short inline description below if available)*  \n\n{{inline}}"
+store.selection.instruction: "(select content to install or uninstall on the left)"
+
+# -- Store / Install (install errors) --
+content.installation.download.source.missing.message: "Some content doesn't have a download source: {{lst}}"
+content.installation.download.source.missing.title: "Failed to install content"
+
+# -- Store / Old versions (remove-old-versions dialog) --
+store.removeOldVersions.dontWarn: "Don't show this again"
+store.removeOldVersions.message: "These versions are no longer used and will be removed. Saves made with them may not load, and the Store may no longer offer them. Cancel keeps them this time."
+store.removeOldVersions.title: "Remove old versions"
+
+# -- Store / Uninstall (uninstall review and errors) --
+content.uninstallation.changed: "The setup changed during removal. Nothing else will be uninstalled; select the extensions again."
+content.uninstallation.cleanup: "Remove unused dependencies too"
+content.uninstallation.cleanup.help: "Only dependencies of these packages are considered. Shared dependencies and explicit active choices are kept."
+content.uninstallation.deactivate.message: "Your current setup, including pending changes, will be saved before removal. These extensions will be deactivated and uninstalled:\n\n{{lst}}\n\nSettings and resource choices to clear:\n{{entries}}\n\nContinue?"
+content.uninstallation.deactivate.title: "Deactivate and uninstall"
+content.uninstallation.dependencies.error.message: "Cannot deinstall the selected extensions. Deinstallation of the selected content will lead to unresolved dependencies for the following extensions:\n{{lst}}"
+content.uninstallation.dependencies.error.title: "Removal of dependencies"
+content.uninstallation.dependents: "Dependent packages that must also be removed"
+content.uninstallation.editor: "Finish editing the extension before uninstalling content."
+content.uninstallation.errors.message: "There were one or more extensions which failed to uninstall:\n\n{{report}}"
+content.uninstallation.errors.title: "Deinstallation errors"
+content.uninstallation.noconfig: "No configuration file is available. Apply your setup before uninstalling an active extension."
+content.uninstallation.permanent.warning.message: "The following content has been removed from the online store, removal will be permanent, are you sure you want to continue?\n\n{{lst}}"
+content.uninstallation.permanent.warning.title: "Permanent removal warning"
+content.uninstallation.recover.help: "A saved setup that uses one of these exact versions needs it again. Versions marked as available can be reinstalled at that version from the Store."
+content.uninstallation.recoverable: "can be reinstalled from the Store"
+content.uninstallation.review.message: "Review the packages below. Active packages will be deactivated, and the current setup will be saved before their files are removed."
+content.uninstallation.review.title: "Review uninstall"
+content.uninstallation.selected: "Selected packages"
+content.uninstallation.unrecoverable: "not in the Store: removal is permanent"
+
+# ==== 6. Launch: Fifth tab: game info, launch options and the start button ====
+
+# -- Launch / Tab (tab name and start button) --
+launch: "Launch"
+
+# -- Launch / Game info (detected game table) --
+info.name: "Name"
+info.region: "Type"
+info.sha: "SHA-Start"
+info.sha.copy: "Click to copy entire SHA-256"
+info.version: "Version"
+
+# -- Launch / Launch options (expandable options below the game info) --
+launch.options: "Launch Options"
+launch.options.allow.multiple.instances: "Allow Multiple Games"
+launch.options.allow.multiple.instances.help: "Let the game start while another Crusader game is running, e.g. to test a LAN match on one PC (UCP 3.0.8 or newer). Both games share saves and settings unless one uses its own game data directory."
+launch.options.autoSave: "Save (apply) configuration before launching the game"
+launch.options.console.show: "Show Console"
+launch.options.console.show.help: "Show/Hide the Console window when running the game."
+launch.options.disable.security: "Disable Security"
+launch.options.disable.security.help: "Disable Security system permitting Console scripts and arbitrary code to be executed on your machine"
+launch.options.free.args: "Custom Launch Arguments:"
+launch.options.free.envs: "Custom ENV Variables:"
+launch.options.game.data.path: "Change Game Data Directory:"
+launch.options.game.data.path.gone.message: "Removed game data path setting for:\n{{gameFolder}}"
+launch.options.game.data.path.gone.title: "Reached game data directory limit"
+launch.options.game.data.path.select.title: "Select game data directory"
+launch.options.hide: "Hide launch options"
+launch.options.ucp.log.level: "File Log Level:"
+launch.options.ucp.log.level.console: "Console Log Level:"
+launch.options.view: "View launch options"
+
+# -- Launch / Unsaved changes (warning before start) --
+launch.unsaved: "Note: you have unsaved changes in your configuration"
+launch.unsaved.continue: "Continue?"
+launch.unsaved.warning: "There are changes in your config that have not been applied yet, hit Apply to apply them. You can find this button in the Content tab.\n\nContinue with starting the game without these changes?"
+
+# -- Launch / Launch dialogs (UCP2 check, launch errors and the game-not-running hint) --
+launch.error.title: "Error while trying to launch"
+launch.ucp2.check.fail: "Failed to check {{file}} for UCP2 installation. Reason: {{reason}}"
+launch.ucp2.check.message: "{{file}} seems to contain an UCP2 installation.\nPlease uninstall UCP2 and reload this GUI."
+launch.ucp2.check.title: "UCP2 detected!"
+troubleshooting.launch.fail.body: "Check out Troubleshooting"
+troubleshooting.launch.fail.title: "Game not running?"
+
+# ==== 7. Footer: Status bar at the bottom of the window ====
+
+# -- Footer / Folder (current game folder) --
+footer.folder: "folder:"
+
+# -- Footer / Versions (GUI and framework versions) --
+footer.version.gui: "Frontend version: {{version}}"
+footer.version.no.ucp: "not installed"
+footer.version.ucp: "Framework version: {{version}}"
+footer.version.unknown: "unknown state"
+
+# -- Footer / Framework state (framework state text) --
+footer.state.active: "active"
+footer.state.bink.real.copy.missing: "Real bink missing, but current bink is real bink"
+footer.state.bink.ucp.missing: "Real bink different, but framework's custom bink missing"
+footer.state.bink.version.differences: "bink version differences"
+footer.state.inactive: "inactive"
+footer.state.invalid: "Invalid file set"
+footer.state.not.installed: "not installed"
+footer.state.prefix: "Framework state: {{state}}"
+footer.state.unknown: "unknown"
+footer.state.wrong.folder: "wrong folder"
+
+# ==== 8. Shared: Texts used on several screens ====
+
+# -- Shared / Buttons (dialog and toolbar buttons) --
+applied: "Applied"
+apply: "Apply"
+back: "Back"
+cancel: "Cancel"
+close: "Close"
+create: "Create"
+export: "Export"
+import: "Import"
+no: "No"
+ok: "Ok"
+reset: "Reset"
+save: "Save"
+yes: "Yes"
+
+# -- Shared / Dialog titles (generic dialog titles) --
+confirm: "Confirm"
+warning: "Warning"
+
+# -- Shared / Status words (counters and loading states) --
+errors: "{{count}} errors"
+failed: "Failed"
+loading: "Loading..."
+messages: "{{count}} messages"
+warnings: "{{count}} warnings"
+
+# -- Shared / Files (file pickers and their filters) --
+file.all: "All files"
+file.config: "Config files"
+file.zip: "Zip files"
+select.folder.browse: "Browse..."
+
+# -- Shared / Search and tags (search bar, filters and tag names on Content and Store) --
+discovery.all: "AND"
+discovery.all.help: "Match every selected tag"
+discovery.any: "OR"
+discovery.any.help: "Match any selected tag"
+discovery.clearFilters: "Clear filters"
 discovery.collapse: "Collapse {{name}}"
+discovery.empty: "No matching extensions."
+discovery.excludeModules: "Exclude modules"
 discovery.expand: "Expand {{name}}"
+discovery.filters: "Filters"
+discovery.incomplete: "Some descriptions are unavailable."
+discovery.indexing: "Loading descriptions…"
+discovery.retry: "Retry"
+discovery.search: "Search names and descriptions"
 discovery.tag.ai: "AI"
-discovery.tag.aiv: "AI castles"
-discovery.tag.aic: "AI behavior"
 discovery.tag.aia: "AI attacks"
+discovery.tag.aic: "AI behavior"
+discovery.tag.aiv: "AI castles"
 discovery.tag.balance: "Balance"
+discovery.tag.behavior: "Behavior"
 discovery.tag.bugfixes: "Bug fixes"
 discovery.tag.code: "Code"
 discovery.tag.config: "Applies settings"
+discovery.tag.economy: "Economy"
+discovery.tag.family: "Family"
+discovery.tag.files: "Includes files"
+discovery.tag.interface: "Interface"
 discovery.tag.maps: "Maps"
 discovery.tag.modpack: "Mod packs"
+discovery.tag.module: "Module"
+discovery.tag.multiplayer: "Multiplayer"
+discovery.tag.options: "Editable options"
+discovery.tag.plugin: "Plugin"
+discovery.tag.replay: "Replays"
 discovery.tag.scenarios: "Scenarios"
 discovery.tag.sounds: "Sounds"
 discovery.tag.textures: "Textures"
 discovery.tag.tools: "Tools"
-discovery.tag.behavior: "Behavior"
-discovery.tag.files: "Includes files"
-discovery.tag.options: "Editable options"
-discovery.tag.family: "Family"
-discovery.tag.plugin: "Plugin"
-discovery.tag.module: "Module"
-
-
-discovery.filters: "Filters"
 discovery.tagFilter: "Tag filter"
-discovery.any: "OR"
-discovery.all: "AND"
-discovery.any.help: "Match any selected tag"
-discovery.all.help: "Match every selected tag"
-discovery.excludeModules: "Exclude modules"
-discovery.clearFilters: "Clear filters"
+discovery.tags: "Tags"
 discovery.wholeWords: "Whole words"
 discovery.wholeWords.help: "Match whole words only; ignore partial words and typing mistakes"
-discovery.tag.economy: "Economy"
-discovery.tag.interface: "Interface"
-discovery.tag.multiplayer: "Multiplayer"
-discovery.tag.replay: "Replays"
-extensions.folder.open: Open extensions folder (ucp — modules and plugins)
-extensions.folder.error.title: Could not open folder
-extensions.folder.error.message: The folder or installed extension may be missing, inaccessible, or belong to a previous installation. Select the installation again and check that a file manager is available. See the log for details.
-extensions.extension.shell.reveal: Show installed extension in File Explorer
-extensions.extension.shell.parent: Open the installed extension’s containing folder
-discovery.family.conflict.title: Conflicting family configurations
+
+# -- Shared / Families (configuration picker for extension families on Content and Store) --
+discovery.family.change.added: "Added"
+discovery.family.change.message: "Switching to {{name}} changes your active extensions:"
+discovery.family.change.removed: "Removed"
+discovery.family.change.replaced: "Other version"
+discovery.family.change.title: "Switch configuration"
 discovery.family.conflict.message: 'Choose one configuration per family. Resolve these selections or their dependencies before continuing:
 
   {{details}}'
-discovery.family.switch: Select configuration
-discovery.family.selected: Selected configuration
-discovery.family.change.title: "Switch configuration"
-discovery.family.change.message: "Switching to {{name}} changes your active extensions:"
-discovery.family.change.added: "Added"
-discovery.family.change.removed: "Removed"
-discovery.family.change.replaced: "Other version"
-discovery.family.savestate.title: "Switch not possible"
+discovery.family.conflict.title: Conflicting family configurations
 discovery.family.savestate.message: "Members of a family must bring in the same modules that saved games depend on. This choice would change them, so nothing was changed."
+discovery.family.savestate.title: "Switch not possible"
+discovery.family.selected: Selected configuration
+discovery.family.switch: Select configuration
+
+# -- Shared / Profiles and Apply (loading, importing, exporting and applying a configuration) --
+config.load.changed.game: "Game setting"
+config.load.changed.message: "Some saved settings differ from the configuration produced by the active extensions. Conflicting saved preferences have been repaired. Review the changes below; Customisations now shows the settings that will be saved for the game. Apply or save to update the file on disk."
+config.load.changed.preference: "Saved preference"
+config.load.changed.title: "Loaded settings changed"
+config.load.changed.unset: "not set"
+config.load.fail.message: "There were errors in the loading process: \n\n{{err}}"
+config.load.fail.title: "Configuration not loaded"
+config.load.family.cancelled: "The saved setup was not loaded because no configuration was chosen for a family."
+config.load.family.legend: "Family: {{family}}"
+config.load.family.message: "This saved setup selects more than one configuration from the same family, but only one can be active. Choose the one to keep for each family. Nothing is loaded until you choose, and the setup file itself only changes when you apply."
+config.load.family.title: "Choose one configuration per family"
+config.load.skip.message: "There were errors in the extension load process"
+config.load.skip.title: "Extensions not loaded"
+config.not.valid: "Not a valid config file"
+config.status.cancelled: "Config export cancelled"
+config.status.exported: "Configuration exported!"
+config.status.failed.unknown: "Failed to load config: unknown error"
+config.status.missing.extension: "Could not import configuration. Missing extension: {{extension}}"
+config.status.no.file: "No file selected"
+config.status.nothing.active: "Nothing to display, no extensions are active: {{number}}"
+config.tooltip.apply: "Apply the configuration (necessary before launching the game)"
+
+# -- Shared / Extension editing (creator toolbar on Content and Customisations) --
+editor.saved: Saved!
+extensions.editor.dependencies.warning.message: "The new extension contains dependency errors. Do you want to proceed anyway?\n\n{{messages}}"
+extensions.editor.dependencies.warning.title: "Dependency errors"
+extensions.extension.customisations.clear: Clear customisations
+extensions.extension.customisations.saveCurrent.message: Customizing an extension will drop current unsaved changes to your config. Save your current config and changes?
+extensions.extension.customisations.saveCurrent.title: Save current config?
+extensions.extension.customisations.stop: Stop modifying
+
+# -- Shared / Extension install (drag-and-drop and ZIP install dialogs) --
+extensions.install.dragdrop.confirmation.message: "Install extensions? {{path}}"
+extensions.install.dragdrop.confirmation.title: Install extension?
+extensions.install.dragdrop.installing.toast.message: "Installing in the background"
+extensions.install.dragdrop.installing.toast.title: "Installing extension..."
+extensions.install.errors.message: "There were one or more extensions which failed to install:\n\n{{report}}"
+extensions.install.errors.title: "Installation errors"
+extensions.install.fail.message: "Reason: {{reason}}"
+extensions.install.fail.title: "Cannot install"
+extensions.install.uncaught.title: Uncaught exception
+
+# -- Shared / Extension upgrade (upgrade to newer local versions) --
+extensions.upgrade.all.statusbar: "Upgrade all extensions to newer versions available on this machine"
+extensions.upgrade.confirmation.body: "Are you sure you want to upgrade the following extensions to newer versions?\n\nIn case of new dependency issues, the configuration needs to be rebuild manually.\n\nIn case new versions require different configurations, your customisations may be lost.\n\nUpgrades to be performed:\n{{upgrades}}"
+extensions.upgrade.confirmation.title: "Upgrade extensions?"
+extensions.upgrade.toast.success.body: "Extensions succesfully upgraded"
+extensions.upgrade.toast.success.title: "Upgrade complete"
+
+# -- Shared / Saved games (warning when a change affects saved games) --
 extensions.savestate.loss.message: "These modules write their own data into saved games, and this change removes them from your setup. The game checks each save when you load it; the launcher doesn't read your saves. Cancel leaves everything unchanged."
 extensions.savestate.loss.optional: "Saves made with {{name}} still load without it. The game skips its data, and saving again leaves that data out."
 extensions.savestate.loss.required: "Saves made with {{name}} need {{name}} and won't load without it."
 extensions.savestate.loss.title: "Saved games use these modules"
-store.toolbar.uninstall.dependencies: "Cannot uninstall: other extensions still need this content.\n{{lst}}"
-store.element.activated.uninstall: "Select to deactivate and uninstall {{name}}."
-content.uninstallation.deactivate.title: "Deactivate and uninstall"
-content.uninstallation.deactivate.message: "Your current setup, including pending changes, will be saved before removal. These extensions will be deactivated and uninstalled:\n\n{{lst}}\n\nSettings and resource choices to clear:\n{{entries}}\n\nContinue?"
-content.uninstallation.changed: "The setup changed during removal. Nothing else will be uninstalled; select the extensions again."
-content.uninstallation.editor: "Finish editing the extension before uninstalling content."
-content.uninstallation.noconfig: "No configuration file is available. Apply your setup before uninstalling an active extension."
-content.uninstallation.selected: "Selected packages"
-content.uninstallation.dependents: "Dependent packages that must also be removed"
-content.uninstallation.cleanup: "Remove unused dependencies too"
-content.uninstallation.cleanup.help: "Only dependencies of these packages are considered. Shared dependencies and explicit active choices are kept."
-content.uninstallation.recover.help: "A saved setup that uses one of these exact versions needs it again. Versions marked as available can be reinstalled at that version from the Store."
-content.uninstallation.recoverable: "can be reinstalled from the Store"
-content.uninstallation.review.title: "Review uninstall"
-content.uninstallation.review.message: "Review the packages below. Active packages will be deactivated, and the current setup will be saved before their files are removed."
-content.uninstallation.unrecoverable: "not in the Store: removal is permanent"
-store.element.uninstall.dependents: "Other installed packages depend on this package. Uninstall lets you review and remove those packages together."
+
+# -- Shared / Reload (GUI reload dialogs) --
+extensions.reload.required.message: "The GUI needs to reload as content needs to be reloaded from disk.\n\nIf you don't want to reload, click cancel"
+extensions.reload.required.title: "GUI reload required"
+require.reload.message: "The GUI will now reload."
+require.reload.title: "Reload required"
+
+# -- Shared / Errors (generic error texts) --
+error.capitalized: ERROR
+error.reason: "{{reason}}"
+locked.files: "Some game files are locked, is the game running? Close the game first. If the game is not running, make sure the GUI has security access to the files in the game folder."

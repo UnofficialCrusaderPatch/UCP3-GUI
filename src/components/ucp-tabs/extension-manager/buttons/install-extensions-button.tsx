@@ -10,6 +10,8 @@ import Logger from '../../../../util/scripts/logging';
 import { installExtension } from '../../../../function/extensions/installation/install-module';
 import { ToastType, makeToast } from '../../../toasts/toasts-display';
 import { reloadCurrentGameFolder } from '../../../../function/game-folder/modifications/reload-current-game-folder';
+import { getStore } from '../../../../hooks/jotai/base';
+import { GUI_LOCALIZATION_ATOM } from '../../../../localization/localization';
 
 const LOGGER = new Logger('install-extensions-button.tsx');
 
@@ -19,8 +21,9 @@ export async function installExtensionsButtonCallback(
 ) {
   let path = location;
   if (location === undefined) {
+    const localize = await getStore().get(GUI_LOCALIZATION_ATOM);
     const result = await openFileDialog(gameFolder, [
-      { name: 'Zip files', extensions: ['zip'] },
+      { name: localize('file.zip'), extensions: ['zip'] },
     ]);
     if (!result.isPresent()) {
       return false;
@@ -41,14 +44,14 @@ export async function installExtensionsButtonCallback(
         try {
           await ep.install(`${gameFolder}/ucp`);
           makeToast({
-            title: 'Succesful install',
-            body: `Extension pack was succesfully installed`,
+            title: 'extensions.install.success.title',
+            body: 'extensions.pack.install.success',
             type: ToastType.SUCCESS,
           });
           return true;
         } catch (e: unknown) {
           await showModalOk({
-            title: 'ERROR',
+            title: 'error.capitalized',
             message: String(e),
           });
         } finally {
@@ -60,30 +63,33 @@ export async function installExtensionsButtonCallback(
         await installExtension(gameFolder, path);
 
         makeToast({
-          title: 'Succesful install',
-          body: `Extension was succesfully installed`,
+          title: 'extensions.install.success.title',
+          body: 'extensions.install.success.message',
           type: ToastType.SUCCESS,
         });
 
         return true;
       } catch (e: unknown) {
         await showModalOk({
-          title: 'ERROR',
+          title: 'error.capitalized',
           message: String(e),
         });
       }
       return false;
     } catch (e: unknown) {
       await showModalOk({
-        title: 'ERROR',
+        title: 'error.capitalized',
         message: String(e),
       });
     }
   } else {
     LOGGER.msg(`Path does not exist: ${path}`).warn();
     await showModalOk({
-      title: 'Path does not exist',
-      message: `Path does not exist: ${path}`,
+      title: 'extensions.pack.create.path.error.title',
+      message: {
+        key: 'extensions.pack.create.path.error.message',
+        args: { path },
+      },
     });
   }
   return false;
@@ -110,7 +116,7 @@ export function InstallExtensionButton() {
           reloadCurrentGameFolder();
         } catch (e: unknown) {
           await showModalOk({
-            title: 'ERROR',
+            title: 'error.capitalized',
             message: String(e),
           });
         }

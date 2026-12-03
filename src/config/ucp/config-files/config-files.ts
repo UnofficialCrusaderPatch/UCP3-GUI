@@ -24,7 +24,8 @@ export async function loadConfigFromFile(filePath: string) {
 
   const config = configRes.getOrThrow();
   // TODO: improve
-  if (config['config-sparse'] === undefined) {
+  // an empty or null file parses to null
+  if (config?.['config-sparse'] === undefined) {
     return {
       status: 'FAIL',
       message: 'config.not.valid',

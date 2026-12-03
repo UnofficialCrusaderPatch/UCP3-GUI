@@ -9,6 +9,7 @@ import { saveFileDialog } from '../../../../tauri/tauri-dialog';
 import Logger from '../../../../util/scripts/logging';
 import { ZipWriter } from '../../../../util/structs/zip-handler';
 import { makeToast } from '../../../toasts/toasts-display';
+import { useMessage } from '../../../general/message';
 import {
   UCP_MODULES_FOLDER,
   UCP_PLUGINS_FOLDER,
@@ -23,6 +24,8 @@ export function CreateExtensionsPackButton() {
   const setStatusBarMessage = useSetAtom(STATUS_BAR_MESSAGE_ATOM);
 
   const extensionsState = useAtomValue(EXTENSION_STATE_REDUCER_ATOM);
+
+  const localize = useMessage();
 
   const pathPrefix = `${gameFolder}/ucp/`;
   function makeRelative(fe: FileEntry) {
@@ -43,8 +46,8 @@ export function CreateExtensionsPackButton() {
 
           const filePathResult = await saveFileDialog(
             `${gameFolder}`,
-            [{ name: 'Zip file', extensions: ['*.zip'] }],
-            'Save pack as...',
+            [{ name: localize('file.zip'), extensions: ['*.zip'] }],
+            localize('extensions.pack.create.dialog.title'),
           );
 
           if (filePathResult.isEmpty()) return;
@@ -53,8 +56,8 @@ export function CreateExtensionsPackButton() {
 
           const zw: ZipWriter = await ZipWriter.open(filePath);
           try {
-            zw.addDirectory('modules');
-            zw.addDirectory('plugins');
+            await zw.addDirectory('modules');
+            await zw.addDirectory('plugins');
             // eslint-disable-next-line no-restricted-syntax
             for (const ext of extensionsState.activeExtensions) {
               const fpath = `${ext.name}-${ext.version}`;
@@ -143,8 +146,9 @@ export function CreateExtensionsPackButton() {
                 },
               },
             });
+            return;
           } finally {
-            zw.close();
+            await zw.close();
           }
         } catch (e: unknown) {
           await showModalOk({
@@ -156,9 +160,10 @@ export function CreateExtensionsPackButton() {
               },
             },
           });
+          return;
         }
 
-        await makeToast({ title: 'Extension pack created!', body: '' });
+        await makeToast({ title: 'extensions.pack.create.success', body: '' });
       }}
       onMouseEnter={() => {
         setStatusBarMessage('config.tooltip.pack');

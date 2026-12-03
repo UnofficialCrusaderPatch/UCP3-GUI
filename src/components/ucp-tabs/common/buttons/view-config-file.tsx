@@ -16,7 +16,7 @@ import {
 } from '../../../overlay/overlay';
 import { UCP_CONFIG_FILE_ATOM } from '../../../../function/configuration/state';
 import { onFsExists, readTextFile } from '../../../../tauri/tauri-files';
-import Message from '../../../general/message';
+import Message, { useMessage } from '../../../general/message';
 
 export function ConfigFileViewer(props: OverlayContentProps<void>) {
   const { closeFunc } = props;
@@ -40,9 +40,13 @@ export function ConfigFileViewer(props: OverlayContentProps<void>) {
 
   const content = useAtomValue(contentAtom);
 
+  const localize = useMessage();
+
   return (
     <div className="credits-container">
-      <h1 className="credits-title">Config File Viewer</h1>
+      <h1 className="credits-title">
+        <Message message="extensions.config.viewer.title" />
+      </h1>
 
       <div
         className="parchment-box credits-text-box"
@@ -65,11 +69,13 @@ export function ConfigFileViewer(props: OverlayContentProps<void>) {
           className="credits-close-button"
           onClick={async () => {
             await writeText(
-              content.state === 'hasData' ? content.data : 'no data',
+              content.state === 'hasData'
+                ? content.data
+                : localize('extensions.config.viewer.empty'),
             );
           }}
         >
-          Copy
+          <Message message="copy" />
         </button>
         <button
           type="button"

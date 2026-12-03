@@ -54,12 +54,11 @@ function VersionAndState() {
   const ucpVersion = vr.version;
   const setStatusBarMessage = useSetAtom(STATUS_BAR_MESSAGE_ATOM);
   const guiVersionLoadable = useAtomValue(GUI_VERSION_ATOM);
+  const localize = useMessage();
   const guiVersion =
     guiVersionLoadable.state === 'hasData'
       ? guiVersionLoadable.data
-      : 'unknown';
-
-  const localize = useMessage();
+      : localize('footer.state.unknown');
 
   let ucpFooterVersionString = null;
   switch (ucpState) {

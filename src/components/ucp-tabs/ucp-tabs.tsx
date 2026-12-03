@@ -203,7 +203,7 @@ export default function UcpTabs() {
                   ).error();
                 } catch (e: unknown) {
                   showModalOk({
-                    title: 'ERROR',
+                    title: 'error.capitalized',
                     message: String(e),
                   });
                 }

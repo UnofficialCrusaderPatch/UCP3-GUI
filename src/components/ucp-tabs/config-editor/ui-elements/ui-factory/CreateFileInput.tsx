@@ -25,7 +25,7 @@ import { useCurrentGameFolder } from '../../../../../function/game-folder/utils'
 
 import Logger from '../../../../../util/scripts/logging';
 import { showModalOkCancel } from '../../../../modals/modal-ok-cancel';
-import Message from '../../../../general/message';
+import Message, { useMessage } from '../../../../general/message';
 import { getStore } from '../../../../../hooks/jotai/base';
 import { parseEnabledLogic } from '../enabled-logic';
 import { formatToolTip } from '../tooltips';
@@ -123,6 +123,7 @@ function CreateFileInput(args: {
   const setStatusBarMessage = useSetAtom(STATUS_BAR_MESSAGE_ATOM);
 
   const gameFolder = useCurrentGameFolder();
+  const localize = useMessage();
 
   const valueAtom = useMemo(() => atom<string>(`${value}`), [value]);
   const [theValue, setTheValue] = useAtom(valueAtom);
@@ -140,7 +141,7 @@ function CreateFileInput(args: {
       const extensions = filter.split(',').map((v) => v.trim());
       pathResult = await openFileDialog(`${gameFolder}`, [
         {
-          name: 'supported extensions',
+          name: localize('file.supported'),
           extensions,
         },
       ]);
@@ -179,8 +180,11 @@ function CreateFileInput(args: {
           if (isNotListed) {
             if (
               !(await showModalOkCancel({
-                title: 'WARNING: Extension not active',
-                message: `The extension "${extensionName}" is not among the active extensions. Make sure to active it. Otherwise, running the game might fail.`,
+                title: 'config.file.inactive.extension.title',
+                message: {
+                  key: 'config.file.inactive.extension.message',
+                  args: { extension: extensionName },
+                },
               }))
             ) {
               return;

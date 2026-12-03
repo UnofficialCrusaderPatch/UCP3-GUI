@@ -57,7 +57,7 @@ function ApplyButton(props: React.ButtonHTMLAttributes<HTMLButtonElement>) {
           await removeOldVersions();
         } catch (e: unknown) {
           await showModalOk({
-            title: 'ERROR',
+            title: 'error.capitalized',
             message: String(e),
           });
         }

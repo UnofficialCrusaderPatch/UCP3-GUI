@@ -17,6 +17,7 @@ import { reloadCurrentGameFolder } from '../../../../../function/game-folder/mod
 import { PROFILE_NOT_LOADED_ATOM } from '../../../common/save-config';
 import { upgradeExtensionsCallback } from '../../../config-editor/buttons/upgrade-button';
 import { ErrorContentMutationResult } from '../../types/content-store-mutation-result';
+import { GUI_LOCALIZATION_ATOM } from '../../../../../localization/localization';
 import { installOnlineContent } from './install-content';
 
 /** Installs the selection with its missing dependencies; true when all installed. */
@@ -75,12 +76,17 @@ export async function installContentButtonCallback(
       changeCount(-1);
     });
 
+    const localize = await getStore().get(GUI_LOCALIZATION_ATOM);
     const report = results
       .filter((r) => r.status === 'error')
-      .map(
-        (r) =>
-          /* todo:locale: */
-          `Installation of ${r.contentElement.definition.name} failed (${r.status}). Reason: ${(r as ErrorContentMutationResult).message}`,
+      .map((r) =>
+        localize({
+          key: 'content.installation.report.row',
+          args: {
+            name: r.contentElement.definition.name,
+            reason: localize((r as ErrorContentMutationResult).message),
+          },
+        }),
       )
       .join('\n');
 

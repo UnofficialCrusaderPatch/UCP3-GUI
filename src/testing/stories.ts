@@ -76,6 +76,17 @@ export function storedSetting(
   };
 }
 
+/** The element tree under `root` as indented `tag.class` lines, without text and transition classes. */
+export function markupOutline(root: Element, depth = 0): string[] {
+  return [
+    `${'  '.repeat(depth)}${root.tagName.toLowerCase()}${[...root.classList]
+      .filter((name) => name !== 'fade' && name !== 'show')
+      .map((name) => `.${name}`)
+      .join('')}`,
+    ...[...root.children].flatMap((child) => markupOutline(child, depth + 1)),
+  ];
+}
+
 /**
  * `beforeEach`: `getStore()` returns the story's store until the next story
  * starts. Modals open in that store, so a dialog left open by a failed story

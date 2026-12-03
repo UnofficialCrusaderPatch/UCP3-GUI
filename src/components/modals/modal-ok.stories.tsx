@@ -2,7 +2,11 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, screen, userEvent } from 'storybook/test';
 import { ModalWindow } from './abstract-modal';
 import { showModalOk } from './modal-ok';
-import { storyIsDefaultStore, modalClosed } from '../../testing/stories';
+import {
+  markupOutline,
+  storyIsDefaultStore,
+  modalClosed,
+} from '../../testing/stories';
 
 const meta = {
   title: 'Dialog/modal-ok',
@@ -23,6 +27,16 @@ export const Ok: Story = {
     });
     const ok = await screen.findByRole('button', { name: 'Ok' });
     const dialog = screen.getByRole('dialog');
+    await expect(markupOutline(dialog)).toEqual([
+      'div.text-dark.modal.ucp-modal',
+      '  div.modal-dialog',
+      '    div.modal-content',
+      '      div.modal-header',
+      '        div.h5.modal-title.h4',
+      '      div.fs-8.modal-body',
+      '      div.modal-footer',
+      '        button.btn.btn-primary',
+    ]);
     await expect(dialog).toHaveTextContent('Remove old versions');
     await expect(dialog).toHaveTextContent('Selected packages');
     await userEvent.keyboard('{Escape}');

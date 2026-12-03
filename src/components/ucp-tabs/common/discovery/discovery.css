@@ -156,8 +156,12 @@
   min-height: 0;
   overflow: auto;
 }
+/* As tall as .discovery-toolbar (32px input and 0.25rem above and below),
+   with its items centred, so both bottom rows share one vertical centre. */
 .discovery-store-details > :last-child {
   flex-shrink: 0;
+  min-height: calc(32px + 0.5rem);
+  align-items: center;
 }
 .discovery-selection-label {
   font-size: 0.85rem;

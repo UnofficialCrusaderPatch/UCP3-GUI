@@ -3,7 +3,7 @@ import { expect, fireEvent, userEvent, within } from 'storybook/test';
 import CreateUCP2Switch from './CreateUCP2Switch';
 import { UCP2SwitchDisplayConfigElement } from '../../../../../config/ucp/common';
 import { getConfigDefaults } from '../../../../../config/ucp/extension-util';
-import { storedSetting } from '../../../../../testing/stories';
+import { storedSetting, checkboxMarkup } from '../../../../../testing/stories';
 
 const URL = 'troops.enabled';
 const COUNT = 'troops.count';
@@ -50,6 +50,9 @@ function controls(canvasElement: HTMLElement) {
 export const ChildrenCollapsed: Story = {
   play: async ({ canvasElement, loaded }) => {
     const { toggle, expand, count } = controls(canvasElement);
+    await expect(checkboxMarkup(toggle)).toBe(
+      `div.sword-checkbox.ucp2-switch > input#${URL}.me-2 + label.fs-6[for]`,
+    );
     await expect(toggle).not.toBeChecked();
     await expect(expand).toHaveAttribute('aria-expanded', 'false');
     await expect(count).toBeDisabled();

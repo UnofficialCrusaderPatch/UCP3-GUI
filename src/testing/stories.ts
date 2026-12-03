@@ -84,3 +84,21 @@ export function storyIsDefaultStore({ loaded }: Pick<StoryContext, 'loaded'>) {
 export async function modalClosed() {
   await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
 }
+
+function selectorOf(element: Element | null, input: HTMLElement) {
+  if (!element) return 'none';
+  const forInput =
+    element instanceof HTMLLabelElement && element.htmlFor === input.id
+      ? '[for]'
+      : '';
+  return `${element.tagName.toLowerCase()}${element.id ? `#${element.id}` : ''}${[
+    ...element.classList,
+  ]
+    .map((name) => `.${name}`)
+    .join('')}${forInput}`;
+}
+
+/** A checkbox's markup as `parent > input + next sibling`, with ids, classes and `[for]` on the label that names it. */
+export function checkboxMarkup(input: HTMLElement) {
+  return `${selectorOf(input.parentElement, input)} > ${selectorOf(input, input)} + ${selectorOf(input.nextElementSibling, input)}`;
+}

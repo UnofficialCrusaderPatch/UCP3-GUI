@@ -23,6 +23,7 @@ import {
 } from '../../../../../function/configuration/derived-state';
 import Logger from '../../../../../util/scripts/logging';
 import { createSpecifiedStyleIfSpecifiedAndTouched } from './specified/SpecifiedStyle';
+import Checkbox from '../../../../general/checkbox';
 
 const LOGGER = new Logger('CreateUCP2Switch.tsx');
 
@@ -94,34 +95,31 @@ function CreateUCP2Switch(args: {
   // const hasWarning = configurationWarnings[url] !== undefined;
 
   const headerElement = (
-    <div className="sword-checkbox ucp2-switch">
-      <input
-        type="checkbox"
-        className="me-2"
-        id={`${url}`}
-        key={`${url}-switch`}
-        checked={value === undefined ? false : (value as boolean)}
-        onChange={(event) => {
-          setUserConfiguration({
-            type: 'set-multiple',
-            value: Object.fromEntries([[url, event.target.checked]]),
-          });
-          setConfiguration({
-            type: 'set-multiple',
-            value: Object.fromEntries([[url, event.target.checked]]),
-          });
-          setConfigurationTouched({
-            type: 'set-multiple',
-            value: Object.fromEntries([[url, true]]),
-          });
-          if (hasChildren) setExpanded(event.target.checked);
-        }}
-        disabled={isDisabled}
-      />
-      <label className="fs-6" htmlFor={`${url}`}>
-        {header}
-      </label>
-    </div>
+    <Checkbox
+      variant="sword"
+      className="sword-checkbox ucp2-switch"
+      inputClassName="me-2"
+      labelClassName="fs-6"
+      id={url}
+      label={header}
+      checked={value === undefined ? false : (value as boolean)}
+      onChange={(checked) => {
+        setUserConfiguration({
+          type: 'set-multiple',
+          value: Object.fromEntries([[url, checked]]),
+        });
+        setConfiguration({
+          type: 'set-multiple',
+          value: Object.fromEntries([[url, checked]]),
+        });
+        setConfigurationTouched({
+          type: 'set-multiple',
+          value: Object.fromEntries([[url, true]]),
+        });
+        if (hasChildren) setExpanded(checked);
+      }}
+      disabled={isDisabled}
+    />
   );
 
   const [showPopover, setShowPopover] = useState(false);

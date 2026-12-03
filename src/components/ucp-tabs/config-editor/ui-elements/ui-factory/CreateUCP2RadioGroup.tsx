@@ -24,6 +24,7 @@ import {
 } from '../../../../../function/configuration/derived-state';
 import { createSpecifiedStyleIfSpecifiedAndTouched } from './specified/SpecifiedStyle';
 import RadioGroup from '../../../../general/radio-group';
+import Checkbox from '../../../../general/checkbox';
 
 const LOGGER = new Logger('CreateUCP2RadioGroup.tsx');
 
@@ -99,39 +100,36 @@ function CreateUCP2RadioGroup(args: {
   let headerElement = <></>;
   if (hasHeader) {
     headerElement = (
-      <div className="sword-checkbox">
-        <input
-          type="checkbox"
-          className="me-2"
-          id={`${url}-header`}
-          key={`${url}-header`}
-          checked={
-            value.enabled === undefined ? false : (value.enabled as boolean)
-          }
-          onChange={(event) => {
-            setUserConfiguration({
-              type: 'set-multiple',
-              value: Object.fromEntries([
-                [url, { ...value, ...{ enabled: event.target.checked } }],
-              ]),
-            });
-            setConfiguration({
-              type: 'set-multiple',
-              value: Object.fromEntries([
-                [url, { ...value, ...{ enabled: event.target.checked } }],
-              ]),
-            });
-            setConfigurationTouched({
-              type: 'set-multiple',
-              value: Object.fromEntries([[url, true]]),
-            });
-          }}
-          disabled={isDisabled}
-        />
-        <label className="fs-6" htmlFor={`${url}-header`}>
-          {header}
-        </label>
-      </div>
+      <Checkbox
+        variant="sword"
+        className="sword-checkbox"
+        inputClassName="me-2"
+        labelClassName="fs-6"
+        id={`${url}-header`}
+        label={header}
+        checked={
+          value.enabled === undefined ? false : (value.enabled as boolean)
+        }
+        onChange={(checked) => {
+          setUserConfiguration({
+            type: 'set-multiple',
+            value: Object.fromEntries([
+              [url, { ...value, ...{ enabled: checked } }],
+            ]),
+          });
+          setConfiguration({
+            type: 'set-multiple',
+            value: Object.fromEntries([
+              [url, { ...value, ...{ enabled: checked } }],
+            ]),
+          });
+          setConfigurationTouched({
+            type: 'set-multiple',
+            value: Object.fromEntries([[url, true]]),
+          });
+        }}
+        disabled={isDisabled}
+      />
     );
   }
 

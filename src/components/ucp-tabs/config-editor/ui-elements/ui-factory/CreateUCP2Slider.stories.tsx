@@ -3,7 +3,11 @@ import { expect, fireEvent, userEvent, waitFor, within } from 'storybook/test';
 import CreateUCP2Slider from './CreateUCP2Slider';
 import { UCP2SliderDisplayConfigElement } from '../../../../../config/ucp/common';
 import { getConfigDefaults } from '../../../../../config/ucp/extension-util';
-import { storedSetting, ucp2Option } from '../../../../../testing/stories';
+import {
+  storedSetting,
+  ucp2Option,
+  checkboxMarkup,
+} from '../../../../../testing/stories';
 
 type Spec = UCP2SliderDisplayConfigElement;
 const SPEC = ucp2Option<Spec>('ucp.ai_attacklimit.value');
@@ -26,9 +30,13 @@ const range = (canvasElement: HTMLElement) =>
 export const EnableThenCommitOnMouseUp: Story = {
   play: async ({ canvasElement, loaded }) => {
     await expect(range(canvasElement)).toBeDisabled();
-    await userEvent.click(
-      within(canvasElement).getByRole('checkbox', { name: SPEC.header }),
+    const header = within(canvasElement).getByRole('checkbox', {
+      name: SPEC.header,
+    });
+    await expect(checkboxMarkup(header)).toBe(
+      `div.sword-checkbox > input#${URL}-header.me-2 + label.fs-6[for]`,
     );
+    await userEvent.click(header);
     await expect(storedSetting(loaded.store, URL)).toMatchObject({
       user: { enabled: true, sliderValue: 200 },
       touched: true,

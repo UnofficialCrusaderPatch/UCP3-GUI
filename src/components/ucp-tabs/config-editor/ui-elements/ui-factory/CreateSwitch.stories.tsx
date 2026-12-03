@@ -5,7 +5,7 @@ import CreateSwitch from './CreateSwitch';
 import ConfigTableCellContext from './ConfigTableCellContext';
 import { SwitchDisplayConfigElement } from '../../../../../config/ucp/common';
 import { getConfigDefaults } from '../../../../../config/ucp/extension-util';
-import { storedSetting } from '../../../../../testing/stories';
+import { storedSetting, checkboxMarkup } from '../../../../../testing/stories';
 
 const URL = 'Archer.digging';
 const SPEC = {
@@ -36,6 +36,9 @@ const toggle = (canvasElement: HTMLElement) =>
 export const Off: Story = {
   play: async ({ canvasElement, loaded }) => {
     const input = toggle(canvasElement);
+    await expect(checkboxMarkup(input)).toBe(
+      `div.ps-0.form-check.form-switch > input#${URL}-switch.form-check-input + label.form-check-label[for]`,
+    );
     await expect(input).not.toBeChecked();
     await expect(within(canvasElement).getByText('Can dig')).toHaveAttribute(
       'title',

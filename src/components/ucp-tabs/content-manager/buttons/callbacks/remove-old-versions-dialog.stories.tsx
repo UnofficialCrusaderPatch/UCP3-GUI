@@ -8,6 +8,7 @@ import { getStore } from '../../../../../hooks/jotai/base';
 import {
   storyIsDefaultStore,
   modalClosed,
+  checkboxMarkup,
 } from '../../../../../testing/stories';
 
 const OLD = {
@@ -42,6 +43,9 @@ export const DontWarnAgain: Story = {
     const box = dialog.getByRole('checkbox', {
       name: "Don't show this again",
     });
+    await expect(checkboxMarkup(box)).toBe(
+      `label.discovery-sword.discovery-option[for] > input#${box.id} + span`,
+    );
     await expect(box).not.toBeChecked();
     await userEvent.click(box);
     await expect(box).toBeChecked();

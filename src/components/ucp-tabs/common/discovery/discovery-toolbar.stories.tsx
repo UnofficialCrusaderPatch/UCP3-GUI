@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, screen, userEvent, within } from 'storybook/test';
-import { DiscoveryFilterButton } from './discovery-toolbar';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { DiscoveryFilterButton, DiscoverySearch } from './discovery-toolbar';
 import { EMPTY_DISCOVERY_FILTER } from '../../../../function/content/discovery/search';
 
 const meta = {
@@ -68,5 +69,57 @@ export const PersianRTL: Story = {
         .getAllByRole('radio')
         .map((radio) => radio.parentElement!.textContent),
     ).toEqual(['یا', 'و']);
+  },
+};
+
+export const Checkboxes: Story = {
+  args: {
+    filter: { ...EMPTY_DISCOVERY_FILTER, tags: ['ai'] },
+    tags: [
+      { value: 'ai', label: 'AI' },
+      { value: 'map', label: 'Map' },
+    ],
+  },
+  play: async ({ args, canvasElement }) => {
+    await openModeGroup(canvasElement);
+    const popup = within(screen.getByRole('dialog'));
+    await expect(popup.getByLabelText('AI')).toBeChecked();
+    await userEvent.click(popup.getByLabelText('Map'));
+    await expect(args.onChange).toHaveBeenLastCalledWith({
+      ...args.filter,
+      tags: ['ai', 'map'],
+    });
+    await userEvent.click(popup.getByLabelText('AI'));
+    await expect(args.onChange).toHaveBeenLastCalledWith({
+      ...args.filter,
+      tags: [],
+    });
+    await userEvent.click(popup.getByLabelText('Exclude modules'));
+    await expect(args.onExcludeModules).toHaveBeenCalledWith(true);
+  },
+};
+
+export const WholeWords: Story = {
+  render: ({ filter, onChange }) => (
+    <QueryClientProvider client={new QueryClient()}>
+      <DiscoverySearch
+        filter={filter}
+        onChange={onChange}
+        pending={0}
+        incomplete={0}
+      />
+    </QueryClientProvider>
+  ),
+  play: async ({ args, canvasElement }) => {
+    const box = await within(canvasElement).findByRole('checkbox', {
+      name: 'Whole words',
+    });
+    await expect(box).not.toBeChecked();
+    await userEvent.click(box);
+    await expect(args.onChange).toHaveBeenCalledOnce();
+    await expect(args.onChange).toHaveBeenCalledWith({
+      ...args.filter,
+      wholeWords: true,
+    });
   },
 };

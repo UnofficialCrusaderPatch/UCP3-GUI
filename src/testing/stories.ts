@@ -1,4 +1,6 @@
-import { createStore } from 'jotai';
+import { createElement } from 'react';
+import { Provider, createStore } from 'jotai';
+import { expect, screen, waitFor } from 'storybook/test';
 import { parse } from 'yaml';
 // eslint-disable-next-line import/no-unresolved
 import optionsYml from '../../tests/sample-data/data-1/ucp/modules/ucp-2.15.0/options.yml?raw';
@@ -14,6 +16,8 @@ import {
   CONFIGURATION_USER_REDUCER_ATOM,
 } from '../function/configuration/state';
 import { CONFIGURATION_DEFAULTS_REDUCER_ATOM } from '../function/configuration/derived-state';
+import { getStore } from '../hooks/jotai/base';
+import { ModalWindow } from '../components/modals/abstract-modal';
 
 const LOCALES = { en: enYml, ar: arYml };
 
@@ -60,4 +64,21 @@ export function storedSetting(
     touched: store.get(CONFIGURATION_TOUCHED_REDUCER_ATOM)[url],
     defined: store.get(CONFIGURATION_DEFAULTS_REDUCER_ATOM)[url],
   };
+}
+
+/** The application's modal slot. Modals open in the default store. */
+export function modalSlot() {
+  return createElement(
+    Provider,
+    { store: getStore() },
+    createElement(ModalWindow),
+  );
+}
+
+/** Waits until the dialog is gone and `registerModal` freed the slot (500 ms). */
+export async function modalClosed() {
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  await new Promise((resolve) => {
+    setTimeout(resolve, 600);
+  });
 }

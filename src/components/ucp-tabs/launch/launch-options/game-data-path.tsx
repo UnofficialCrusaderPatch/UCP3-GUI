@@ -87,8 +87,8 @@ export default function GameDataPath() {
 
   const [gdp, setGDP] = useAtom(LAUNCH_OPTION_GAME_DATA_PATH_ATOM);
 
-  if (gdp !== currentGameDataPath && currentGameDataPath !== undefined)
-    setGDP(currentGameDataPath);
+  // a game folder without its own path launches with the default one
+  if (gdp !== (currentGameDataPath ?? '')) setGDP(currentGameDataPath ?? '');
 
   // needed for file interaction
   const localize = useMessage();

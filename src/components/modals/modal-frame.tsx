@@ -6,8 +6,12 @@ import {
   MessageType,
 } from '../../localization/localization';
 import Message from '../general/message';
+import './modals.css';
 
-/** A dialog that Escape and the backdrop cannot close: title, message, extra body content and footer buttons. */
+/**
+ * A dialog that Escape and the backdrop cannot close: title, message, extra body
+ * content and footer buttons. `textured` uses the launcher's frame and buttons.
+ */
 function ModalFrame(props: {
   show: boolean;
   onHide: () => void;
@@ -19,6 +23,7 @@ function ModalFrame(props: {
   className: string;
   titleClassName?: string;
   bodyClassName?: string;
+  textured?: boolean;
   children?: ReactNode;
 }) {
   const {
@@ -32,6 +37,7 @@ function ModalFrame(props: {
     className,
     titleClassName,
     bodyClassName,
+    textured,
     children,
   } = props;
   return (
@@ -40,6 +46,9 @@ function ModalFrame(props: {
       show={show}
       onHide={onHide}
       className={className}
+      contentClassName={
+        textured ? 'ornament-border ucp-modal-textured' : undefined
+      }
       style={{ whiteSpace: 'pre-line' }}
       backdrop="static"
       keyboard={false}
@@ -63,6 +72,7 @@ function ModalFrame(props: {
         {buttons.map((button) => (
           <Button
             key={button.variant}
+            bsPrefix={textured ? 'ucp-button' : undefined}
             variant={button.variant}
             onClick={button.onClick}
           >

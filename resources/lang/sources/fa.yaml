@@ -276,6 +276,8 @@ content.installation.report.row: "نصب {{name}} ناموفق بود: {{reason}
 store.removeOldVersions.dontWarn: "دیگر نشان داده نشود"
 store.removeOldVersions.keep: "نگه داشتن"
 store.removeOldVersions.message: "این نسخه‌ها دیگر استفاده نمی‌شوند و حذف خواهند شد. ذخیره‌هایی که با آن‌ها ساخته شده‌اند ممکن است بارگذاری نشوند و فروشگاه ممکن است دیگر آن‌ها را ارائه ندهد. لغو، این بار آن‌ها را نگه می‌دارد."
+store.removeOldVersions.progress: "در حال حذف نسخه‌های قدیمی… {{done}}/{{total}}"
+store.removeOldVersions.saves: "ابتدا پروفایل ذخیره می‌شود تا دیگر از آن‌ها استفاده نکند."
 store.removeOldVersions.title: "حذف نسخه‌های قدیمی"
 
 # -- Store / Uninstall (uninstall review and errors) --

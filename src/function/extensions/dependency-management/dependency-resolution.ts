@@ -1,6 +1,13 @@
 /* eslint-disable import/no-extraneous-dependencies */
 // eslint-disable-next-line max-classes-per-file
-import { Dependency, Node, Package, Repository, Tree } from 'lean-resolution';
+import {
+  Dependency,
+  Edge,
+  Node,
+  Package,
+  Repository,
+  Tree,
+} from 'lean-resolution';
 import { rcompare } from 'semver';
 
 import { Extension } from '../../../config/ucp/common';
@@ -97,6 +104,34 @@ export class VisitingTree extends Tree {
       });
     }
     return dependencies;
+  }
+
+  private packagesByName?: Map<string, Package[]>;
+
+  /**
+   * The library's step, with the packages grouped by name once per tree: the
+   * library rescans every package for each edge, and its target choice only
+   * looks at packages of the edge's name, in the same order.
+   */
+  setInitialTargetForEdge(e: Edge) {
+    if (!this.packagesByName) {
+      const byName = new Map<string, Package[]>();
+      this.packages.forEach((p) =>
+        byName.set(p.name, [...(byName.get(p.name) ?? []), p]),
+      );
+      this.packagesByName = byName;
+    }
+    const p = e.spec.maxSatisfyingPackage(
+      this.packagesByName.get(e.spec.name) ?? [],
+    );
+    if (p === undefined) {
+      this.state = 'ERROR';
+      this.errors.push(
+        `No valid package found for dependency: ${e.spec.toString()} (required by ${e.from.id})`,
+      );
+      return;
+    }
+    this.setTargetForEdge(e, this.nodeForPackage(p));
   }
 }
 

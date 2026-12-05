@@ -34,11 +34,11 @@ type Story = StoryObj<typeof meta>;
 
 export const DontWarnAgain: Story = {
   play: async () => {
-    const result = confirmOldVersionRemoval([OLD]);
+    const result = confirmOldVersionRemoval([OLD], false);
     const dialog = within(await screen.findByRole('dialog'));
     await dialog.findByRole('button', { name: 'Cancel' });
     await expect(dialog.getByRole('listitem')).toHaveTextContent(
-      'Bare AI (1.0.0)',
+      'Bare AI1.0.0',
     );
     const box = dialog.getByRole('checkbox', {
       name: "Don't show this again",
@@ -51,7 +51,7 @@ export const DontWarnAgain: Story = {
     await expect(box).toBeChecked();
     await expect(getStore().get(REMOVE_OLD_VERSIONS_WARN_ATOM)).toBe(false);
     await userEvent.click(dialog.getByRole('button', { name: 'Cancel' }));
-    await expect(result).resolves.toBe(false);
+    await expect(result).resolves.toBeUndefined();
     await modalClosed();
   },
 };

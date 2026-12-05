@@ -276,6 +276,8 @@ content.installation.report.row: "Error al instalar {{name}}: {{reason}}"
 store.removeOldVersions.dontWarn: "No volver a mostrar"
 store.removeOldVersions.keep: "Conservar"
 store.removeOldVersions.message: "Estas versiones ya no se usan y se eliminarán. Las partidas guardadas con ellas podrían no cargarse, y es posible que la tienda ya no las ofrezca. Cancelar las conserva esta vez."
+store.removeOldVersions.progress: "Eliminando versiones antiguas… {{done}}/{{total}}"
+store.removeOldVersions.saves: "Primero se guarda el perfil para que ya no las use."
 store.removeOldVersions.title: "Eliminar versiones antiguas"
 
 # -- Store / Uninstall (uninstall review and errors) --

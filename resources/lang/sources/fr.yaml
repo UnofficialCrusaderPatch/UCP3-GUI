@@ -276,6 +276,8 @@ content.installation.report.row: "Échec de l’installation de {{name}} : {{rea
 store.removeOldVersions.dontWarn: "Ne plus afficher"
 store.removeOldVersions.keep: "Conserver"
 store.removeOldVersions.message: "Ces versions ne sont plus utilisées et seront supprimées. Les sauvegardes faites avec elles risquent de ne plus se charger, et le Store ne les propose peut-être plus. Annuler les conserve cette fois-ci."
+store.removeOldVersions.progress: "Suppression des anciennes versions… {{done}}/{{total}}"
+store.removeOldVersions.saves: "Le profil est d'abord enregistré pour qu'il ne les utilise plus."
 store.removeOldVersions.title: "Supprimer les anciennes versions"
 
 # -- Store / Uninstall (uninstall review and errors) --

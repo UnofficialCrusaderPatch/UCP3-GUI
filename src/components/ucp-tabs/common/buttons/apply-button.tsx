@@ -8,7 +8,6 @@ import {
 import { EXTENSION_STATE_REDUCER_ATOM } from '../../../../function/extensions/state/state';
 import { makeToast } from '../../../toasts/toasts-display';
 import saveConfig from '../save-config';
-import { removeOldVersions } from '../../content-manager/buttons/callbacks/uninstall-content';
 import ApplyButtonFrame from './apply-button-frame';
 
 function ApplyButton(props: React.ButtonHTMLAttributes<HTMLButtonElement>) {
@@ -39,7 +38,6 @@ function ApplyButton(props: React.ButtonHTMLAttributes<HTMLButtonElement>) {
           configurationQualifier,
         );
         setConfigStatus(result);
-        await removeOldVersions();
       }}
       // eslint-disable-next-line react/jsx-props-no-spreading
       {...props}

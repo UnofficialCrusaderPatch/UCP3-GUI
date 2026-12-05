@@ -1,7 +1,7 @@
 import { atom } from 'jotai';
 import { gt, valid } from 'semver';
 import { atomWithQuery } from 'jotai-tanstack-query';
-import { atomFamily } from 'jotai/utils';
+import { atomFamily, loadable } from 'jotai/utils';
 import { DEFAULT_CONTENT_STATE } from '../../../../function/content/state/content-state';
 import { DEFAULT_CONTENT_INTERFACE_STATE } from '../../../../function/content/state/content-interface-state';
 import { fetchStore } from '../../../../function/content/store/fetch';
@@ -239,6 +239,31 @@ export const contentUninstallErrorsAtoms = atomFamily((id: string) =>
     return state.extensions.some((ext) => createExtensionID(ext) === id)
       ? uninstallErrors(state, [id])
       : [];
+  }),
+);
+
+/**
+ * Removal errors of every installed package for the Store rows, solved in short
+ * slices between frames so showing installed content keeps the launcher responsive.
+ */
+export const STORE_UNINSTALL_ERRORS_ATOM = loadable(
+  atom(async (get, { signal }) => {
+    const errors = new Map<string, string[]>();
+    let slice = performance.now();
+    // eslint-disable-next-line no-restricted-syntax
+    for (const ext of get(EXTENSION_STATE_INTERFACE_ATOM).extensions) {
+      if (performance.now() - slice > 8) {
+        // eslint-disable-next-line no-await-in-loop
+        await new Promise((resolve) => {
+          setTimeout(resolve);
+        });
+        if (signal.aborted) break;
+        slice = performance.now();
+      }
+      const id = createExtensionID(ext);
+      errors.set(id, get(contentUninstallErrorsAtoms(id)));
+    }
+    return errors;
   }),
 );
 

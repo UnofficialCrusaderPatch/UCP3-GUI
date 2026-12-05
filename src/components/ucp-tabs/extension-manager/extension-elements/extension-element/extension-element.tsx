@@ -135,7 +135,7 @@ export function ExtensionElement(props: {
       type="button"
       className="fs-8 customize-extension-button"
       disabled={busy}
-      onClick={() => updateContentCallback(update)}
+      onClick={() => updateContentCallback([update])}
       onMouseEnter={() => setStatusBarMessage('extensions.update.statusbar')}
       onMouseLeave={() => setStatusBarMessage(undefined)}
     >

@@ -276,6 +276,8 @@ content.installation.report.row: "{{name}} kurulamadı: {{reason}}"
 store.removeOldVersions.dontWarn: "Bunu bir daha gösterme"
 store.removeOldVersions.keep: "Koru"
 store.removeOldVersions.message: "Bu sürümler artık kullanılmıyor ve kaldırılacak. Bunlarla yapılan kayıtlar yüklenmeyebilir ve Mağaza bunları artık sunmayabilir. İptal, bu sefer onları korur."
+store.removeOldVersions.progress: "Eski sürümler kaldırılıyor… {{done}}/{{total}}"
+store.removeOldVersions.saves: "Profil önce kaydedilir, böylece artık bunları kullanmaz."
 store.removeOldVersions.title: "Eski sürümleri kaldır"
 
 # -- Store / Uninstall (uninstall review and errors) --

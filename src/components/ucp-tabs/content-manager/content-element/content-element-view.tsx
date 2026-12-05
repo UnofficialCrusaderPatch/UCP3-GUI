@@ -14,7 +14,7 @@ import {
   contentInstallationStatusAtoms,
   filteredContentElementsAtom,
   isContentInUseAtom,
-  contentUninstallErrorsAtoms,
+  STORE_UNINSTALL_ERRORS_ATOM,
   LAST_CLICKED_CONTENT_ATOM,
 } from '../state/atoms';
 import { CURRENT_DISPLAYED_TAB } from '../../tabs-state';
@@ -26,7 +26,8 @@ import Message, { useMessage } from '../../../general/message';
 import { SimpleMessageType } from '../../../../localization/localization';
 
 const shiftSelectionStartAtom = atom<string>('');
-const NO_REMOVAL_ERRORS_ATOM = atom<string[]>([]);
+const NO_REMOVAL_ERRORS: string[] = [];
+const NO_REMOVAL_ERRORS_ATOM = atom({ state: 'loading' } as const);
 
 export type ContentElementViewProps = {
   data: ContentElement;
@@ -92,9 +93,12 @@ export function ContentElementView(props: ContentElementViewProps) {
   const isInUse = useAtomValue(isInUseAtom);
   // Rows exist while the Store tab is hidden; eligibility is solved once it is shown.
   const storeShown = useAtomValue(CURRENT_DISPLAYED_TAB) === 'content-manager';
-  const removalErrors = useAtomValue(
-    storeShown ? contentUninstallErrorsAtoms(id) : NO_REMOVAL_ERRORS_ATOM,
+  const allRemovalErrors = useAtomValue(
+    storeShown ? STORE_UNINSTALL_ERRORS_ATOM : NO_REMOVAL_ERRORS_ATOM,
   );
+  const removalErrors =
+    (allRemovalErrors.state === 'hasData' && allRemovalErrors.data.get(id)) ||
+    NO_REMOVAL_ERRORS;
   const localize = useMessage();
   let removalMessage: SimpleMessageType | undefined = isInUse
     ? { key: 'store.element.activated.uninstall', args: { name } }

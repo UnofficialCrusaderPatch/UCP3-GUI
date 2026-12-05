@@ -276,6 +276,8 @@ content.installation.report.row: "Не удалось установить {{nam
 store.removeOldVersions.dontWarn: "Больше не показывать"
 store.removeOldVersions.keep: "Оставить"
 store.removeOldVersions.message: "Эти версии больше не используются и будут удалены. Сохранения, сделанные с ними, могут не загрузиться, а магазин может больше их не предлагать. «Отмена» сохранит их в этот раз."
+store.removeOldVersions.progress: "Удаление старых версий… {{done}}/{{total}}"
+store.removeOldVersions.saves: "Сначала профиль будет сохранён, чтобы он их больше не использовал."
 store.removeOldVersions.title: "Удалить старые версии"
 
 # -- Store / Uninstall (uninstall review and errors) --

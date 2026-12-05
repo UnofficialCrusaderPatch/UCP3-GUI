@@ -1,3 +1,4 @@
+import { gt, valid } from 'semver';
 import { ContentInterfaceState } from '../../../../../function/content/state/content-interface-state';
 import { ContentElement } from '../../../../../function/content/types/content-element';
 import { DependencyTree } from '../../../../../function/extensions/dependency-management/dependency-resolution';
@@ -19,6 +20,7 @@ import { upgradeExtensionsCallback } from '../../../config-editor/buttons/upgrad
 import { ErrorContentMutationResult } from '../../types/content-store-mutation-result';
 import { GUI_LOCALIZATION_ATOM } from '../../../../../localization/localization';
 import { installOnlineContent } from './install-content';
+import { removeOldVersions } from './uninstall-content';
 
 /** Installs the selection with its missing dependencies; true when all installed. */
 export async function installContentButtonCallback(
@@ -122,21 +124,33 @@ export async function installContentButtonCallback(
   }
 }
 
+/** Whether `ce` is newer than every installed version of its extension. */
+export function isUpdate(ce: ContentElement) {
+  const { name, version } = ce.definition;
+  const named = getStore()
+    .get(EXTENSION_STATE_INTERFACE_ATOM)
+    .extensions.filter((ext) => ext.name === name);
+  return (
+    valid(version) !== null &&
+    named.length > 0 &&
+    named.every((ext) => valid(ext.version) && gt(version, ext.version))
+  );
+}
+
 /**
- * Installs a newer Store version with its missing dependencies. After the reload
- * that discovers it, an active older version is upgraded in place together with
- * the new version's dependencies. With "Remove old versions after an update" on,
- * Apply or the save before launch removes the old version once the saved profile
- * no longer uses it.
+ * Installs newer Store versions with their missing dependencies. After the reload
+ * that discovers them, active older versions are upgraded in place together with
+ * the new versions' dependencies, and old versions are removed when "Remove old
+ * versions after an update" is on.
  */
-export async function updateContentCallback(update: ContentElement) {
+export async function updateContentCallback(updates: ContentElement[]) {
   const store = getStore();
-  const { name, version } = update.definition;
+  const names = updates.map((update) => update.definition.name);
   const wasActive = store
     .get(EXTENSION_STATE_INTERFACE_ATOM)
-    .activeExtensions.some((ext) => ext.name === name);
+    .activeExtensions.some((ext) => names.includes(ext.name));
   const installed = await installContentButtonCallback(
-    { ...store.get(CONTENT_INTERFACE_STATE_ATOM), selected: [update] },
+    { ...store.get(CONTENT_INTERFACE_STATE_ATOM), selected: updates },
     store.get(CONTENT_ELEMENTS_ATOM),
     store.get(CONTENT_TREE_ATOM),
   );
@@ -150,18 +164,25 @@ export async function updateContentCallback(update: ContentElement) {
     return;
   await reloadCurrentGameFolder();
   // A profile waiting for a family choice is not loaded yet; the Upgrade button covers it.
-  if (!wasActive || store.get(PROFILE_NOT_LOADED_ATOM)) return;
-  const state = store.get(EXTENSION_STATE_INTERFACE_ATOM);
-  const current = state.activeExtensions.find((ext) => ext.name === name);
-  const next = state.extensions.find(
-    (ext) => ext.name === name && ext.version === version,
-  );
-  if (!current || !next || current === next) return;
-  const closure =
-    state.tree.copy().extensionDependenciesFor(next).extensions ?? [];
-  await upgradeExtensionsCallback(
-    [{ extension: current, upgrades: [next] }],
-    true,
-    [name, ...closure.map((ext) => ext.name)],
-  );
+  if (wasActive && !store.get(PROFILE_NOT_LOADED_ATOM)) {
+    const state = store.get(EXTENSION_STATE_INTERFACE_ATOM);
+    const upgrades = updates.flatMap(({ definition: { name, version } }) => {
+      const current = state.activeExtensions.find((ext) => ext.name === name);
+      const next = state.extensions.find(
+        (ext) => ext.name === name && ext.version === version,
+      );
+      return current && next && current !== next
+        ? [{ extension: current, upgrades: [next] }]
+        : [];
+    });
+    const closure = upgrades.flatMap(
+      ({ upgrades: [next] }) =>
+        state.tree.copy().extensionDependenciesFor(next).extensions ?? [],
+    );
+    await upgradeExtensionsCallback(upgrades, true, [
+      ...upgrades.map(({ extension }) => extension.name),
+      ...closure.map((ext) => ext.name),
+    ]);
+  }
+  await removeOldVersions(names);
 }

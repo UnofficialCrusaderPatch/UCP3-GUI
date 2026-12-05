@@ -60,6 +60,18 @@ function RemovalSettings() {
   );
 }
 
+function RemovalMessage({ savesProfile }: { savesProfile: boolean }) {
+  const localize = useMessage();
+  if (!useAtomValue(REMOVE_OLD_VERSIONS_ATOM))
+    return <p>{localize('store.removeOldVersions.off')}</p>;
+  return (
+    <p>
+      {localize('store.removeOldVersions.message')}
+      {savesProfile && ` ${localize('store.removeOldVersions.saves')}`}
+    </p>
+  );
+}
+
 function KeepBox({
   extensionId,
   keep,
@@ -93,12 +105,9 @@ export async function confirmOldVersionRemoval(
   const confirmed = await showModalOkCancel({
     textured: true,
     title: 'store.removeOldVersions.title',
-    message: (localize) => (
+    message: () => (
       <>
-        <p>
-          {localize('store.removeOldVersions.message')}
-          {savesProfile && ` ${localize('store.removeOldVersions.saves')}`}
-        </p>
+        <RemovalMessage savesProfile={savesProfile} />
         <ul
           className="parchment-box list-unstyled mb-3"
           style={{ maxHeight: '40vh' }}

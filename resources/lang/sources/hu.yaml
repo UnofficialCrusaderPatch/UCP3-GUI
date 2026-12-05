@@ -239,6 +239,7 @@ store.toolbar.install.cannot: "A kiválasztottak között már telepített tarta
 store.toolbar.install.noselection: "Válassz ki legalább egy tartalmi elemet"
 store.toolbar.install.notidle:  "Nem telepíthető tartalom, amíg más tartalom feldolgozás alatt áll. Kérlek, várj."
 store.toolbar.install.selected: "Kiválasztott tartalom telepítése"
+store.toolbar.keepVersion: "Ez a verzió maradjon"
 store.toolbar.removeOldVersions: "Régi verziók eltávolítása frissítés után"
 store.toolbar.uninstall.cannot: "Online tartalom nem távolítható el"
 store.toolbar.uninstall.dependencies: "Nem távolítható el: más bővítményeknek még szükségük van erre a tartalomra.\n{{lst}}"
@@ -273,6 +274,7 @@ content.installation.report.row: "{{name}} telepítése sikertelen: {{reason}}"
 
 # -- Store / Old versions (remove-old-versions dialog) --
 store.removeOldVersions.dontWarn: "Ne jelenjen meg többé"
+store.removeOldVersions.keep: "Megtartás"
 store.removeOldVersions.message: "Ezeket a verziókat már nem használod, ezért eltávolításra kerülnek. A velük készült mentések lehet, hogy nem töltődnek be, és a Bolt talán már nem kínálja őket. A Mégse ezúttal megtartja őket."
 store.removeOldVersions.title: "Régi verziók eltávolítása"
 

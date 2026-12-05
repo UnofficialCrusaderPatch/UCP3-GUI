@@ -239,6 +239,7 @@ store.toolbar.install.cannot: "انتخاب شامل موارد نصب‌شده 
 store.toolbar.install.noselection: "حداقل یک آیتم انتخاب کنید"
 store.toolbar.install.notidle: "در حال پردازش نمی‌توان نصب کرد"
 store.toolbar.install.selected: "نصب موارد انتخاب‌شده"
+store.toolbar.keepVersion: "این نسخه را نگه دار"
 store.toolbar.removeOldVersions: "حذف نسخه‌های قدیمی پس از به‌روزرسانی"
 store.toolbar.uninstall.cannot: "محتوای آنلاین را نمی‌توان حذف کرد"
 store.toolbar.uninstall.dependencies: "حذف ممکن نیست: افزونه‌های دیگر هنوز به این محتوا نیاز دارند.\n{{lst}}"
@@ -273,6 +274,7 @@ content.installation.report.row: "نصب {{name}} ناموفق بود: {{reason}
 
 # -- Store / Old versions (remove-old-versions dialog) --
 store.removeOldVersions.dontWarn: "دیگر نشان داده نشود"
+store.removeOldVersions.keep: "نگه داشتن"
 store.removeOldVersions.message: "این نسخه‌ها دیگر استفاده نمی‌شوند و حذف خواهند شد. ذخیره‌هایی که با آن‌ها ساخته شده‌اند ممکن است بارگذاری نشوند و فروشگاه ممکن است دیگر آن‌ها را ارائه ندهد. لغو، این بار آن‌ها را نگه می‌دارد."
 store.removeOldVersions.title: "حذف نسخه‌های قدیمی"
 

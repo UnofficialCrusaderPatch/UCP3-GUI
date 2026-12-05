@@ -13,6 +13,7 @@ import {
   UCP_PLUGINS_FOLDER,
 } from '../../../../../function/global/constants/file-constants';
 import {
+  KEPT_VERSIONS_ATOM,
   REMOVE_OLD_VERSIONS_ATOM,
   REMOVE_OLD_VERSIONS_WARN_ATOM,
 } from '../../../../../function/gui-settings/settings';
@@ -192,8 +193,8 @@ export function deselectUninstalled(removed: Set<string>) {
 /**
  * Call after saving the profile. Deletes installed versions that neither the saved
  * profile nor the current setup uses, when a newer version of the same extension is
- * installed and no other installed package needs them. Folder modules are developer
- * copies and stay. Failures are logged.
+ * installed and no other installed package needs them. Kept versions and folder
+ * modules (developer copies) stay. Failures are logged.
  */
 export async function removeOldVersions() {
   const store = getStore();
@@ -210,9 +211,11 @@ export async function removeOldVersions() {
       ...state.activeExtensions,
     ].map(createExtensionID),
   );
-  const pending = state.extensions.filter(
+  const kept = new Set(store.get(KEPT_VERSIONS_ATOM));
+  let pending = state.extensions.filter(
     (ext) =>
       !used.has(createExtensionID(ext)) &&
+      !kept.has(createExtensionID(ext)) &&
       (ext.type !== 'module' || ext.io.isZip) &&
       valid(ext.version) &&
       state.extensions.some(
@@ -223,11 +226,11 @@ export async function removeOldVersions() {
       ),
   );
   if (pending.length === 0) return;
-  if (
-    store.get(REMOVE_OLD_VERSIONS_WARN_ATOM) &&
-    !(await confirmOldVersionRemoval(pending))
-  )
-    return;
+  if (store.get(REMOVE_OLD_VERSIONS_WARN_ATOM)) {
+    const confirmed = await confirmOldVersionRemoval(pending);
+    if (!confirmed) return;
+    pending = confirmed;
+  }
   // A dialog was open; never remove against a state that changed meanwhile.
   if (store.get(EXTENSION_STATE_INTERFACE_ATOM) !== state) return;
   store.set(BUSY_CONTENT_COUNT, 1);

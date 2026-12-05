@@ -239,6 +239,7 @@ store.toolbar.install.cannot: "Seçim zaten kurulu içerik içeriyor"
 store.toolbar.install.noselection: "En az bir içerik öğesi seçin"
 store.toolbar.install.notidle: "Başka içerik işlenirken kurulum yapılamaz. Lütfen bekleyin"
 store.toolbar.install.selected: "Seçilen içeriği kur"
+store.toolbar.keepVersion: "Bu sürümü koru"
 store.toolbar.removeOldVersions: "Güncellemeden sonra eski sürümleri kaldır"
 store.toolbar.uninstall.cannot: "Çevrimiçi içerik kaldırılamaz"
 store.toolbar.uninstall.dependencies: "Kaldırılamaz: diğer uzantılar hâlâ bu içeriğe ihtiyaç duyuyor.\n{{lst}}"
@@ -273,6 +274,7 @@ content.installation.report.row: "{{name}} kurulamadı: {{reason}}"
 
 # -- Store / Old versions (remove-old-versions dialog) --
 store.removeOldVersions.dontWarn: "Bunu bir daha gösterme"
+store.removeOldVersions.keep: "Koru"
 store.removeOldVersions.message: "Bu sürümler artık kullanılmıyor ve kaldırılacak. Bunlarla yapılan kayıtlar yüklenmeyebilir ve Mağaza bunları artık sunmayabilir. İptal, bu sefer onları korur."
 store.removeOldVersions.title: "Eski sürümleri kaldır"
 

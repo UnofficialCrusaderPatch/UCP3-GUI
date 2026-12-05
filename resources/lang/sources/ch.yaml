@@ -239,6 +239,7 @@ store.toolbar.install.cannot: "选择中包含已安装内容"
 store.toolbar.install.noselection: "请至少选择一项内容"
 store.toolbar.install.notidle: "其他内容正在处理, 暂无法安装"
 store.toolbar.install.selected: "安装已选内容"
+store.toolbar.keepVersion: "保留此版本"
 store.toolbar.removeOldVersions: "更新后删除旧版本"
 store.toolbar.uninstall.cannot: "无法卸载在线内容"
 store.toolbar.uninstall.dependencies: "无法卸载：其他扩展仍需要此内容。\n{{lst}}"
@@ -273,6 +274,7 @@ content.installation.report.row: "{{name}} 安装失败：{{reason}}"
 
 # -- Store / Old versions (remove-old-versions dialog) --
 store.removeOldVersions.dontWarn: "不再显示"
+store.removeOldVersions.keep: "保留"
 store.removeOldVersions.message: "这些版本已不再使用，将被删除。用它们创建的存档可能无法加载，商店也可能不再提供它们。点击取消则本次保留。"
 store.removeOldVersions.title: "删除旧版本"
 

@@ -239,6 +239,7 @@ store.toolbar.install.cannot: "Выбор включает уже установ
 store.toolbar.install.noselection: "Выберите хотя бы один элемент содержимого контента"
 store.toolbar.install.notidle: Невозможно установить контент, когда обрабатывается другой контент. Пожалуйста, сначала подождите
 store.toolbar.install.selected: "Установить выбранный контент"
+store.toolbar.keepVersion: "Оставить эту версию"
 store.toolbar.removeOldVersions: "Удалять старые версии после обновления"
 store.toolbar.uninstall.cannot: "Невозможно удалить онлайн-контент"
 store.toolbar.uninstall.dependencies: "Удаление невозможно: этот контент ещё нужен другим расширениям.\n{{lst}}"
@@ -273,6 +274,7 @@ content.installation.report.row: "Не удалось установить {{nam
 
 # -- Store / Old versions (remove-old-versions dialog) --
 store.removeOldVersions.dontWarn: "Больше не показывать"
+store.removeOldVersions.keep: "Оставить"
 store.removeOldVersions.message: "Эти версии больше не используются и будут удалены. Сохранения, сделанные с ними, могут не загрузиться, а магазин может больше их не предлагать. «Отмена» сохранит их в этот раз."
 store.removeOldVersions.title: "Удалить старые версии"
 

@@ -239,6 +239,7 @@ store.toolbar.install.cannot: "Selection includes already installed content"
 store.toolbar.install.noselection: "Select at least one content element"
 store.toolbar.install.notidle: Cannot install content when other content is processing. Please wait first
 store.toolbar.install.selected: "Install selected content"
+store.toolbar.keepVersion: "Keep this version"
 store.toolbar.removeOldVersions: "Remove old versions after an update"
 store.toolbar.uninstall.cannot: "Cannot uninstall online content"
 store.toolbar.uninstall.dependencies: "Cannot uninstall: other extensions still need this content.\n{{lst}}"
@@ -273,6 +274,7 @@ content.installation.report.row: "Installation of {{name}} failed: {{reason}}"
 
 # -- Store / Old versions (remove-old-versions dialog) --
 store.removeOldVersions.dontWarn: "Don't show this again"
+store.removeOldVersions.keep: "Keep"
 store.removeOldVersions.message: "These versions are no longer used and will be removed. Saves made with them may not load, and the Store may no longer offer them. Cancel keeps them this time."
 store.removeOldVersions.title: "Remove old versions"
 

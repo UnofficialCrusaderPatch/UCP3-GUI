@@ -22,6 +22,14 @@ export const REMOVE_OLD_VERSIONS_WARN_ATOM = atomWithStorage(
   { getOnInit: true },
 );
 
+/** Extension ids (createExtensionID) that old-version removal never deletes. */
+export const KEPT_VERSIONS_ATOM = atomWithStorage<string[]>(
+  'removeOldVersions.keep',
+  [],
+  undefined,
+  { getOnInit: true },
+);
+
 export const FIRST_TIME_USE_ATOM = atomWithStorage('guiFirstTimeUse', true);
 export const SHOW_ALL_EXTENSIONS_ATOM = atomWithStorage(
   'guiShowAllExtensions',

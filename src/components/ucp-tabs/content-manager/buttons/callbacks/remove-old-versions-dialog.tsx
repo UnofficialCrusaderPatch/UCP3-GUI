@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { atom, useAtom, useAtomValue } from 'jotai';
+import { useAtom, useAtomValue } from 'jotai';
 import { Extension } from '../../../../../config/ucp/common';
 import { createExtensionID } from '../../../../../function/global/constants/extension-id';
 import {
@@ -8,13 +8,10 @@ import {
   REMOVE_OLD_VERSIONS_WARN_ATOM,
 } from '../../../../../function/gui-settings/settings';
 import { getStore } from '../../../../../hooks/jotai/base';
-import Message, { useMessage } from '../../../../general/message';
+import { useMessage } from '../../../../general/message';
 import Checkbox from '../../../../general/checkbox';
 import { showModalOkCancel } from '../../../../modals/modal-ok-cancel';
-import {
-  forceClearOverlayContent,
-  setOverlayContent,
-} from '../../../../overlay/overlay';
+import { STATUS_BAR_MESSAGE_ATOM } from '../../../../footer/footer';
 import '../../../common/discovery/discovery.css';
 import '../../../extension-manager/extension-elements/extension-element/extension-element.css';
 
@@ -136,30 +133,14 @@ export async function confirmOldVersionRemoval(
   return extensions.filter((ext) => !keep.has(createExtensionID(ext)));
 }
 
-const REMOVAL_PROGRESS_ATOM = atom({ done: 0, total: 0 });
-
-function RemovalProgress() {
-  const { done, total } = useAtomValue(REMOVAL_PROGRESS_ATOM);
-  return (
-    <div className="flex-default">
-      <div className="ornament-border ucp-modal-textured px-4 py-3">
-        <Message
-          message={{
-            key: 'store.removeOldVersions.progress',
-            args: { done: String(done), total: String(total) },
-          }}
-        />
-      </div>
-    </div>
-  );
-}
-
-/** Shows how many of `total` old versions are removed, over the launcher. */
+/** Shows how many of `total` old versions are removed, in the status bar. */
 export function showRemovalProgress(total: number, done = 0) {
-  getStore().set(REMOVAL_PROGRESS_ATOM, { done, total });
-  if (done === 0) setOverlayContent(RemovalProgress);
+  getStore().set(STATUS_BAR_MESSAGE_ATOM, {
+    key: 'store.removeOldVersions.progress',
+    args: { done: String(done), total: String(total) },
+  });
 }
 
 export function hideRemovalProgress() {
-  forceClearOverlayContent();
+  getStore().set(STATUS_BAR_MESSAGE_ATOM, undefined);
 }

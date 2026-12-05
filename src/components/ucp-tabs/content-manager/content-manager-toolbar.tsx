@@ -39,7 +39,10 @@ export function ContentManagerToolbar() {
         <span>{localize('store.toolbar.removeOldVersions')}</span>
       </label>
       {lastClicked?.installed && (
-        <label className="discovery-sword discovery-option" htmlFor={keepId}>
+        <label
+          className="discovery-sword discovery-option ms-3"
+          htmlFor={keepId}
+        >
           <input
             type="checkbox"
             checked={kept.includes(createExtensionID(lastClicked))}

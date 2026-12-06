@@ -20,8 +20,9 @@ import {
 } from '../../../../function/content/discovery/search';
 import {
   planUninstall,
-  uninstallErrors,
+  uninstallErrorSteps,
 } from '../../../../function/extensions/dependency-management/uninstall';
+import { runBetweenFrames } from '../../../../util/scripts/util';
 import { withAcceptedFamilies } from '../../../../function/extensions/dependency-management/families';
 
 // eslint-disable-next-line import/prefer-default-export
@@ -232,16 +233,6 @@ export const isContentInUseAtom = atom((get) =>
   ),
 );
 
-/** Why the installed package `id` cannot be removed on its own; empty for other ids. */
-export const contentUninstallErrorsAtoms = atomFamily((id: string) =>
-  atom((get) => {
-    const state = get(EXTENSION_STATE_INTERFACE_ATOM);
-    return state.extensions.some((ext) => createExtensionID(ext) === id)
-      ? uninstallErrors(state, [id])
-      : [];
-  }),
-);
-
 /**
  * Removal errors of every installed package for the Store rows, solved in short
  * slices between frames so showing installed content keeps the launcher responsive.
@@ -249,20 +240,17 @@ export const contentUninstallErrorsAtoms = atomFamily((id: string) =>
 export const STORE_UNINSTALL_ERRORS_ATOM = loadable(
   atom(async (get, { signal }) => {
     const errors = new Map<string, string[]>();
-    let slice = performance.now();
-    // eslint-disable-next-line no-restricted-syntax
-    for (const ext of get(EXTENSION_STATE_INTERFACE_ATOM).extensions) {
-      if (performance.now() - slice > 8) {
-        // eslint-disable-next-line no-await-in-loop
-        await new Promise((resolve) => {
-          setTimeout(resolve);
-        });
-        if (signal.aborted) break;
-        slice = performance.now();
-      }
-      const id = createExtensionID(ext);
-      errors.set(id, get(contentUninstallErrorsAtoms(id)));
-    }
+    const state = get(EXTENSION_STATE_INTERFACE_ATOM);
+    await runBetweenFrames(
+      (function* rows() {
+        // eslint-disable-next-line no-restricted-syntax
+        for (const ext of state.extensions) {
+          const id = createExtensionID(ext);
+          errors.set(id, yield* uninstallErrorSteps(state, [id]));
+        }
+      })(),
+      signal,
+    );
     return errors;
   }),
 );

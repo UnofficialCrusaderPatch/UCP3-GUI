@@ -1,5 +1,6 @@
+import { Node } from 'lean-resolution';
 import { ExtensionsState } from '../extensions-state';
-import { ExtensionDependencyTree } from './dependency-resolution';
+import { ExtensionDependencyTree, VisitingTree } from './dependency-resolution';
 import { createExtensionID } from '../../global/constants/extension-id';
 import { ConfigFile, Extension } from '../../../config/ucp/common';
 import { profileLoadOrderEntries } from '../../../config/ucp/config-files/load-order';
@@ -26,7 +27,8 @@ type ListFacts = {
   tree: ExtensionDependencyTree;
   /** Every edge has a candidate. */
   resolves: boolean;
-  solvable: Map<string, boolean>;
+  /** Per package: whether it solves, and the nodes its solve walked through when known. */
+  solved: Map<string, { solvable: boolean; walked?: Set<Node> }>;
 };
 
 const listFacts = new WeakMap<Extension[], Map<string, ListFacts>>();
@@ -45,32 +47,72 @@ function factsFor(packages: Extension[], state: ExtensionsState) {
     facts = {
       tree,
       resolves: tree.tryResolveAllDependencies().status === 'ok',
-      solvable: new Map(),
+      solved: new Map(),
     };
     byVersions.set(versions, facts);
   }
   return facts;
 }
 
-function solvableIn(ext: Extension, facts: ListFacts) {
+function solvedIn(ext: Extension, facts: ListFacts) {
   const id = createExtensionID(ext);
-  let solvable = facts.solvable.get(id);
-  if (solvable === undefined) {
-    solvable = facts.tree.extensionDependenciesFor(ext).status === 'OK';
-    facts.solvable.set(id, solvable);
+  let solved = facts.solved.get(id);
+  if (solved === undefined) {
+    const solvable = facts.tree.extensionDependenciesFor(ext).status === 'OK';
+    solved = { solvable, walked: (facts.tree.tree as VisitingTree).walked };
+    facts.solved.set(id, solved);
   }
-  return solvable;
+  return solved;
+}
+
+/** Solver work that pauses after each package it checks. */
+export type SolverSteps<T> = Generator<void, T>;
+
+function complete<T>(steps: SolverSteps<T>) {
+  let step = steps.next();
+  while (!step.done) step = steps.next();
+  return step.value;
+}
+
+/**
+ * Every edge of `packages` keeps a candidate once `removed` is gone. Exact when
+ * the whole list resolves: only edges to a removed name can lose theirs.
+ */
+function keepsCandidates(
+  packages: Extension[],
+  removed: Set<string>,
+  facts: ListFacts,
+) {
+  const node = (ext: Extension) =>
+    facts.tree.nodeForExtension(ext) as Node | undefined;
+  if (!facts.resolves || !packages.every(node)) return false;
+  const names = new Set(
+    packages
+      .filter((ext) => removed.has(createExtensionID(ext)))
+      .map((ext) => ext.name),
+  );
+  const kept = packages.filter((ext) => !removed.has(createExtensionID(ext)));
+  const left = kept
+    .filter((ext) => names.has(ext.name))
+    .map((ext) => node(ext)!.spec);
+  return kept.every((ext) =>
+    node(ext)!.edgesOut.every(
+      (e) =>
+        !names.has(e.spec.name) ||
+        e.spec.maxSatisfyingPackage(left) !== undefined,
+    ),
+  );
 }
 
 /**
  * Packages that fully resolved among `packages` and no longer do once `removed` is
  * gone. Packages that were already unsolvable are never reported.
  */
-function newlyUnsolvable(
+function* newlyUnsolvable(
   packages: Extension[],
   removed: Set<string>,
   state: ExtensionsState,
-) {
+): SolverSteps<Extension[]> {
   const affected = new Set(
     packages
       .filter((ext) => removed.has(createExtensionID(ext)))
@@ -96,12 +138,25 @@ function newlyUnsolvable(
   const candidates = remaining.filter((ext) => affected.has(ext.name));
   if (candidates.length === 0) return [];
   const before = factsFor(packages, state);
-  const after = treeForState(state)(remaining);
-  return candidates.filter(
-    (ext) =>
-      solvableIn(ext, before) &&
-      after.extensionDependenciesFor(ext).status !== 'OK',
-  );
+  const removedNodes = packages
+    .filter((ext) => removed.has(createExtensionID(ext)))
+    .map((ext) => before.tree.nodeForExtension(ext));
+  let after: ExtensionDependencyTree | undefined;
+  const broken: Extension[] = [];
+  // eslint-disable-next-line no-restricted-syntax
+  for (const ext of candidates) {
+    const { solvable, walked } = solvedIn(ext, before);
+    // The same solve without packages it never walked through: unchanged.
+    if (
+      solvable &&
+      !(walked && removedNodes.every((node) => node && !walked.has(node)))
+    ) {
+      after ??= treeForState(state)(remaining);
+      if (after.extensionDependenciesFor(ext).status !== 'OK') broken.push(ext);
+    }
+    yield;
+  }
+  return broken;
 }
 
 /** Installed packages, plus the active set with its pinned versions when an active package is removed. */
@@ -113,8 +168,11 @@ function inventories(state: ExtensionsState, removed: Set<string>) {
     : [state.extensions];
 }
 
-// eslint-disable-next-line import/prefer-default-export
-export function uninstallErrors(state: ExtensionsState, ids: string[]) {
+export function* uninstallErrorSteps(
+  state: ExtensionsState,
+  ids: string[],
+): SolverSteps<string[]> {
+  yield;
   const selected = new Set(ids);
   const lists = inventories(state, selected);
   const names = new Set(
@@ -137,6 +195,8 @@ export function uninstallErrors(state: ExtensionsState, ids: string[]) {
     return [];
   const treeFor = treeForState(state);
   const edgeErrors = lists.map((packages) => {
+    if (keepsCandidates(packages, selected, factsFor(packages, state)))
+      return [];
     const solution = treeFor(
       packages.filter((ext) => !selected.has(createExtensionID(ext))),
     ).tryResolveAllDependencies();
@@ -145,15 +205,19 @@ export function uninstallErrors(state: ExtensionsState, ids: string[]) {
   const edgeError = edgeErrors.find((messages) => messages.length);
   if (edgeError) return edgeError;
   // Every edge still has a candidate; a full solve can still fail (incompatible ranges).
-  const broken = new Map<string, Extension>();
-  lists.forEach((packages) =>
-    newlyUnsolvable(packages, selected, state).forEach((ext) =>
-      broken.set(createExtensionID(ext), ext),
-    ),
-  );
-  return [...broken.keys()].map(
+  const broken = new Set<string>();
+  // eslint-disable-next-line no-restricted-syntax
+  for (const packages of lists)
+    (yield* newlyUnsolvable(packages, selected, state)).forEach((ext) =>
+      broken.add(createExtensionID(ext)),
+    );
+  return [...broken].map(
     (id) => `${id} would no longer resolve without ${[...selected].join(', ')}`,
   );
+}
+
+export function uninstallErrors(state: ExtensionsState, ids: string[]) {
+  return complete(uninstallErrorSteps(state, ids));
 }
 
 export function planUninstall(
@@ -191,7 +255,7 @@ export function planUninstall(
     const previousSize = removing.size;
     // Inactive packages may use another installed version; active ones keep their pinned providers.
     [state.extensions, state.activeExtensions].forEach((packages) => {
-      newlyUnsolvable(packages, removing, state).forEach((ext) =>
+      complete(newlyUnsolvable(packages, removing, state)).forEach((ext) =>
         removing.add(createExtensionID(ext)),
       );
     });

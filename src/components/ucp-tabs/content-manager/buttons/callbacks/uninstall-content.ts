@@ -2,8 +2,9 @@ import { gt, valid } from 'semver';
 import { ContentElement } from '../../../../../function/content/types/content-element';
 import { Extension } from '../../../../../config/ucp/common';
 import {
+  SolverSteps,
   stateWithoutExtensions,
-  uninstallErrors,
+  uninstallErrorSteps,
 } from '../../../../../function/extensions/dependency-management/uninstall';
 import { ExtensionsState } from '../../../../../function/extensions/extensions-state';
 import { UCP_CONFIG_FILE_ATOM } from '../../../../../function/configuration/state';
@@ -27,6 +28,7 @@ import {
 import { getStore } from '../../../../../hooks/jotai/base';
 import { removeDir, removeFile } from '../../../../../tauri/tauri-files';
 import Logger from '../../../../../util/scripts/logging';
+import { runBetweenFrames } from '../../../../../util/scripts/util';
 import {
   BUSY_CONTENT_COUNT,
   CONTENT_ELEMENTS_ATOM,
@@ -202,21 +204,24 @@ export function deselectUninstalled(removed: Set<string>) {
 }
 
 /** The largest subset found of `candidates` that can be removed together. */
-function removableTogether(state: ExtensionsState, candidates: Extension[]) {
+function* removableTogether(
+  state: ExtensionsState,
+  candidates: Extension[],
+): SolverSteps<Extension[]> {
   const ids = candidates.map(createExtensionID);
-  if (uninstallErrors(state, ids).length === 0) return candidates;
+  if ((yield* uninstallErrorSteps(state, ids)).length === 0) return candidates;
   // Dependents go first: a provider becomes removable once its dependents are.
   const chosen: string[] = [];
   let size = -1;
   while (chosen.length !== size) {
     size = chosen.length;
-    ids.forEach((id) => {
+    // eslint-disable-next-line no-restricted-syntax
+    for (const id of ids)
       if (
         !chosen.includes(id) &&
-        uninstallErrors(state, [...chosen, id]).length === 0
+        (yield* uninstallErrorSteps(state, [...chosen, id])).length === 0
       )
         chosen.push(id);
-    });
   }
   return candidates.filter((ext) => chosen.includes(createExtensionID(ext)));
 }
@@ -268,23 +273,25 @@ export async function removeOldVersions(updated: string[]) {
       .map(createExtensionID),
   ]);
   const kept = new Set(store.get(KEPT_VERSIONS_ATOM));
-  let pending = removableTogether(
-    state,
-    state.extensions.filter(
-      (ext) =>
-        !used.has(createExtensionID(ext)) &&
-        !kept.has(createExtensionID(ext)) &&
-        (ext.type !== 'module' || ext.io.isZip) &&
-        valid(ext.version) &&
-        state.extensions.some(
-          (other) =>
-            other.name === ext.name &&
-            valid(other.version) &&
-            gt(other.version, ext.version),
-        ),
+  let pending = await runBetweenFrames(
+    removableTogether(
+      state,
+      state.extensions.filter(
+        (ext) =>
+          !used.has(createExtensionID(ext)) &&
+          !kept.has(createExtensionID(ext)) &&
+          (ext.type !== 'module' || ext.io.isZip) &&
+          valid(ext.version) &&
+          state.extensions.some(
+            (other) =>
+              other.name === ext.name &&
+              valid(other.version) &&
+              gt(other.version, ext.version),
+          ),
+      ),
     ),
   );
-  if (pending.length === 0) return;
+  if (!pending?.length) return;
   if (store.get(REMOVE_OLD_VERSIONS_WARN_ATOM)) {
     const confirmed = await confirmOldVersionRemoval(
       pending,
@@ -292,11 +299,11 @@ export async function removeOldVersions(updated: string[]) {
     );
     if (!confirmed) return;
     // A kept version can still need one that was not kept.
-    pending = removableTogether(state, confirmed);
+    pending = await runBetweenFrames(removableTogether(state, confirmed));
   }
   // A dialog was open; never remove against a state that changed meanwhile.
   if (
-    pending.length === 0 ||
+    !pending?.length ||
     store.get(EXTENSION_STATE_INTERFACE_ATOM) !== state ||
     store.get(BUSY_CONTENT_COUNT) > 0
   )

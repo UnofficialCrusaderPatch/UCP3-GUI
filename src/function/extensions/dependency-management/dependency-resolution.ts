@@ -6,6 +6,7 @@ import {
   Node,
   Package,
   Repository,
+  ResolutionStrategy,
   Tree,
 } from 'lean-resolution';
 import { rcompare } from 'semver';
@@ -78,8 +79,20 @@ export type InitialSolution = SuccesfullInitialSolution | FailedInitialSolution;
  * then reaches the library's topological sort, which reports it as an error.
  */
 export class VisitingTree extends Tree {
+  /**
+   * Every node the last solve walked through, while it ran the simple solver
+   * only; undefined once a solve needs the brute-force search. That solver only
+   * ever targets nodes it then walks through, so removing packages outside this
+   * set replays the same solve.
+   */
+  walked?: Set<Node>;
+
+  fix(node: Node, strategy: ResolutionStrategy) {
+    this.walked = strategy === 'simple' ? new Set() : undefined;
+    return super.fix(node, strategy);
+  }
+
   // Overrides the library's method, which its solvers call on the tree
-  // eslint-disable-next-line class-methods-use-this
   allDependenciesForNode(
     initialNode: Node,
     options?: { allowUnresolvedEdges: boolean },
@@ -103,35 +116,49 @@ export class VisitingTree extends Tree {
         }
       });
     }
+    dependencies.forEach((n) => this.walked?.add(n));
     return dependencies;
   }
 
   private packagesByName?: Map<string, Package[]>;
 
+  private initialTargets = new Map<string, Node | undefined>();
+
+  private initialTargetsByEdge = new WeakMap<Edge, Node | undefined>();
+
   /**
-   * The library's step, with the packages grouped by name once per tree: the
-   * library rescans every package for each edge, and its target choice only
-   * looks at packages of the edge's name, in the same order.
+   * The library's step, with its choice kept per edge and per name and range:
+   * the library rescans every package for each edge on every solve, and its
+   * choice only depends on the range and the packages of that name, in the same
+   * order, which never change in a tree.
    */
   setInitialTargetForEdge(e: Edge) {
-    if (!this.packagesByName) {
-      const byName = new Map<string, Package[]>();
-      this.packages.forEach((p) =>
-        byName.set(p.name, [...(byName.get(p.name) ?? []), p]),
-      );
-      this.packagesByName = byName;
+    if (!this.initialTargetsByEdge.has(e)) {
+      if (!this.packagesByName) {
+        const byName = new Map<string, Package[]>();
+        this.packages.forEach((p) =>
+          byName.set(p.name, [...(byName.get(p.name) ?? []), p]),
+        );
+        this.packagesByName = byName;
+      }
+      const key = `${e.spec.name} ${e.spec.versionRange.range}`;
+      if (!this.initialTargets.has(key)) {
+        const p = e.spec.maxSatisfyingPackage(
+          this.packagesByName.get(e.spec.name) ?? [],
+        );
+        this.initialTargets.set(key, p && this.nodeForPackage(p));
+      }
+      this.initialTargetsByEdge.set(e, this.initialTargets.get(key));
     }
-    const p = e.spec.maxSatisfyingPackage(
-      this.packagesByName.get(e.spec.name) ?? [],
-    );
-    if (p === undefined) {
+    const n = this.initialTargetsByEdge.get(e);
+    if (n === undefined) {
       this.state = 'ERROR';
       this.errors.push(
         `No valid package found for dependency: ${e.spec.toString()} (required by ${e.from.id})`,
       );
       return;
     }
-    this.setTargetForEdge(e, this.nodeForPackage(p));
+    this.setTargetForEdge(e, n);
   }
 }
 

@@ -69,6 +69,36 @@ type SuccesfullInitialSolution = {
 
 export type InitialSolution = SuccesfullInitialSolution | FailedInitialSolution;
 
+type Named = { packages: Package[]; versions: string };
+
+/** Initial choice per name and range, with the versions of that name it was made among. */
+const initialChoices = new Map<
+  string,
+  { versions: string | undefined; id: string | undefined }
+>();
+
+/**
+ * The ID of the library's initial target for `spec` among `named`, kept across
+ * trees: it only depends on the range and the versions of that name, in order.
+ */
+export function initialChoice(spec: Dependency, named: Named | undefined) {
+  const key = `${spec.name} ${spec.versionRange.range}`;
+  let choice = initialChoices.get(key);
+  if (!choice || choice.versions !== named?.versions) {
+    choice = {
+      versions: named?.versions,
+      id: spec.maxSatisfyingPackage(named?.packages ?? [])?.id,
+    };
+    initialChoices.set(key, choice);
+  }
+  return choice.id;
+}
+
+/** The library's message for an edge without a candidate. */
+export function noCandidate(e: Edge) {
+  return `No valid package found for dependency: ${e.spec.toString()} (required by ${e.from.id})`;
+}
+
 /**
  * lean-resolution's tree, with a dependency walk that records what it has
  * visited. The library's walk (Tree.allDependenciesForNode) never fills its
@@ -82,8 +112,8 @@ export class VisitingTree extends Tree {
   /**
    * Every node the last solve walked through, while it ran the simple solver
    * only; undefined once a solve needs the brute-force search. That solver only
-   * ever targets nodes it then walks through, so removing packages outside this
-   * set replays the same solve.
+   * reads the packages named by the dependencies of these nodes, so any tree
+   * with the same packages under those names replays the same solve.
    */
   walked?: Set<Node>;
 
@@ -120,42 +150,49 @@ export class VisitingTree extends Tree {
     return dependencies;
   }
 
-  private packagesByName?: Map<string, Package[]>;
+  private packagesByName?: Map<string, Named>;
 
-  private initialTargets = new Map<string, Node | undefined>();
-
-  private initialTargetsByEdge = new WeakMap<Edge, Node | undefined>();
-
-  /**
-   * The library's step, with its choice kept per edge and per name and range:
-   * the library rescans every package for each edge on every solve, and its
-   * choice only depends on the range and the packages of that name, in the same
-   * order, which never change in a tree.
-   */
-  setInitialTargetForEdge(e: Edge) {
-    if (!this.initialTargetsByEdge.has(e)) {
-      if (!this.packagesByName) {
-        const byName = new Map<string, Package[]>();
-        this.packages.forEach((p) =>
-          byName.set(p.name, [...(byName.get(p.name) ?? []), p]),
-        );
-        this.packagesByName = byName;
-      }
-      const key = `${e.spec.name} ${e.spec.versionRange.range}`;
-      if (!this.initialTargets.has(key)) {
-        const p = e.spec.maxSatisfyingPackage(
-          this.packagesByName.get(e.spec.name) ?? [],
-        );
-        this.initialTargets.set(key, p && this.nodeForPackage(p));
-      }
-      this.initialTargetsByEdge.set(e, this.initialTargets.get(key));
+  /** The packages of `name` in tree order, except the IDs in `without`. */
+  named(name: string, without?: Set<string>): Named | undefined {
+    if (!this.packagesByName) {
+      const byName = new Map<string, Named>();
+      this.packages.forEach((p) => {
+        const named = byName.get(p.name);
+        if (named) {
+          named.packages.push(p);
+          named.versions += ` ${p.version.raw}`;
+        } else byName.set(p.name, { packages: [p], versions: p.version.raw });
+      });
+      this.packagesByName = byName;
     }
-    const n = this.initialTargetsByEdge.get(e);
+    const named = this.packagesByName.get(name);
+    if (!named || !without) return named;
+    const packages = named.packages.filter((p) => !without.has(p.id));
+    return packages.length
+      ? { packages, versions: packages.map((p) => p.version.raw).join(' ') }
+      : undefined;
+  }
+
+  private initialTargets = new WeakMap<Edge, Node | undefined>();
+
+  /** The library's initial target for `e`, kept per edge. */
+  initialTargetFor(e: Edge) {
+    if (!this.initialTargets.has(e)) {
+      const id = initialChoice(e.spec, this.named(e.spec.name));
+      this.initialTargets.set(
+        e,
+        id === undefined ? undefined : this.nodeForID(id),
+      );
+    }
+    return this.initialTargets.get(e);
+  }
+
+  /** The library's step, without rescanning every package for each edge. */
+  setInitialTargetForEdge(e: Edge) {
+    const n = this.initialTargetFor(e);
     if (n === undefined) {
       this.state = 'ERROR';
-      this.errors.push(
-        `No valid package found for dependency: ${e.spec.toString()} (required by ${e.from.id})`,
-      );
+      this.errors.push(noCandidate(e));
       return;
     }
     this.setTargetForEdge(e, n);
@@ -251,7 +288,7 @@ export class DependencyTree {
     }
   }
 
-  dependenciesFor(id: string): Solution {
+  dependenciesFor(id: string, strategies?: ResolutionStrategy[]): Solution {
     const node = this.tree.nodeForID(id);
 
     this.tree.reset();
@@ -260,7 +297,7 @@ export class DependencyTree {
 
     try {
       const s = this.tree
-        .solve([node.spec])
+        .solve([node.spec], strategies)
         .filter((e) => e.spec.name !== 'frontend')
         .filter((e) => e.spec.name !== 'framework')
         .map((n) => n.spec);
@@ -408,9 +445,12 @@ export class ExtensionDependencyTree extends DependencyTree {
     return new ExtensionSolution('ERROR', undefined, s.messages);
   }
 
-  extensionDependenciesFor(ext: Extension): ExtensionSolution {
+  extensionDependenciesFor(
+    ext: Extension,
+    strategies?: ResolutionStrategy[],
+  ): ExtensionSolution {
     return this.#convertSolution(
-      this.dependenciesFor(`${ext.name}@${ext.version}`),
+      this.dependenciesFor(`${ext.name}@${ext.version}`, strategies),
     );
   }
 

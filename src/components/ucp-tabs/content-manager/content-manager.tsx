@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useAtom, useAtomValue } from 'jotai';
 import { ExclamationCircleFill } from 'react-bootstrap-icons';
 import { ContentManagerToolbar } from './content-manager-toolbar';
@@ -10,6 +11,7 @@ import {
   CONTENT_ELEMENTS_ATOM,
   filteredContentElementsAtom,
   LAST_CLICKED_CONTENT_ATOM,
+  REMOVAL_CHECKS_WARMUP_ATOM,
   SINGLE_CONTENT_SELECTION_ATOM,
 } from './state/atoms';
 import { DescriptionPages } from '../../markdown/description-pages';
@@ -32,6 +34,7 @@ import { FamilyList } from '../common/discovery/family-list';
 import { useDiscovery } from '../common/discovery/use-discovery';
 import { ContentElement } from '../../../function/content/types/content-element';
 import githubRepositoryUrl from '../../../function/content/store/repository';
+import { getStore } from '../../../hooks/jotai/base';
 
 const LOGGER = new Logger('content-manager.tsx');
 
@@ -49,6 +52,8 @@ function StatusElement({ children }: { children: any }) {
 
 /* eslint-disable import/prefer-default-export */
 export function ContentManager() {
+  // Removal checks run in the background for each install state
+  useEffect(() => getStore().sub(REMOVAL_CHECKS_WARMUP_ATOM, () => {}), []);
   const [shownTypes, setShownTypes] = useAtom(
     STORE_SHOW_ALL_EXTENSION_TYPES_ATOM,
   );

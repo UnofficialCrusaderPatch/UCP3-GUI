@@ -20,6 +20,7 @@ import {
 } from '../../../../function/content/discovery/search';
 import {
   planUninstall,
+  solveInstalledSteps,
   uninstallErrorSteps,
 } from '../../../../function/extensions/dependency-management/uninstall';
 import { runBetweenFrames } from '../../../../util/scripts/util';
@@ -237,23 +238,34 @@ export const isContentInUseAtom = atom((get) =>
  * Removal errors of every installed package for the Store rows, solved in short
  * slices between frames so showing installed content keeps the launcher responsive.
  */
-export const STORE_UNINSTALL_ERRORS_ATOM = loadable(
-  atom(async (get, { signal }) => {
-    const errors = new Map<string, string[]>();
-    const state = get(EXTENSION_STATE_INTERFACE_ATOM);
-    await runBetweenFrames(
-      (function* rows() {
-        // eslint-disable-next-line no-restricted-syntax
-        for (const ext of state.extensions) {
-          const id = createExtensionID(ext);
-          errors.set(id, yield* uninstallErrorSteps(state, [id]));
-        }
-      })(),
-      signal,
-    );
-    return errors;
-  }),
-);
+const storeUninstallErrorsAtom = atom(async (get, { signal }) => {
+  const errors = new Map<string, string[]>();
+  const state = get(EXTENSION_STATE_INTERFACE_ATOM);
+  await runBetweenFrames(
+    (function* rows() {
+      // eslint-disable-next-line no-restricted-syntax
+      for (const ext of state.extensions) {
+        const id = createExtensionID(ext);
+        errors.set(id, yield* uninstallErrorSteps(state, [id]));
+      }
+    })(),
+    signal,
+  );
+  return errors;
+});
+
+export const STORE_UNINSTALL_ERRORS_ATOM = loadable(storeUninstallErrorsAtom);
+
+/**
+ * The Store rows' removal errors, then every installed package's solve, for
+ * each install state while subscribed: later checks and states reuse them.
+ */
+export const REMOVAL_CHECKS_WARMUP_ATOM = atom(async (get, { signal }) => {
+  const state = get(EXTENSION_STATE_INTERFACE_ATOM);
+  await get(storeUninstallErrorsAtom);
+  if (!signal.aborted)
+    await runBetweenFrames(solveInstalledSteps(state), signal);
+});
 
 export const SELECTED_UNINSTALL_ERRORS_ATOM = atom((get) => {
   const ids = get(CONTENT_INTERFACE_STATE_ATOM)

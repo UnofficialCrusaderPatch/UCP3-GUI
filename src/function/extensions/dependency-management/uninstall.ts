@@ -1,6 +1,11 @@
-import { Node } from 'lean-resolution';
+import { Edge } from 'lean-resolution';
 import { ExtensionsState } from '../extensions-state';
-import { ExtensionDependencyTree, VisitingTree } from './dependency-resolution';
+import {
+  ExtensionDependencyTree,
+  initialChoice,
+  noCandidate,
+  VisitingTree,
+} from './dependency-resolution';
 import { createExtensionID } from '../../global/constants/extension-id';
 import { ConfigFile, Extension } from '../../../config/ucp/common';
 import { profileLoadOrderEntries } from '../../../config/ucp/config-files/load-order';
@@ -23,12 +28,70 @@ const treeForState =
       state.tree.frameworkVersion,
     );
 
+/** Whether a package solves, and the IDs of the nodes its solve walked through when known. */
+type Solve = { solvable: boolean; walked?: Set<string> };
+
+type Read = [name: string, packages: string | undefined];
+
+/** What a solve reads of one name in a tree: its versions and their dependencies, in tree order. */
+function readName(tree: VisitingTree, name: string, without?: Set<string>) {
+  return tree
+    .named(name, without)
+    ?.packages.map(
+      (p) =>
+        `${p.version.raw}:${p.dependencies.map((d) => `${d.name} ${d.versionRange.raw}`).join(',')}`,
+    )
+    .join(' ');
+}
+
+/**
+ * Simple-solver results per package ID, each with what it read of every name
+ * in its tree; any tree that reads the same replays the same solve.
+ */
+const solves = new Map<string, { solve: Solve; read: Read[] }[]>();
+
+/**
+ * `ext` solved in `tree`, or an earlier solve of it that read the same.
+ * With `simpleOnly`, undefined when the simple solver fails.
+ */
+function solveIn(
+  ext: Extension,
+  tree: () => ExtensionDependencyTree,
+  readOf: (name: string) => string | undefined,
+  simpleOnly = false,
+): Solve | undefined {
+  const id = createExtensionID(ext);
+  const earlier = solves
+    .get(id)
+    ?.find((s) => s.read.every(([name, r]) => readOf(name) === r));
+  if (earlier) return earlier.solve;
+  const solved = tree();
+  const solvable =
+    solved.extensionDependenciesFor(ext, simpleOnly ? ['simple'] : undefined)
+      .status === 'OK';
+  const { walked } = solved.tree as VisitingTree;
+  if (!solvable || !walked) return simpleOnly ? undefined : { solvable };
+  const solve = { solvable, walked: new Set([...walked].map((n) => n.id)) };
+  const names = new Set(
+    [...walked].flatMap((n) => n.spec.dependencies.map((d) => d.name)),
+  );
+  const read: Read[] = [...names].map((name) => [name, readOf(name)]);
+  solves.set(id, [{ solve, read }, ...(solves.get(id) ?? [])].slice(0, 64));
+  return solve;
+}
+
 type ListFacts = {
   tree: ExtensionDependencyTree;
   /** Every edge has a candidate. */
   resolves: boolean;
-  /** Per package: whether it solves, and the nodes its solve walked through when known. */
-  solved: Map<string, { solvable: boolean; walked?: Set<Node> }>;
+  /** Every package has the node of its own ID. */
+  exact: boolean;
+  /** Per package ID: its solve in this list. */
+  solved: Map<string, Solve>;
+  /** Per name: what a solve reads of it in this list. */
+  reads: Map<string, string | undefined>;
+  /** Per name: the packages that depend on it. */
+  dependents: Map<string, Extension[]>;
 };
 
 const listFacts = new WeakMap<Extension[], Map<string, ListFacts>>();
@@ -44,23 +107,42 @@ function factsFor(packages: Extension[], state: ExtensionsState) {
   let facts = byVersions.get(versions);
   if (!facts) {
     const tree = treeForState(state)(packages);
+    const dependents = new Map<string, Extension[]>();
+    packages.forEach((ext) =>
+      Object.keys(ext.definition.dependencies).forEach((name) =>
+        dependents.set(name, [...(dependents.get(name) ?? []), ext]),
+      ),
+    );
     facts = {
       tree,
       resolves: tree.tryResolveAllDependencies().status === 'ok',
+      exact: packages.every((ext) => tree.nodeForExtension(ext)),
       solved: new Map(),
+      reads: new Map(),
+      dependents,
     };
     byVersions.set(versions, facts);
   }
   return facts;
 }
 
-function solvedIn(ext: Extension, facts: ListFacts) {
+function readIn(facts: ListFacts, name: string) {
+  if (!facts.reads.has(name))
+    facts.reads.set(name, readName(facts.tree.tree as VisitingTree, name));
+  return facts.reads.get(name);
+}
+
+function solvedIn(ext: Extension, facts: ListFacts, simpleOnly = false) {
   const id = createExtensionID(ext);
   let solved = facts.solved.get(id);
   if (solved === undefined) {
-    const solvable = facts.tree.extensionDependenciesFor(ext).status === 'OK';
-    solved = { solvable, walked: (facts.tree.tree as VisitingTree).walked };
-    facts.solved.set(id, solved);
+    solved = solveIn(
+      ext,
+      () => facts.tree,
+      (name) => readIn(facts, name),
+      simpleOnly,
+    );
+    if (solved) facts.solved.set(id, solved);
   }
   return solved;
 }
@@ -75,33 +157,59 @@ function complete<T>(steps: SolverSteps<T>) {
 }
 
 /**
- * Every edge of `packages` keeps a candidate once `removed` is gone. Exact when
- * the whole list resolves: only edges to a removed name can lose theirs.
+ * The edge errors `tryResolveAllDependencies` gives for `packages` without
+ * `removed`. With every package at its own node they are read from the tree of
+ * the whole list: only edges to a removed name can lose their candidate, so a
+ * list that resolves needs only those of the removed names' dependents.
  */
-function keepsCandidates(
+function edgeErrorsWithout(
   packages: Extension[],
   removed: Set<string>,
-  facts: ListFacts,
+  state: ExtensionsState,
 ) {
-  const node = (ext: Extension) =>
-    facts.tree.nodeForExtension(ext) as Node | undefined;
-  if (!facts.resolves || !packages.every(node)) return false;
-  const names = new Set(
-    packages
-      .filter((ext) => removed.has(createExtensionID(ext)))
-      .map((ext) => ext.name),
+  const facts = factsFor(packages, state);
+  if (!facts.exact) {
+    const solution = treeForState(state)(
+      packages.filter((ext) => !removed.has(createExtensionID(ext))),
+    ).tryResolveAllDependencies();
+    return solution.status !== 'ok' ? solution.messages : [];
+  }
+  const tree = facts.tree.tree as VisitingTree;
+  const gone = packages.filter((ext) => removed.has(createExtensionID(ext)));
+  const goneNodes = new Set(
+    gone.map((ext) => facts.tree.nodeForExtension(ext)),
   );
-  const kept = packages.filter((ext) => !removed.has(createExtensionID(ext)));
-  const left = kept
-    .filter((ext) => names.has(ext.name))
-    .map((ext) => node(ext)!.spec);
-  return kept.every((ext) =>
-    node(ext)!.edgesOut.every(
-      (e) =>
-        !names.has(e.spec.name) ||
-        e.spec.maxSatisfyingPackage(left) !== undefined,
-    ),
-  );
+  const goneIds = new Set([...goneNodes].map((n) => n.id));
+  const names = new Set(gone.map((ext) => ext.name));
+  const left = new Map<string, ReturnType<VisitingTree['named']>>();
+  const candidate = (e: Edge) => {
+    const target = tree.initialTargetFor(e);
+    // The highest match stays the highest match among fewer packages
+    if (!target || !goneNodes.has(target)) return target;
+    if (!left.has(e.spec.name))
+      left.set(e.spec.name, tree.named(e.spec.name, goneIds));
+    return initialChoice(e.spec, left.get(e.spec.name));
+  };
+  if (
+    facts.resolves &&
+    [...names].every((name) =>
+      (facts.dependents.get(name) ?? []).every(
+        (ext) =>
+          removed.has(createExtensionID(ext)) ||
+          facts.tree
+            .nodeForExtension(ext)
+            .edgesOut.every(
+              (e) => !names.has(e.spec.name) || candidate(e) !== undefined,
+            ),
+      ),
+    )
+  )
+    return [];
+  return tree.nodeObjects
+    .filter((n) => !goneNodes.has(n))
+    .flatMap((n) =>
+      n.edgesOut.filter((e) => candidate(e) === undefined).map(noCandidate),
+    );
 }
 
 /**
@@ -113,46 +221,57 @@ function* newlyUnsolvable(
   removed: Set<string>,
   state: ExtensionsState,
 ): SolverSteps<Extension[]> {
-  const affected = new Set(
-    packages
-      .filter((ext) => removed.has(createExtensionID(ext)))
-      .map((ext) => ext.name),
-  );
-  if (affected.size === 0) return [];
-  let size = 0;
-  while (affected.size !== size) {
-    size = affected.size;
-    packages
-      .filter(
-        (ext) =>
-          !affected.has(ext.name) &&
-          Object.keys(ext.definition.dependencies).some((name) =>
-            affected.has(name),
-          ),
-      )
-      .forEach((ext) => affected.add(ext.name));
-  }
+  const gone = packages.filter((ext) => removed.has(createExtensionID(ext)));
+  if (gone.length === 0) return [];
+  const before = factsFor(packages, state);
+  const names = new Set(gone.map((ext) => ext.name));
+  // Names whose packages depend on a removed name, directly or through others
+  const affected = new Set(names);
+  const queue = [...names];
+  while (queue.length)
+    before.dependents.get(queue.pop()!)?.forEach((ext) => {
+      if (!affected.has(ext.name)) {
+        affected.add(ext.name);
+        queue.push(ext.name);
+      }
+    });
   const remaining = packages.filter(
     (ext) => !removed.has(createExtensionID(ext)),
   );
   const candidates = remaining.filter((ext) => affected.has(ext.name));
   if (candidates.length === 0) return [];
-  const before = factsFor(packages, state);
-  const removedNodes = packages
-    .filter((ext) => removed.has(createExtensionID(ext)))
-    .map((ext) => before.tree.nodeForExtension(ext));
+  const removedIds = new Set(
+    gone.map((ext) => before.tree.nodeForExtension(ext)?.id),
+  );
+  // Only the removed names read differently without the removed packages
+  const readsAfter = new Map<string, string | undefined>();
+  const readAfter = (name: string) => {
+    if (!names.has(name)) return readIn(before, name);
+    if (!readsAfter.has(name))
+      readsAfter.set(
+        name,
+        readName(before.tree.tree as VisitingTree, name, removedIds),
+      );
+    return readsAfter.get(name);
+  };
   let after: ExtensionDependencyTree | undefined;
+  const afterTree = () => {
+    after ??= treeForState(state)(remaining);
+    return after;
+  };
   const broken: Extension[] = [];
   // eslint-disable-next-line no-restricted-syntax
   for (const ext of candidates) {
-    const { solvable, walked } = solvedIn(ext, before);
+    const { solvable, walked } = solvedIn(ext, before)!;
     // The same solve without packages it never walked through: unchanged.
     if (
       solvable &&
-      !(walked && removedNodes.every((node) => node && !walked.has(node)))
+      !(before.exact && walked && ![...walked].some((id) => removedIds.has(id)))
     ) {
-      after ??= treeForState(state)(remaining);
-      if (after.extensionDependenciesFor(ext).status !== 'OK') broken.push(ext);
+      const still = before.exact
+        ? solveIn(ext, afterTree, readAfter)!.solvable
+        : afterTree().extensionDependenciesFor(ext).status === 'OK';
+      if (!still) broken.push(ext);
     }
     yield;
   }
@@ -183,26 +302,18 @@ export function* uninstallErrorSteps(
   // Edges only target their own name: with no package depending on a removed name,
   // a list that resolves keeps every candidate and every solution.
   if (
-    lists.every(
-      (packages) =>
-        !packages.some((ext) =>
-          Object.keys(ext.definition.dependencies).some((name) =>
-            names.has(name),
-          ),
-        ) && factsFor(packages, state).resolves,
-    )
+    lists.every((packages) => {
+      const facts = factsFor(packages, state);
+      return (
+        [...names].every((name) => !facts.dependents.has(name)) &&
+        facts.resolves
+      );
+    })
   )
     return [];
-  const treeFor = treeForState(state);
-  const edgeErrors = lists.map((packages) => {
-    if (keepsCandidates(packages, selected, factsFor(packages, state)))
-      return [];
-    const solution = treeFor(
-      packages.filter((ext) => !selected.has(createExtensionID(ext))),
-    ).tryResolveAllDependencies();
-    return solution.status !== 'ok' ? solution.messages : [];
-  });
-  const edgeError = edgeErrors.find((messages) => messages.length);
+  const edgeError = lists
+    .map((packages) => edgeErrorsWithout(packages, selected, state))
+    .find((messages) => messages.length);
   if (edgeError) return edgeError;
   // Every edge still has a candidate; a full solve can still fail (incompatible ranges).
   const broken = new Set<string>();
@@ -214,6 +325,21 @@ export function* uninstallErrorSteps(
   return [...broken].map(
     (id) => `${id} would no longer resolve without ${[...selected].join(', ')}`,
   );
+}
+
+/**
+ * Solves every installed package once with the simple solver, for later checks
+ * on this and later install states. Packages it can't solve are left to them.
+ */
+export function* solveInstalledSteps(
+  state: ExtensionsState,
+): SolverSteps<void> {
+  const facts = factsFor(state.extensions, state);
+  // eslint-disable-next-line no-restricted-syntax
+  for (const ext of state.extensions) {
+    solvedIn(ext, facts, true);
+    yield;
+  }
 }
 
 export function uninstallErrors(state: ExtensionsState, ids: string[]) {

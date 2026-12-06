@@ -91,7 +91,7 @@ export function ContentElementView(props: ContentElementViewProps) {
     [data],
   );
   const isInUse = useAtomValue(isInUseAtom);
-  // Rows exist while the Store tab is hidden; eligibility is solved once it is shown.
+  // Rows exist while the Store tab is hidden; they read eligibility once it is shown.
   const storeShown = useAtomValue(CURRENT_DISPLAYED_TAB) === 'content-manager';
   const allRemovalErrors = useAtomValue(
     storeShown ? STORE_UNINSTALL_ERRORS_ATOM : NO_REMOVAL_ERRORS_ATOM,

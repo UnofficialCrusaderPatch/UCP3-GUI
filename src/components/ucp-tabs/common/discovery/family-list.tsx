@@ -9,7 +9,12 @@ import { useMessage } from '../../../general/message';
 
 const EXPANSION = atom<Record<string, boolean>>({});
 
-export type FamilyRow = { displayName: string; selected: boolean };
+export type FamilyRow = {
+  displayName: string;
+  selected: boolean;
+  /** Ids whose install progress the row shows, when not only its own. */
+  progress?: string[];
+};
 
 export function familyRowName(family: string, configuration: string) {
   return family === configuration ? family : `${family}: ${configuration}`;
@@ -26,6 +31,8 @@ export function FamilyList<T extends FamilyItem>(props: {
   configurationLabel?: (family: string, item: T) => string;
   selected?: T[];
   activation?: boolean;
+  /** Whether a module's row stands for the family named after it. */
+  heads?: (item: T) => boolean;
 }) {
   const {
     items,
@@ -38,6 +45,7 @@ export function FamilyList<T extends FamilyItem>(props: {
     selected,
     familyLabel,
     configurationLabel,
+    heads,
   } = props;
   const [expansion, setExpansion] = useAtom(EXPANSION);
   const localize = useMessage();
@@ -52,21 +60,47 @@ export function FamilyList<T extends FamilyItem>(props: {
         item.active === activation,
     ),
   );
+  const hasMembers = (group: { id: string; root: T }) =>
+    available.some(
+      (item) =>
+        item.name !== group.root.name &&
+        item.family?.some((family) => family.name === group.id),
+    );
+  const offered = (group: { id: string; root: T }) =>
+    group.root.family?.find((family) => family.name === group.id)?.default;
+  // The module's row shows the default member it activates with.
+  const head = new Map(
+    groups
+      .filter(
+        (group) =>
+          hasMembers(group) &&
+          group.members.some((item) => item.name === offered(group)),
+      )
+      .flatMap((group) => {
+        const module = items.find(
+          (item) => item.name === group.id && heads?.(item),
+        );
+        return module ? [[group.id, module] as const] : [];
+      }),
+  );
+  const headIds = new Set([...head.values()].map((item) => item.id));
   const positions = new Map(items.map((item, index) => [item.id, index]));
-  const position = (entry: { root: T; members: T[] }) =>
+  const position = (entry: { id: string; root: T; members: T[] }) =>
     Math.min(
-      ...[entry.root, ...entry.members].map(
-        (item) => positions.get(item.id) ?? Infinity,
+      ...[entry.root, ...entry.members, head.get(entry.id)].map(
+        (item) => (item && positions.get(item.id)) ?? Infinity,
       ),
     );
   const entries = [
     ...groups,
-    ...ungrouped.map((root) => ({
-      id: `flat:${root.id}`,
-      root,
-      members: [] as T[],
-      contextual: false,
-    })),
+    ...ungrouped
+      .filter((root) => !headIds.has(root.id))
+      .map((root) => ({
+        id: `flat:${root.id}`,
+        root,
+        members: [] as T[],
+        contextual: false,
+      })),
   ].sort((left, right) => position(left) - position(right));
   return (
     <>
@@ -77,38 +111,32 @@ export function FamilyList<T extends FamilyItem>(props: {
           return selected && group.root.active ? null : (
             <div key={key}>{render(group.root)}</div>
           );
-        if (
-          !available.some(
-            (item) =>
-              item.name !== group.root.name &&
-              item.family?.some((family) => family.name === group.id),
-          )
-        )
+        if (!hasMembers(group))
           return selected && group.root.active ? null : (
             <div key={key}>{render(group.root)}</div>
           );
         const choice = selected?.find((item) =>
           item.family?.some((family) => family.name === group.id),
         );
-        const offered = group.root.family?.find(
-          (family) => family.name === group.id,
-        )?.default;
         const shown =
           choice ??
-          group.members.find((item) => item.name === offered) ??
+          group.members.find((item) => item.name === offered(group)) ??
           group.root;
         const displayName = familyRowName(
           familyLabel?.(group.id, group.root) ?? label(group.root),
           configurationLabel?.(group.id, shown) ?? label(shown),
         );
         const choices = [group.root, ...group.members].filter(
-          (item) => item.id !== shown.id,
+          (item) => head.has(group.id) || item.id !== shown.id,
         );
+        // A module's header installs its family at once and shows its progress.
+        const header = head.get(group.id);
+        const progress = header && [header, ...choices].map(({ id }) => id);
         return (
           <div key={key} className="discovery-family">
             <div className="discovery-family-root">
               {render(
-                shown,
+                header ?? shown,
                 <button
                   type="button"
                   className="minimal-button discovery-family-toggle"
@@ -128,7 +156,7 @@ export function FamilyList<T extends FamilyItem>(props: {
                 >
                   {expanded ? '▾' : '▸'}
                 </button>,
-                { displayName, selected: choice !== undefined },
+                { displayName, selected: choice !== undefined, progress },
               )}
             </div>
             {expanded && (
@@ -139,6 +167,7 @@ export function FamilyList<T extends FamilyItem>(props: {
                       displayName:
                         configurationLabel?.(group.id, item) ?? label(item),
                       selected: false,
+                      progress: progress && [],
                     })}
                   </div>
                 ))}

@@ -6,6 +6,8 @@ import { Funnel, FunnelFill } from 'react-bootstrap-icons';
 import { LANGUAGE_ATOM } from '../../../../function/gui-settings/settings';
 import { DiscoveryFilter } from '../../../../function/content/discovery/search';
 import { useMessage } from '../../../general/message';
+import RadioGroup from '../../../general/radio-group';
+import Checkbox from '../../../general/checkbox';
 import './discovery.css';
 
 type FilterProps = {
@@ -44,21 +46,15 @@ export function DiscoverySearch({
           }
         />
       </label>
-      <label
+      <Checkbox
+        variant="caption"
         className="discovery-sword discovery-option"
         title={localize('discovery.wholeWords.help')}
-        htmlFor={`${id}-words`}
-      >
-        <input
-          type="checkbox"
-          checked={!!filter.wholeWords}
-          id={`${id}-words`}
-          onChange={(event) =>
-            onChange({ ...filter, wholeWords: event.target.checked })
-          }
-        />
-        <span>{localize('discovery.wholeWords')}</span>
-      </label>
+        id={`${id}-words`}
+        label={localize('discovery.wholeWords')}
+        checked={!!filter.wholeWords}
+        onChange={(wholeWords) => onChange({ ...filter, wholeWords })}
+      />
       {(pending > 0 || incomplete > 0) && (
         <span className="discovery-index-status" role="status">
           {localize(pending ? 'discovery.indexing' : 'discovery.incomplete')}
@@ -208,63 +204,54 @@ export function DiscoveryFilterButton({
                 setOpen(false);
             }}
           >
-            <div
+            <RadioGroup
+              variant="caption"
+              captionClass="discovery-sword"
               className="discovery-tag-mode"
-              role="radiogroup"
-              aria-label={localize('discovery.tagFilter')}
-            >
-              <span>{localize('discovery.tagFilter')}</span>
-              {(['any', 'all'] as const).map((match) => (
-                <label
-                  className="discovery-sword"
-                  key={match}
-                  title={localize(`discovery.${match}.help`)}
-                  htmlFor={`${id}-${match}`}
-                >
-                  <input
-                    type="radio"
-                    id={`${id}-${match}`}
-                    name={`${id}-mode`}
-                    value={match}
-                    checked={filter.match === match}
-                    onChange={() => onChange({ ...filter, match })}
-                  />
-                  <span>{localize(`discovery.${match}`)}</span>
-                </label>
-              ))}
-            </div>
+              name={`${id}-mode`}
+              idPrefix={id}
+              label={localize('discovery.tagFilter')}
+              legend={<span>{localize('discovery.tagFilter')}</span>}
+              value={filter.match}
+              options={(['any', 'all'] as const).map((match) => ({
+                value: match,
+                label: localize(`discovery.${match}`),
+                title: localize(`discovery.${match}.help`),
+              }))}
+              onSelect={(match) =>
+                onChange({
+                  ...filter,
+                  match: match as DiscoveryFilter['match'],
+                })
+              }
+            />
             <div className="discovery-filter-categories">
-              <label className="discovery-sword" htmlFor={`${id}-modules`}>
-                <input
-                  type="checkbox"
-                  checked={excludeModules}
-                  id={`${id}-modules`}
-                  onChange={(event) => onExcludeModules(event.target.checked)}
-                />
-                <span>{localize('discovery.excludeModules')}</span>
-              </label>
+              <Checkbox
+                variant="caption"
+                className="discovery-sword"
+                id={`${id}-modules`}
+                label={localize('discovery.excludeModules')}
+                checked={excludeModules}
+                onChange={onExcludeModules}
+              />
             </div>
             {selected.map((tag) => (
-              <label
+              <Checkbox
+                variant="caption"
                 className="discovery-sword"
                 key={tag.value}
-                htmlFor={`${id}-tag-${encodeURIComponent(tag.value)}`}
-              >
-                <input
-                  type="checkbox"
-                  checked={filter.tags.includes(tag.value)}
-                  id={`${id}-tag-${encodeURIComponent(tag.value)}`}
-                  onChange={(event) =>
-                    onChange({
-                      ...filter,
-                      tags: event.target.checked
-                        ? [...filter.tags, tag.value]
-                        : filter.tags.filter((value) => value !== tag.value),
-                    })
-                  }
-                />
-                <span>{tag.label}</span>
-              </label>
+                id={`${id}-tag-${encodeURIComponent(tag.value)}`}
+                label={tag.label}
+                checked={filter.tags.includes(tag.value)}
+                onChange={(checked) =>
+                  onChange({
+                    ...filter,
+                    tags: checked
+                      ? [...filter.tags, tag.value]
+                      : filter.tags.filter((value) => value !== tag.value),
+                  })
+                }
+              />
             ))}
             <button
               type="button"

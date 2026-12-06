@@ -4,7 +4,7 @@ import { Extension } from '../../../../config/ucp/common';
 import { OverlayContentProps } from '../../../overlay/overlay';
 import { EXTENSION_STATE_INTERFACE_ATOM } from '../../../../function/extensions/state/state';
 import { compareObjects } from '../../../../util/scripts/objectCompare';
-import Message from '../../../general/message';
+import Message, { useMessage } from '../../../general/message';
 
 /* eslint-disable react/jsx-props-no-spreading */
 const theme = {
@@ -18,6 +18,12 @@ const theme = {
   },
 } as Partial<Components>;
 
+const QUALIFIER_LABELS: Record<string, string> = {
+  required: 'config.qualifier.required',
+  suggested: 'config.qualifier.suggested',
+  unspecified: 'extensions.conflict.qualifier.unspecified',
+};
+
 export type OverrideViewerProps = {
   extension: Extension;
 };
@@ -29,6 +35,23 @@ export function OverrideViewer(
   const { extension } = args;
 
   const extensionsState = useAtomValue(EXTENSION_STATE_INTERFACE_ATOM);
+  const localize = useMessage();
+  const valueLine = (side: { qualifier: string; value: unknown }) =>
+    localize({
+      key: 'extensions.conflict.value',
+      args: {
+        qualifier:
+          side.qualifier in QUALIFIER_LABELS
+            ? localize(QUALIFIER_LABELS[side.qualifier])
+            : side.qualifier,
+        value:
+          side.value instanceof Object
+            ? localize('extensions.conflict.value.object')
+            : `(${side.value})`,
+      },
+    });
+  const statusLine = (status: string) =>
+    localize({ key: 'extensions.conflict.status', args: { status } });
   const overrides = extensionsState.configuration.overrides
     .get(extension.name)!
     .filter(
@@ -47,11 +70,11 @@ export function OverrideViewer(
         `
 ${override.overridden.url}:
 1. ${override.overriding.name}  
-   ${override.overriding.qualifier} value: ${override.overriding.value instanceof Object ? '<object>' : `(${override.overriding.value})`}  
-   status: **applied**
+   ${valueLine(override.overriding)}  
+   ${statusLine(`**${localize('extensions.conflict.status.applied')}**`)}
 2. ${override.overridden.name}  
-   ${override.overridden.qualifier} value: ${override.overridden.value instanceof Object ? '<object>' : `(${override.overridden.value})`}  
-   status: *overridden*`,
+   ${valueLine(override.overridden)}  
+   ${statusLine(`*${localize('extensions.conflict.status.overridden')}*`)}`,
       // <p key={override.overridden.url}>
       //    {override.overridden.url} as {override.overridden.qualifier}{' '}
       //   by {override.overridden.name}{' '}
@@ -68,7 +91,9 @@ ${override.overridden.url}:
 
   return (
     <div className="credits-container">
-      <h1 className="credits-title">Configuration Conflict Information</h1>
+      <h1 className="credits-title">
+        <Message message="extensions.conflict.title" />
+      </h1>
       <div
         className="parchment-box-dark credits-text-box"
         style={{

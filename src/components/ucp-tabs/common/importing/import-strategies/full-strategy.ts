@@ -85,7 +85,7 @@ export function fullStrategy(
         LOGGER.msg(
           `Missing extension? Could not import configuration. Missing extension: ${dependencyStatementStringSerialized}`,
         ).error();
-        setConfigStatus('missing dependencies');
+        setConfigStatus('config.status.missing.dependencies');
         // Abort the import
         return {
           status: 'error',
@@ -142,7 +142,7 @@ export function fullStrategy(
             LOGGER.msg(
               `Dependencies definition changed? Could not import configuration. Missing extension(s): ${msg2}`,
             ).error();
-            setConfigStatus('missing dependencies');
+            setConfigStatus('config.status.missing.dependencies');
             // Abort the import
             return {
               status: 'error',

@@ -1,6 +1,6 @@
 [package]
 name = "ucp_gui"
-version = "1.0.19"
+version = "1.0.20"
 description = "UCP3 GUI"
 authors = ["gynt", "TheRedDaemon"]
 license = ""

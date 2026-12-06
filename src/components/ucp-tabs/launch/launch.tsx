@@ -20,7 +20,6 @@ import { CONFIG_DIRTY_STATE_ATOM } from '../common/buttons/config-serialized-sta
 import GameDataPath from './launch-options/game-data-path';
 import * as GuiSettings from '../../../function/gui-settings/settings';
 import { saveBeforeLaunch } from '../common/save-config';
-import { removeOldVersions } from '../content-manager/buttons/callbacks/uninstall-content';
 import Message, { useMessage } from '../../general/message';
 import UCP2_STATE_ATOM from '../../../function/game-files/game-ucp2-check';
 import GAME_VERSION_ATOM from '../../../function/game-files/game-version-state';
@@ -112,11 +111,10 @@ export default function Launch() {
     return args;
   };
   const receiveEnvs = () => envVars;
-  // The game lists every installed extension on start, so removal finishes first.
   const beforeLaunch = async () => {
     if (!autoSave) return;
     try {
-      if ((await saveBeforeLaunch()) !== 'skipped') await removeOldVersions();
+      await saveBeforeLaunch();
     } catch (error: unknown) {
       LOGGER.msg(`Save before launch failed: ${error}`).error();
     }
@@ -178,7 +176,15 @@ export default function Launch() {
                 setDisplayAdvancedLaunchOptions(!displayAdvancedLaunchOptions)
               }
               className="ps-5"
-              label={<Message message="launch.options.view" />}
+              label={
+                <Message
+                  message={
+                    displayAdvancedLaunchOptions
+                      ? 'launch.options.hide'
+                      : 'launch.options.view'
+                  }
+                />
+              }
             />
             <Form.Switch
               label={<Message message="launch.options.autoSave" />}
@@ -225,6 +231,7 @@ export default function Launch() {
                   </h5>
                   <input
                     type="checkbox"
+                    aria-label={localize('launch.options.console.show')}
                     checked={consoleShow}
                     onChange={() => setConsoleShow(!consoleShow)}
                   />
@@ -247,6 +254,7 @@ export default function Launch() {
                   </h5>
                   <input
                     type="checkbox"
+                    aria-label={localize('launch.options.disable.security')}
                     checked={noSecurity}
                     onChange={() => setNoSecurity(!noSecurity)}
                   />

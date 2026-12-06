@@ -14,6 +14,7 @@ import { deactivateUCP } from '../../../function/ucp-files/deactivate-ucp';
 
 import { openFileDialog } from '../../../tauri/tauri-dialog';
 import Result from '../../../util/structs/result';
+import { MessageType } from '../../../localization/localization';
 import { showModalOkCancel } from '../../modals/modal-ok-cancel';
 import { showModalOk } from '../../modals/modal-ok';
 import { useCurrentGameFolder } from '../../../function/game-folder/utils';
@@ -157,7 +158,10 @@ export default function Overview() {
               );
           } catch (e: unknown) {
             await showModalOk({
-              message: String(e),
+              message: {
+                key: 'ucp.install.failed',
+                args: { error: String(e) },
+              },
               title: 'error.capitalized',
             });
           }
@@ -184,7 +188,7 @@ export default function Overview() {
           }
 
           try {
-            let result = Result.emptyOk();
+            let result = Result.emptyOk<MessageType>();
             if (
               ucpState === UCPFilesState.ACTIVE ||
               ucpState === UCPFilesState.BINK_UCP_MISSING ||
@@ -199,7 +203,6 @@ export default function Overview() {
             }
             result
               .err()
-              .map(String)
               .ifPresent((err) => createStatusToast(ToastType.ERROR, err));
           } catch (e: unknown) {
             await showModalOk({
@@ -285,10 +288,7 @@ export default function Overview() {
 
           const deactivateResult = await deactivateUCP();
           if (deactivateResult.isErr()) {
-            createStatusToast(
-              ToastType.ERROR,
-              String(deactivateResult.err().get()),
-            );
+            createStatusToast(ToastType.ERROR, deactivateResult.err().get());
             return;
           }
 

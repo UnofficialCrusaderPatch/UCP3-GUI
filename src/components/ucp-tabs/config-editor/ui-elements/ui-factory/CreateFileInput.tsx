@@ -25,7 +25,7 @@ import { useCurrentGameFolder } from '../../../../../function/game-folder/utils'
 
 import Logger from '../../../../../util/scripts/logging';
 import { showModalOkCancel } from '../../../../modals/modal-ok-cancel';
-import Message from '../../../../general/message';
+import Message, { useMessage } from '../../../../general/message';
 import { getStore } from '../../../../../hooks/jotai/base';
 import { parseEnabledLogic } from '../enabled-logic';
 import { formatToolTip } from '../tooltips';
@@ -39,6 +39,7 @@ import {
 } from '../../../../../function/configuration/derived-state';
 import { ACTIVE_EXTENSIONS_FULL_ATOM } from '../../../../../function/extensions/state/focus';
 import { createSpecifiedStyleIfSpecifiedAndTouched } from './specified/SpecifiedStyle';
+import useConfigurationWrite from './useConfigurationWrite';
 
 const LOGGER = new Logger('CreateFileInput.tsx');
 
@@ -63,15 +64,9 @@ function CreateFileInput(args: {
   disabled: boolean;
   className: string;
 }) {
-  const [configuration, setConfiguration] = useAtom(
-    CONFIGURATION_FULL_REDUCER_ATOM,
-  );
-  const setUserConfiguration = useSetAtom(CONFIGURATION_USER_REDUCER_ATOM);
+  const configuration = useAtomValue(CONFIGURATION_FULL_REDUCER_ATOM);
   const configurationWarnings = useAtomValue(
     CONFIGURATION_WARNINGS_REDUCER_ATOM,
-  );
-  const setConfigurationTouched = useSetAtom(
-    CONFIGURATION_TOUCHED_REDUCER_ATOM,
   );
   const configurationDefaults = useAtomValue(
     CONFIGURATION_DEFAULTS_REDUCER_ATOM,
@@ -83,6 +78,7 @@ function CreateFileInput(args: {
 
   const { spec, disabled, className } = args;
   const { url, text, tooltip, enabled, contents } = spec;
+  const write = useConfigurationWrite(url);
   const { filter, generalizeExtensionPaths } = contents as FileInputContents;
   let { [url]: value } = configuration;
   const { [url]: defaultValue } = configurationDefaults;
@@ -123,6 +119,7 @@ function CreateFileInput(args: {
   const setStatusBarMessage = useSetAtom(STATUS_BAR_MESSAGE_ATOM);
 
   const gameFolder = useCurrentGameFolder();
+  const localize = useMessage();
 
   const valueAtom = useMemo(() => atom<string>(`${value}`), [value]);
   const [theValue, setTheValue] = useAtom(valueAtom);
@@ -140,7 +137,7 @@ function CreateFileInput(args: {
       const extensions = filter.split(',').map((v) => v.trim());
       pathResult = await openFileDialog(`${gameFolder}`, [
         {
-          name: 'supported extensions',
+          name: localize('file.supported'),
           extensions,
         },
       ]);
@@ -179,8 +176,11 @@ function CreateFileInput(args: {
           if (isNotListed) {
             if (
               !(await showModalOkCancel({
-                title: 'WARNING: Extension not active',
-                message: `The extension "${extensionName}" is not among the active extensions. Make sure to active it. Otherwise, running the game might fail.`,
+                title: 'config.file.inactive.extension.title',
+                message: {
+                  key: 'config.file.inactive.extension.message',
+                  args: { extension: extensionName },
+                },
               }))
             ) {
               return;
@@ -193,18 +193,7 @@ function CreateFileInput(args: {
     LOGGER.msg(finalPath).debug();
 
     setTheValue(finalPath);
-    setUserConfiguration({
-      type: 'set-multiple',
-      value: Object.fromEntries([[url, finalPath]]),
-    });
-    setConfiguration({
-      type: 'set-multiple',
-      value: Object.fromEntries([[url, finalPath]]),
-    });
-    setConfigurationTouched({
-      type: 'set-multiple',
-      value: Object.fromEntries([[url, true]]),
-    });
+    write(finalPath);
   };
 
   const [showPopover, setShowPopover] = useState(false);

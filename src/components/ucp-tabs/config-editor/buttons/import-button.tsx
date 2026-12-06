@@ -36,6 +36,14 @@ function ImportButton(props: React.ButtonHTMLAttributes<HTMLButtonElement>) {
                 title: 'error.capitalized',
                 message: `${report.message}`,
               });
+            } else if (report.reason === 'file') {
+              await showModalOk({
+                title: 'error.capitalized',
+                message: {
+                  key: 'config.load.fail.message',
+                  args: { err: report.message },
+                },
+              });
             } else {
               await showModalOk({
                 title: 'error.capitalized',

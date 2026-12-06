@@ -1,30 +1,71 @@
 import { useId, useState } from 'react';
-import { useAtom } from 'jotai';
+import { useAtom, useAtomValue } from 'jotai';
 import { Extension } from '../../../../../config/ucp/common';
 import { createExtensionID } from '../../../../../function/global/constants/extension-id';
 import {
   KEPT_VERSIONS_ATOM,
+  REMOVE_OLD_VERSIONS_ATOM,
   REMOVE_OLD_VERSIONS_WARN_ATOM,
 } from '../../../../../function/gui-settings/settings';
 import { getStore } from '../../../../../hooks/jotai/base';
 import { useMessage } from '../../../../general/message';
+import Checkbox from '../../../../general/checkbox';
 import { showModalOkCancel } from '../../../../modals/modal-ok-cancel';
+import { STATUS_BAR_MESSAGE_ATOM } from '../../../../footer/footer';
 import '../../../common/discovery/discovery.css';
+import '../../../extension-manager/extension-elements/extension-element/extension-element.css';
 
-function DontWarnAgain() {
-  const [warn, setWarn] = useAtom(REMOVE_OLD_VERSIONS_WARN_ATOM);
+function SettingBox({
+  label,
+  checked,
+  onChange,
+}: {
+  label: string;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+}) {
   const localize = useMessage();
   const id = useId();
   return (
-    <label className="discovery-sword discovery-option" htmlFor={id}>
-      <input
-        id={id}
-        type="checkbox"
-        checked={!warn}
-        onChange={(event) => setWarn(!event.target.checked)}
+    <Checkbox
+      variant="caption"
+      className="discovery-sword discovery-option text-wrap flex-shrink-1"
+      id={id}
+      label={localize(label)}
+      checked={checked}
+      onChange={onChange}
+    />
+  );
+}
+
+function RemovalSettings() {
+  const [remove, setRemove] = useAtom(REMOVE_OLD_VERSIONS_ATOM);
+  const [warn, setWarn] = useAtom(REMOVE_OLD_VERSIONS_WARN_ATOM);
+  return (
+    <div className="d-flex flex-wrap column-gap-4">
+      <SettingBox
+        label="store.toolbar.removeOldVersions"
+        checked={remove}
+        onChange={setRemove}
       />
-      <span>{localize('store.removeOldVersions.dontWarn')}</span>
-    </label>
+      <SettingBox
+        label="store.removeOldVersions.dontWarn"
+        checked={!warn}
+        onChange={(dontWarn) => setWarn(!dontWarn)}
+      />
+    </div>
+  );
+}
+
+function RemovalMessage({ savesProfile }: { savesProfile: boolean }) {
+  const localize = useMessage();
+  if (!useAtomValue(REMOVE_OLD_VERSIONS_ATOM))
+    return <p>{localize('store.removeOldVersions.off')}</p>;
+  return (
+    <p>
+      {localize('store.removeOldVersions.message')}
+      {savesProfile && ` ${localize('store.removeOldVersions.saves')}`}
+    </p>
   );
 }
 
@@ -36,58 +77,70 @@ function KeepBox({
   keep: Set<string>;
 }) {
   const [checked, setChecked] = useState(false);
-  const localize = useMessage();
-  const id = useId();
   return (
-    <label className="discovery-sword discovery-option" htmlFor={id}>
-      <input
-        id={id}
-        type="checkbox"
-        checked={checked}
-        onChange={(event) => {
-          setChecked(event.target.checked);
-          if (event.target.checked) keep.add(extensionId);
-          else keep.delete(extensionId);
-        }}
-      />
-      <span>{localize('store.removeOldVersions.keep')}</span>
-    </label>
+    <SettingBox
+      label="store.removeOldVersions.keep"
+      checked={checked}
+      onChange={(value) => {
+        setChecked(value);
+        if (value) keep.add(extensionId);
+        else keep.delete(extensionId);
+      }}
+    />
   );
 }
 
 /**
- * Resolves to the versions to remove, or undefined on Cancel.
- * On OK, ticked versions are saved as kept and left out.
+ * Resolves to the versions to remove, or undefined on Cancel or when removal was
+ * turned off. On OK, ticked versions are saved as kept and left out.
  */
-// eslint-disable-next-line import/prefer-default-export
-export async function confirmOldVersionRemoval(extensions: Extension[]) {
+export async function confirmOldVersionRemoval(
+  extensions: Extension[],
+  savesProfile: boolean,
+) {
   const keep = new Set<string>();
   const confirmed = await showModalOkCancel({
+    textured: true,
     title: 'store.removeOldVersions.title',
-    message: (localize) => (
+    message: () => (
       <>
-        <p>{localize('store.removeOldVersions.message')}</p>
-        <ul style={{ maxHeight: '40vh', overflowY: 'auto' }}>
+        <RemovalMessage savesProfile={savesProfile} />
+        <ul
+          className="parchment-box list-unstyled mb-3"
+          style={{ maxHeight: '40vh' }}
+        >
           {extensions.map((ext) => (
             <li
               key={createExtensionID(ext)}
-              className="d-flex align-items-center justify-content-between gap-3"
+              className="extension-element align-items-center gap-3"
             >
-              <span>
-                {ext.definition['display-name'] || ext.name} ({ext.version})
+              <span className="extension-name-box">
+                {ext.definition['display-name'] || ext.name}
               </span>
+              <span>{ext.version}</span>
               <KeepBox extensionId={createExtensionID(ext)} keep={keep} />
             </li>
           ))}
         </ul>
-        <DontWarnAgain />
+        <RemovalSettings />
       </>
     ),
   });
-  if (!confirmed) return undefined;
-  if (keep.size > 0) {
-    const store = getStore();
+  const store = getStore();
+  if (!confirmed || !store.get(REMOVE_OLD_VERSIONS_ATOM)) return undefined;
+  if (keep.size > 0)
     store.set(KEPT_VERSIONS_ATOM, [...store.get(KEPT_VERSIONS_ATOM), ...keep]);
-  }
   return extensions.filter((ext) => !keep.has(createExtensionID(ext)));
+}
+
+/** Shows how many of `total` old versions are removed, in the status bar. */
+export function showRemovalProgress(total: number, done = 0) {
+  getStore().set(STATUS_BAR_MESSAGE_ATOM, {
+    key: 'store.removeOldVersions.progress',
+    args: { done: String(done), total: String(total) },
+  });
+}
+
+export function hideRemovalProgress() {
+  getStore().set(STATUS_BAR_MESSAGE_ATOM, undefined);
 }

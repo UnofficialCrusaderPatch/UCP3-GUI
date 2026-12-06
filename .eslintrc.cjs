@@ -55,6 +55,15 @@ module.exports = {
     'no-console': 'error',
     '@typescript-eslint/no-explicit-any': 'warn',
     'react/no-unstable-nested-components': 'error',
+    'import/no-unresolved': [
+      'error',
+      // Storybook packages expose their entry points only through package exports.
+      {
+        commonjs: true,
+        caseSensitive: true,
+        ignore: ['^storybook/', '^@storybook/'],
+      },
+    ],
   },
   plugins: ['prettier'],
 };

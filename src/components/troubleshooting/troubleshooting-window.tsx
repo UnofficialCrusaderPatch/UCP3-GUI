@@ -23,11 +23,7 @@ export const TROUBLESHOOTING_MD_ATOM = atom((get) => {
   const { isSuccess, data } = get(TROUBLESHOOTING_MD_CONTENT_ATOM);
 
   if (!isSuccess) {
-    return (
-      <SaferMarkdown>
-        Cannot display Troubleshooting document at this time
-      </SaferMarkdown>
-    );
+    return <Message message="troubleshooting.document.unavailable" />;
   }
 
   return <SaferMarkdown>{data}</SaferMarkdown>;

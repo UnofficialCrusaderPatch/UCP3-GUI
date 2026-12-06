@@ -9,15 +9,17 @@ export default async function reportAndConfirmBuildResult(
 ) {
   if (res.configuration.statusCode !== 0) {
     if (res.configuration.statusCode === 2) {
-      const msg = `Invalid extension configuration. New configuration has ${
-        res.configuration.errors.length
-      } errors. Try to proceed anyway?\n\n${res.configuration.errors.join(
-        '\n\n',
-      )}`;
-      LOGGER.msg(msg).error();
+      const count = res.configuration.errors.length;
+      const errors = res.configuration.errors.join('\n\n');
+      LOGGER.msg(
+        `Invalid extension configuration. New configuration has ${count} errors.\n\n${errors}`,
+      ).error();
       const confirmed1 = await showModalOkCancel({
         title: 'error.capitalized',
-        message: msg,
+        message: {
+          key: 'extensions.configuration.invalid.confirm',
+          args: { count, errors },
+        },
       });
       if (!confirmed1) return false;
     }

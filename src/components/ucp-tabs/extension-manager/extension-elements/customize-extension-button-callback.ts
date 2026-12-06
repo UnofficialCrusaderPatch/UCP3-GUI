@@ -147,8 +147,11 @@ export async function customizeExtensionButtonCallback(ext: Extension) {
     });
   } catch (err: any) {
     await showModalOk({
-      title: 'error',
-      message: `Cannot customize ${ext.name} because:\n${err.toString()}`,
+      title: 'error.capitalized',
+      message: {
+        key: 'extensions.extension.customisations.open.failed',
+        args: { name: ext.name, error: err.toString() },
+      },
     });
   }
 }

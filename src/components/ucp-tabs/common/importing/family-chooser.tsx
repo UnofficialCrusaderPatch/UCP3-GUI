@@ -1,10 +1,10 @@
 import { useId, useState } from 'react';
 import { ProfileFamilyConflict } from '../../../../function/extensions/dependency-management/families';
-import { createExtensionID } from '../../../../function/global/constants/extension-id';
 import Message from '../../../general/message';
+import RadioGroup from '../../../general/radio-group';
 import { showModalOkCancel } from '../../../modals/modal-ok-cancel';
 
-function FamilyChooser({
+export function FamilyChooser({
   conflicts,
   onChange,
 }: {
@@ -16,43 +16,37 @@ function FamilyChooser({
   return (
     <div>
       {conflicts.map(({ family, members }) => (
-        <fieldset key={family} className="mb-2">
-          <legend className="fs-6">
-            <Message
-              message={{ key: 'config.load.family.legend', args: { family } }}
-            />
-          </legend>
-          {members.map((member) => {
-            const inputId = `${id}-${family}-${member.name}`;
-            return (
-              <label
-                key={createExtensionID(member)}
-                htmlFor={inputId}
-                className="d-block"
-              >
-                <input
-                  id={inputId}
-                  type="radio"
-                  name={`${id}-${family}`}
-                  checked={chosen[family] === member.name}
-                  onChange={() => {
-                    setChosen({ ...chosen, [family]: member.name });
-                    onChange(family, member.name);
-                  }}
-                />{' '}
-                {member.definition['display-name'] || member.name} (
-                {member.version})
-              </label>
-            );
-          })}
-        </fieldset>
+        <RadioGroup
+          key={family}
+          as="fieldset"
+          variant="caption"
+          captionClass="d-block"
+          className="mb-2"
+          name={`${id}-${family}`}
+          idPrefix={`${id}-${family}`}
+          legend={
+            <legend className="fs-6">
+              <Message
+                message={{ key: 'config.load.family.legend', args: { family } }}
+              />
+            </legend>
+          }
+          value={chosen[family]}
+          options={members.map((member) => ({
+            value: member.name,
+            label: ` ${member.definition['display-name'] || member.name} (${member.version})`,
+          }))}
+          onSelect={(member) => {
+            setChosen({ ...chosen, [family]: member });
+            onChange(family, member);
+          }}
+        />
       ))}
     </div>
   );
 }
 
 /** Asks the player to keep one member per family; returns the names to leave out, or undefined on Cancel. */
-// eslint-disable-next-line import/prefer-default-export
 export async function chooseProfileFamilyMembers(
   conflicts: ProfileFamilyConflict[],
 ) {

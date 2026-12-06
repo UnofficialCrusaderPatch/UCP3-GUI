@@ -1,7 +1,7 @@
 import 'components/ucp-tabs/config-editor/ui-elements/ui-factory/specified/specified.css';
 
 import { Form } from 'react-bootstrap';
-import { useAtom, useAtomValue, useSetAtom } from 'jotai';
+import { useAtomValue, useSetAtom } from 'jotai';
 import { useState, useRef, useContext } from 'react';
 import ConfigTableCellContext from './ConfigTableCellContext';
 import {
@@ -28,6 +28,7 @@ import {
 } from '../../../../../function/configuration/derived-state';
 import Logger from '../../../../../util/scripts/logging';
 import { createSpecifiedStyleIfSpecifiedAndTouched } from './specified/SpecifiedStyle';
+import useConfigurationWrite from './useConfigurationWrite';
 
 const LOGGER = new Logger('CreateNumberInput.tsx');
 
@@ -36,15 +37,9 @@ function CreateNumberInput(args: {
   disabled: boolean;
   className: string;
 }) {
-  const [configuration, setConfiguration] = useAtom(
-    CONFIGURATION_FULL_REDUCER_ATOM,
-  );
-  const setUserConfiguration = useSetAtom(CONFIGURATION_USER_REDUCER_ATOM);
+  const configuration = useAtomValue(CONFIGURATION_FULL_REDUCER_ATOM);
   const configurationWarnings = useAtomValue(
     CONFIGURATION_WARNINGS_REDUCER_ATOM,
-  );
-  const setConfigurationTouched = useSetAtom(
-    CONFIGURATION_TOUCHED_REDUCER_ATOM,
   );
   const configurationDefaults = useAtomValue(
     CONFIGURATION_DEFAULTS_REDUCER_ATOM,
@@ -57,6 +52,7 @@ function CreateNumberInput(args: {
   const { spec, disabled, className } = args;
   const tableCell = useContext(ConfigTableCellContext);
   const { url, text, tooltip, enabled, contents } = spec;
+  const write = useConfigurationWrite(url);
   const { min, max, step } = contents as NumberContents;
   let { [url]: value } = configuration;
   const { [url]: defaultValue } = configurationDefaults;
@@ -161,22 +157,7 @@ function CreateNumberInput(args: {
           // End of tooltip stuff
           value={value === undefined ? 0 : (value as number)}
           onChange={(event) => {
-            setUserConfiguration({
-              type: 'set-multiple',
-              value: Object.fromEntries([
-                [url, parseInt(event.target.value, 10)],
-              ]),
-            });
-            setConfiguration({
-              type: 'set-multiple',
-              value: Object.fromEntries([
-                [url, parseInt(event.target.value, 10)],
-              ]),
-            });
-            setConfigurationTouched({
-              type: 'set-multiple',
-              value: Object.fromEntries([[url, true]]),
-            });
+            write(parseInt(event.target.value, 10));
           }}
           disabled={isDisabled}
         />

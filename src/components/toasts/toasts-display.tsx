@@ -8,7 +8,7 @@ import {
   MessageType,
   MessageResolverAtom,
 } from '../../localization/localization';
-import Message from '../general/message';
+import Message, { useMessage } from '../general/message';
 
 export const enum ToastType {
   CUSTOM,
@@ -94,6 +94,7 @@ function TheToast(props: { id: string; state: ToastState }) {
     alternativeMessageSource,
     onClick,
   } = state;
+  const localize = useMessage();
   return (
     <Toast
       onClose={() => deleteToast(id)}
@@ -103,7 +104,7 @@ function TheToast(props: { id: string; state: ToastState }) {
       // the toasts are created and destroyed instantly, so no animation anyway without bigger workaround
       animation={false}
     >
-      <Toast.Header>
+      <Toast.Header closeLabel={localize('close')}>
         <strong className="me-auto">
           <Message
             message={title}

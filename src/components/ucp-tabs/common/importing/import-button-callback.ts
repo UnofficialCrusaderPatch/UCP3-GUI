@@ -195,9 +195,11 @@ export function importUcpConfig(
 
   if (solution.status !== 'OK') {
     showModalOk({
-      title: 'Unknown error',
-      message:
-        'An uncaught error occurred while importing your config from disk. Error code: invalid tree',
+      title: 'config.load.fail.title',
+      message: {
+        key: 'config.load.unknown.message',
+        args: { code: 'invalid tree' },
+      },
     });
   }
 
@@ -271,14 +273,15 @@ export async function importUcpConfigFile(
   // ConsoleLogger.debug(`Parsing result: `, parsingResult);
 
   if (parsingResult.status !== 'OK') {
-    setConfigStatus(
-      (localize) =>
-        `${parsingResult.status}: ${localize(parsingResult.message)}`,
-    );
+    const message =
+      parsingResult.message === 'config.not.valid'
+        ? (await getStore().get(GUI_LOCALIZATION_ATOM))('config.not.valid')
+        : parsingResult.message;
+    setConfigStatus(() => message);
     return {
       status: 'fail',
       reason: 'file',
-      message: `${parsingResult.status}: ${parsingResult.message}`,
+      message,
     } as ImportButtonCallbackResult;
   }
 

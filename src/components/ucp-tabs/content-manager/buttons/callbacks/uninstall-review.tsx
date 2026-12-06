@@ -2,6 +2,7 @@ import { useId, useState } from 'react';
 import { UninstallPlan } from '../../../../../function/extensions/dependency-management/uninstall';
 import { createExtensionID } from '../../../../../function/global/constants/extension-id';
 import Message from '../../../../general/message';
+import Checkbox from '../../../../general/checkbox';
 import { showModalOkCancel } from '../../../../modals/modal-ok-cancel';
 
 function UninstallReview({
@@ -46,20 +47,17 @@ function UninstallReview({
       )}
       {!!cleanup.unused.length && !cleanup.errors.length && (
         <>
-          <label className="discovery-sword" htmlFor={id}>
-            <input
-              id={id}
-              type="checkbox"
-              checked={clean}
-              onChange={(event) => {
-                setClean(event.target.checked);
-                onChange(event.target.checked);
-              }}
-            />
-            <span>
-              <Message message="content.uninstallation.cleanup" />
-            </span>
-          </label>
+          <Checkbox
+            variant="caption"
+            className="discovery-sword"
+            id={id}
+            label={<Message message="content.uninstallation.cleanup" />}
+            checked={clean}
+            onChange={(checked) => {
+              setClean(checked);
+              onChange(checked);
+            }}
+          />
           {clean && <ul>{list(cleanup.unused)}</ul>}
           <p>
             <Message message="content.uninstallation.cleanup.help" />

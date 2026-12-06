@@ -3,7 +3,7 @@ import { ContentElement } from '../../../../../function/content/types/content-el
 import {
   planUninstall,
   profileUsedExtensionIDs,
-  stateWithoutExtension,
+  stateWithoutExtensions,
   uninstallErrors,
 } from '../../../../../function/extensions/dependency-management/uninstall';
 import { EXTENSION_STATE_INTERFACE_ATOM } from '../../../../../function/extensions/state/state';
@@ -271,7 +271,7 @@ export async function uninstallContentButtonCallback(
         break;
       }
       const [ce] = pending.splice(index, 1);
-      const next = stateWithoutExtension(expected, createExtensionID(ce));
+      const next = stateWithoutExtensions(expected, [createExtensionID(ce)]);
       store.set(EXTENSIONS_STATE_IS_DISK_DIRTY_ATOM, true);
       // eslint-disable-next-line no-await-in-loop
       const [result] = await uninstallContents([ce]);

@@ -14,7 +14,7 @@ import {
   contentInstallationStatusAtoms,
   filteredContentElementsAtom,
   isContentInUseAtom,
-  contentUninstallErrorsAtoms,
+  STORE_UNINSTALL_ERRORS_ATOM,
   LAST_CLICKED_CONTENT_ATOM,
 } from '../state/atoms';
 import { CURRENT_DISPLAYED_TAB } from '../../tabs-state';
@@ -24,18 +24,27 @@ import { getStore } from '../../../../hooks/jotai/base';
 import { createExtensionID } from '../../../../function/global/constants/extension-id';
 import Message, { useMessage } from '../../../general/message';
 import { SimpleMessageType } from '../../../../localization/localization';
+import { ContentInstallationStatus } from '../state/downloads/download-progress';
 
 const shiftSelectionStartAtom = atom<string>('');
-const NO_REMOVAL_ERRORS_ATOM = atom<string[]>([]);
+const NO_REMOVAL_ERRORS: string[] = [];
+const NO_REMOVAL_ERRORS_ATOM = atom({ state: 'loading' } as const);
 
 export type ContentElementViewProps = {
   data: ContentElement;
   familyToggle?: ReactNode;
   displayName?: string;
+  /** Ids whose install progress the row shows; its own by default. */
+  progressIds?: string[];
 };
 // eslint-disable-next-line import/prefer-default-export
 export function ContentElementView(props: ContentElementViewProps) {
-  const { data, familyToggle, displayName: displayNameOverride } = props;
+  const {
+    data,
+    familyToggle,
+    displayName: displayNameOverride,
+    progressIds,
+  } = props;
   const { definition, installed, online } = data;
   const { name, version } = definition;
   const displayName = displayNameOverride ?? definition['display-name'];
@@ -53,13 +62,32 @@ export function ContentElementView(props: ContentElementViewProps) {
     ? { background: 'rgba(255, 255, 0, 0.42)' }
     : {};
 
+  const progressKey = (progressIds ?? [id]).join(' ');
+  const installationStatusAtom = useMemo(
+    () =>
+      atom(
+        (get): ContentInstallationStatus =>
+          progressKey
+            .split(' ')
+            .filter(Boolean)
+            .map((progressId) =>
+              get(contentInstallationStatusAtoms(progressId)),
+            )
+            .find((status) => status.action !== 'idle') ?? {
+            action: 'idle',
+            name: id,
+          },
+      ),
+    [id, progressKey],
+  );
+
   const isOnline = online;
   const isInstalled = installed;
 
   const progressElementAtom = useMemo(
     () =>
       atom((get) => {
-        const installationStatus = get(contentInstallationStatusAtoms(id));
+        const installationStatus = get(installationStatusAtom);
         const progressElement =
           installationStatus.action === 'download' ||
           installationStatus.action === 'install' ||
@@ -74,7 +102,7 @@ export function ContentElementView(props: ContentElementViewProps) {
 
         return progressElement;
       }),
-    [id],
+    [installationStatusAtom],
   );
 
   const progressElement = useAtomValue(progressElementAtom);
@@ -90,11 +118,14 @@ export function ContentElementView(props: ContentElementViewProps) {
     [data],
   );
   const isInUse = useAtomValue(isInUseAtom);
-  // Rows exist while the Store tab is hidden; eligibility is solved once it is shown.
+  // Rows exist while the Store tab is hidden; they read eligibility once it is shown.
   const storeShown = useAtomValue(CURRENT_DISPLAYED_TAB) === 'content-manager';
-  const removalErrors = useAtomValue(
-    storeShown ? contentUninstallErrorsAtoms(id) : NO_REMOVAL_ERRORS_ATOM,
+  const allRemovalErrors = useAtomValue(
+    storeShown ? STORE_UNINSTALL_ERRORS_ATOM : NO_REMOVAL_ERRORS_ATOM,
   );
+  const removalErrors =
+    (allRemovalErrors.state === 'hasData' && allRemovalErrors.data.get(id)) ||
+    NO_REMOVAL_ERRORS;
   const localize = useMessage();
   let removalMessage: SimpleMessageType | undefined = isInUse
     ? { key: 'store.element.activated.uninstall', args: { name } }
@@ -106,7 +137,7 @@ export function ContentElementView(props: ContentElementViewProps) {
   const statusElementAtom = useMemo(
     () =>
       atom((get) => {
-        const installationStatus = get(contentInstallationStatusAtoms(id));
+        const installationStatus = get(installationStatusAtom);
         let statusElement;
         if (installationStatus.action === 'complete') {
           statusElement = (
@@ -219,7 +250,13 @@ export function ContentElementView(props: ContentElementViewProps) {
         }
         return statusElement;
       }),
-    [id, isInstalled, isOnline, isInUse, setStatusBarMessage],
+    [
+      installationStatusAtom,
+      isInstalled,
+      isOnline,
+      isInUse,
+      setStatusBarMessage,
+    ],
   );
 
   const statusElement = useAtomValue(statusElementAtom);
@@ -227,7 +264,7 @@ export function ContentElementView(props: ContentElementViewProps) {
   const progressBarColorAtom = useMemo(
     () =>
       atom((get) => {
-        const installationStatus = get(contentInstallationStatusAtoms(id));
+        const installationStatus = get(installationStatusAtom);
         let progressBarColor;
         if (installationStatus.action === 'download') {
           progressBarColor = 'rgba(0, 200, 0, 0.62)';
@@ -242,14 +279,14 @@ export function ContentElementView(props: ContentElementViewProps) {
         }
         return progressBarColor;
       }),
-    [id],
+    [installationStatusAtom],
   );
   const progressBarColor = useAtomValue(progressBarColorAtom);
 
   const progressValueAtom = useMemo(
     () =>
       atom((get) => {
-        const installationStatus = get(contentInstallationStatusAtoms(id));
+        const installationStatus = get(installationStatusAtom);
         let progressValue;
         if (
           installationStatus.action === 'install' ||
@@ -264,14 +301,14 @@ export function ContentElementView(props: ContentElementViewProps) {
         }
         return progressValue;
       }),
-    [id],
+    [installationStatusAtom],
   );
   const progressValue = useAtomValue(progressValueAtom);
 
   const progressOverlayElementAtom = useMemo(
     () =>
       atom((get) => {
-        const installationStatus = get(contentInstallationStatusAtoms(id));
+        const installationStatus = get(installationStatusAtom);
         return installationStatus.action !== 'idle' ? (
           <div
             style={{
@@ -287,7 +324,7 @@ export function ContentElementView(props: ContentElementViewProps) {
           />
         ) : undefined;
       }),
-    [id, progressBarColor, progressValue],
+    [installationStatusAtom, progressBarColor, progressValue],
   );
 
   const progressOverlayElement = useAtomValue(progressOverlayElementAtom);

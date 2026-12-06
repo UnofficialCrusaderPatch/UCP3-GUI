@@ -14,6 +14,7 @@ import { createExtensionID } from '../../../function/global/constants/extension-
 import {
   assertFamilyChoices,
   FamilyConflictError,
+  moduleFamilyDefault,
   outsideDependentsOfSiblings,
 } from '../../../function/extensions/dependency-management/families';
 import { normalizeFamilies } from '../../../function/content/discovery/metadata';
@@ -399,6 +400,25 @@ function selectExtensionFamilyMember(state: ExtensionsState, ext: Extension) {
   return candidate;
 }
 
+/**
+ * Selects `ext`. A module whose family is installed comes with the family's
+ * default member; the module stays selected, so removing the member keeps it.
+ * If the member cannot be added, the module is selected alone.
+ */
+function activateExtension(state: ExtensionsState, ext: Extension) {
+  const withExt = selectExtensionFamilyMember(state, ext);
+  const family = moduleFamilyDefault(ext, state.extensions);
+  if (!family) return withExt;
+  try {
+    return selectExtensionFamilyMember(withExt, family.member);
+  } catch (err) {
+    LOGGER.msg(
+      `${createExtensionID(family.member)} not activated with ${createExtensionID(ext)}: ${err}`,
+    ).warn();
+    return withExt;
+  }
+}
+
 function removeExtensionFromExplicitlyActivatedExtensions(
   extensionsState: ExtensionsState,
   ext: Extension,
@@ -587,6 +607,7 @@ function upgradeAllExtensions(
 }
 
 export {
+  activateExtension,
   addExtensionToExplicityActivatedExtensions,
   selectExtensionFamilyMember,
   removeExtensionFromExplicitlyActivatedExtensions,

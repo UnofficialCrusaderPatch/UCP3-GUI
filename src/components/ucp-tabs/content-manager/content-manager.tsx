@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useAtom, useAtomValue } from 'jotai';
 import { ExclamationCircleFill } from 'react-bootstrap-icons';
 import { ContentManagerToolbar } from './content-manager-toolbar';
@@ -35,6 +35,7 @@ import { useDiscovery } from '../common/discovery/use-discovery';
 import { ContentElement } from '../../../function/content/types/content-element';
 import githubRepositoryUrl from '../../../function/content/store/repository';
 import { getStore } from '../../../hooks/jotai/base';
+import { moduleFamilyDefault } from '../../../function/extensions/dependency-management/families';
 
 const LOGGER = new Logger('content-manager.tsx');
 
@@ -62,6 +63,15 @@ export function ContentManager() {
   const language = useAtomValue(LANGUAGE_ATOM);
   const filteredElements = useAtomValue(filteredContentElementsAtom);
   const discovery = useDiscovery(allElements, contentFilters);
+  const familyModules = useMemo(
+    () =>
+      new Set(
+        allElements
+          .filter((element) => moduleFamilyDefault(element, allElements))
+          .map(createExtensionID),
+      ),
+    [allElements],
+  );
   const item = (content: ContentElement) => ({
     id: createExtensionID(content),
     name: content.definition.name,
@@ -124,6 +134,7 @@ export function ContentManager() {
         .filter((element) => shownTypes.includes(element.definition.type))
         .map(item)}
       scope="store"
+      heads={({ id }) => familyModules.has(id)}
       searching={Boolean(
         contentFilters.search.trim() || contentFilters.tags.length,
       )}

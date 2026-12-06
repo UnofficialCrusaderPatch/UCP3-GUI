@@ -1,3 +1,4 @@
+import { Range, rcompare, satisfies, valid } from 'semver';
 import { ConfigFile, Extension, LoadOrder } from '../../../config/ucp/common';
 import {
   deserializeLoadOrder,
@@ -302,6 +303,50 @@ export function withAcceptedFamilies<T extends OwnershipCandidate>(
     ),
     warnings,
   };
+}
+
+type FamilyCandidate = OwnershipCandidate & {
+  definition: { dependencies?: Record<string, string | Range> };
+};
+
+/**
+ * The family named after a module: its root plugin and the member the root
+ * offers by default, each at its newest version in `items` that depends on the
+ * module's version. Memberships must already be accepted (see
+ * withAcceptedFamilies). Undefined when either is missing.
+ */
+export function moduleFamilyDefault<T extends FamilyCandidate>(
+  module: T,
+  items: T[],
+) {
+  const { name, version } = module.definition;
+  if (typeOf(module) !== 'module' || !valid(version)) return undefined;
+  const inFamily = (item: T, root?: boolean) =>
+    normalizeFamilies(item.definition.family).some(
+      (f) => f.name === name && (!root || f.root),
+    );
+  const newest = (accepts: (item: T) => boolean) =>
+    items
+      .filter((item) => {
+        const range = item.definition.dependencies?.[name];
+        return (
+          typeOf(item) !== 'module' &&
+          valid(item.definition.version) &&
+          range !== undefined &&
+          satisfies(version!, range) &&
+          accepts(item)
+        );
+      })
+      .sort((a, b) => rcompare(a.definition.version!, b.definition.version!))
+      .at(0);
+  const root = newest((item) => inFamily(item, true));
+  const offered = normalizeFamilies(root?.definition.family).find(
+    (f) => f.name === name,
+  )?.default;
+  const member = newest(
+    (item) => item.definition.name === offered && inFamily(item),
+  );
+  return root && member ? { root, member } : undefined;
 }
 
 export type ProfileFamilyConflict = { family: string; members: Extension[] };

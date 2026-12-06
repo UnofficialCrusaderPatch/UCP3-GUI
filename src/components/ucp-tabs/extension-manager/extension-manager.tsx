@@ -4,7 +4,7 @@ import './extension-manager.css';
 
 import { atom, useAtom, useAtomValue } from 'jotai';
 import { listen } from '@tauri-apps/api/event';
-import { Fragment, ReactNode, useEffect } from 'react';
+import { Fragment, ReactNode, useEffect, useMemo } from 'react';
 import { FileDropEvent } from '@tauri-apps/api/window';
 import * as GuiSettings from '../../../function/gui-settings/settings';
 import {
@@ -41,7 +41,10 @@ import {
   FamilyRow,
   familyRowName,
 } from '../common/discovery/family-list';
-import { familyConfigurationMembers } from '../../../function/extensions/dependency-management/families';
+import {
+  familyConfigurationMembers,
+  moduleFamilyDefault,
+} from '../../../function/extensions/dependency-management/families';
 import { normalizeFamilies } from '../../../function/content/discovery/metadata';
 import { packageFamilyLabel } from '../../../function/content/discovery/tag-localization';
 import { useDiscovery } from '../common/discovery/use-discovery';
@@ -83,6 +86,16 @@ export default function ExtensionManager() {
       ? extensionsState.extensions
       : extensionsState.extensions.filter((e) => e.type !== 'module')
   ).filter((ext) => activeExtensionNames.indexOf(ext.name) === -1);
+
+  const familyModules = useMemo(
+    () =>
+      new Set(
+        extensionsState.extensions
+          .filter((ext) => moduleFamilyDefault(ext, extensionsState.extensions))
+          .map(createExtensionID),
+      ),
+    [extensionsState.extensions],
+  );
 
   const preferred = (name: string) =>
     extensionsState.activeExtensions.find((ext) => ext.name === name) ??
@@ -156,8 +169,9 @@ export default function ExtensionManager() {
     ) : (
       <InactiveExtensionsElement
         familyToggle={familyToggle}
-        familyRow={familyRow}
-        selectedExtension={familyRow ? ext : undefined}
+        familyRow={ext.type === 'module' ? undefined : familyRow}
+        displayName={familyRow?.displayName}
+        selectedExtension={familyRow && ext.type !== 'module' ? ext : undefined}
         exts={extensionsState.extensions.filter(
           (entry) => entry.name === ext.name,
         )}
@@ -193,6 +207,7 @@ export default function ExtensionManager() {
       familyLabel={(family, { ext }) => familyLabel(family, ext)}
       configurationLabel={(family, { ext }) => familyLabel(family, ext, true)}
       searching={searching}
+      heads={({ id }) => familyModules.has(id)}
       render={renderExtension}
       label={({ ext }) => ext.definition['display-name'] || ext.name}
     />

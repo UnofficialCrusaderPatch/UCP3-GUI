@@ -273,9 +273,9 @@ content.installation.package.unsupported: "Ни один пакет этого �
 content.installation.report.row: "Не удалось установить {{name}}: {{reason}}"
 
 # -- Store / Old versions (remove-old-versions dialog) --
-store.removeOldVersions.dontWarn: "Больше не показывать"
+store.removeOldVersions.dontWarn: "Больше не показывать (чтобы вернуть, выключите и снова включите опцию на вкладке «Магазин»)"
 store.removeOldVersions.keep: "Оставить"
-store.removeOldVersions.message: "Эти версии больше не используются и будут удалены. Сохранения, сделанные с ними, могут не загрузиться, а магазин может больше их не предлагать. «Отмена» сохранит их в этот раз."
+store.removeOldVersions.message: "Старые версии только что обновлённых расширений. «Ок» удалит их; их можно снова установить из Магазина. Сохранения, сделанные с ними, могут не загрузиться. «Отмена» сохранит их в этот раз."
 store.removeOldVersions.off: "Автоматическое удаление выключено. «Ок» сохранит эти версии."
 store.removeOldVersions.progress: "Удаление старых версий… {{done}}/{{total}}"
 store.removeOldVersions.saves: "Сначала профиль будет сохранён, чтобы он их больше не использовал."

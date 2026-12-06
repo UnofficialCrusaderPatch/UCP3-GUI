@@ -273,9 +273,9 @@ content.installation.package.unsupported: "Aucun paquet de ce contenu n’utilis
 content.installation.report.row: "Échec de l’installation de {{name}} : {{reason}}"
 
 # -- Store / Old versions (remove-old-versions dialog) --
-store.removeOldVersions.dontWarn: "Ne plus afficher"
+store.removeOldVersions.dontWarn: "Ne plus afficher (pour le réafficher, désactivez puis réactivez l’option dans l’onglet Magasin)"
 store.removeOldVersions.keep: "Conserver"
-store.removeOldVersions.message: "Ces versions ne sont plus utilisées et seront supprimées. Les sauvegardes faites avec elles risquent de ne plus se charger, et le Store ne les propose peut-être plus. Annuler les conserve cette fois-ci."
+store.removeOldVersions.message: "Anciennes versions des extensions que vous venez de mettre à jour. Ok les supprime ; vous pouvez les réinstaller depuis le Magasin. Les sauvegardes faites avec elles risquent de ne plus se charger. Annuler les conserve cette fois-ci."
 store.removeOldVersions.off: "La suppression automatique est désactivée. Ok conserve ces versions."
 store.removeOldVersions.progress: "Suppression des anciennes versions… {{done}}/{{total}}"
 store.removeOldVersions.saves: "Le profil est d'abord enregistré pour qu'il ne les utilise plus."

@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { useAtom, useAtomValue } from 'jotai';
+import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { InstallButton } from './buttons/install-button';
 import {
   CONTENT_INTERFACE_STATE_ATOM,
@@ -9,6 +9,7 @@ import { UninstallButton } from './buttons/uninstall-button';
 import {
   KEPT_VERSIONS_ATOM,
   REMOVE_OLD_VERSIONS_ATOM,
+  REMOVE_OLD_VERSIONS_WARN_ATOM,
 } from '../../../function/gui-settings/settings';
 import { createExtensionID } from '../../../function/global/constants/extension-id';
 import { useMessage } from '../../general/message';
@@ -19,6 +20,7 @@ import '../common/discovery/discovery.css';
 export function ContentManagerToolbar() {
   const interfaceState = useAtomValue(CONTENT_INTERFACE_STATE_ATOM);
   const [removeOld, setRemoveOld] = useAtom(REMOVE_OLD_VERSIONS_ATOM);
+  const setWarn = useSetAtom(REMOVE_OLD_VERSIONS_WARN_ATOM);
   const lastClicked = useAtomValue(LAST_CLICKED_CONTENT_ATOM);
   const [kept, setKept] = useAtom(KEPT_VERSIONS_ATOM);
   const localize = useMessage();
@@ -36,7 +38,10 @@ export function ContentManagerToolbar() {
         id={id}
         label={localize('store.toolbar.removeOldVersions')}
         checked={removeOld}
-        onChange={setRemoveOld}
+        onChange={(checked) => {
+          setRemoveOld(checked);
+          setWarn(true);
+        }}
       />
       {lastClicked?.installed && (
         <Checkbox

@@ -273,9 +273,9 @@ content.installation.package.unsupported: "Ennek a tartalomnak nincs támogatott
 content.installation.report.row: "{{name}} telepítése sikertelen: {{reason}}"
 
 # -- Store / Old versions (remove-old-versions dialog) --
-store.removeOldVersions.dontWarn: "Ne jelenjen meg többé"
+store.removeOldVersions.dontWarn: "Ne jelenjen meg többé (visszakapcsoláshoz kapcsold ki, majd be az opciót az Áruház lapon)"
 store.removeOldVersions.keep: "Megtartás"
-store.removeOldVersions.message: "Ezeket a verziókat már nem használod, ezért eltávolításra kerülnek. A velük készült mentések lehet, hogy nem töltődnek be, és a Bolt talán már nem kínálja őket. A Mégse ezúttal megtartja őket."
+store.removeOldVersions.message: "A most frissített bővítmények régebbi verziói. A Rendben eltávolítja őket; az Áruházból újra telepítheted őket. A velük készült mentések lehet, hogy nem töltődnek be. A Mégse ezúttal megtartja őket."
 store.removeOldVersions.off: "Az automatikus eltávolítás ki van kapcsolva. A Rendben megtartja ezeket a verziókat."
 store.removeOldVersions.progress: "Régi verziók eltávolítása… {{done}}/{{total}}"
 store.removeOldVersions.saves: "Előbb a profil mentésre kerül, hogy ne használja őket."

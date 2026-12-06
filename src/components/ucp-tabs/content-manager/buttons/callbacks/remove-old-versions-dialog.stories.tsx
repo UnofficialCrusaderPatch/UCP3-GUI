@@ -41,7 +41,7 @@ export const DontWarnAgain: Story = {
       'Bare AI1.0.0',
     );
     const box = dialog.getByRole('checkbox', {
-      name: "Don't show this again",
+      name: "Don't show this again (to bring it back, switch the Store tab option off and on)",
     });
     await expect(checkboxMarkup(box)).toBe(
       `label.discovery-sword.discovery-option[for] > input#${box.id} + span`,

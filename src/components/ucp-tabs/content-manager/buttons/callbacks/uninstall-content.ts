@@ -243,12 +243,13 @@ function dependentsFirst(extensions: Extension[]) {
 }
 
 /**
- * Call after an update of the extensions `updated`. Deletes installed versions that
- * the setup doesn't use, when a newer version of the same extension is installed
- * and no other installed package needs them. The saved profile counts as using its
- * versions, except those the update replaced in the setup: the profile is saved
- * before one of them is deleted. Kept versions and folder modules (developer
- * copies) stay. Failures are logged.
+ * Call after an update of the extensions `updated`. Deletes installed versions of
+ * those extensions that the setup doesn't use, when a newer version of the same
+ * extension is installed, the Store list offers that exact version, and no other
+ * installed package needs them. Without a loaded Store list nothing is deleted. The
+ * saved profile counts as using its versions, except those the update replaced in
+ * the setup: the profile is saved before one of them is deleted. Kept versions and
+ * folder modules (developer copies) stay. Failures are logged.
  */
 export async function removeOldVersions(updated: string[]) {
   const store = getStore();
@@ -273,11 +274,19 @@ export async function removeOldVersions(updated: string[]) {
       .map(createExtensionID),
   ]);
   const kept = new Set(store.get(KEPT_VERSIONS_ATOM));
+  const offered = new Set(
+    store
+      .get(CONTENT_ELEMENTS_ATOM)
+      .filter((ce) => ce.installed && ce.online)
+      .map(createExtensionID),
+  );
   let pending = await runBetweenFrames(
     removableTogether(
       state,
       state.extensions.filter(
         (ext) =>
+          updated.includes(ext.name) &&
+          offered.has(createExtensionID(ext)) &&
           !used.has(createExtensionID(ext)) &&
           !kept.has(createExtensionID(ext)) &&
           (ext.type !== 'module' || ext.io.isZip) &&

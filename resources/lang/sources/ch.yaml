@@ -273,9 +273,9 @@ content.installation.package.unsupported: "此内容没有使用受支持方式�
 content.installation.report.row: "{{name}} 安装失败：{{reason}}"
 
 # -- Store / Old versions (remove-old-versions dialog) --
-store.removeOldVersions.dontWarn: "不再显示"
+store.removeOldVersions.dontWarn: "不再显示（如需恢复，请在商店选项卡中关闭再打开该选项）"
 store.removeOldVersions.keep: "保留"
-store.removeOldVersions.message: "这些版本已不再使用，将被删除。用它们创建的存档可能无法加载，商店也可能不再提供它们。点击取消则本次保留。"
+store.removeOldVersions.message: "这些是你刚更新的扩展的旧版本。点击确定将删除它们；你可以从商店重新安装。用它们创建的存档可能无法加载。点击取消则本次保留。"
 store.removeOldVersions.off: "自动删除已关闭。点击确定将保留这些版本。"
 store.removeOldVersions.progress: "正在删除旧版本… {{done}}/{{total}}"
 store.removeOldVersions.saves: "会先保存配置，使其不再使用这些版本。"

@@ -273,9 +273,9 @@ content.installation.package.unsupported: "Kein Paket dieses Inhalts nutzt eine 
 content.installation.report.row: "Installation von {{name}} fehlgeschlagen: {{reason}}"
 
 # -- Store / Old versions (remove-old-versions dialog) --
-store.removeOldVersions.dontWarn: "Nicht mehr anzeigen"
+store.removeOldVersions.dontWarn: "Nicht mehr anzeigen (zum Zurückholen die Option im Store-Tab aus- und wieder einschalten)"
 store.removeOldVersions.keep: "Behalten"
-store.removeOldVersions.message: "Diese Versionen werden nicht mehr verwendet und werden entfernt. Spielstände, die mit ihnen gespeichert wurden, laden eventuell nicht mehr, und der Store bietet sie vielleicht nicht mehr an. Abbrechen behält sie diesmal."
+store.removeOldVersions.message: "Ältere Versionen der gerade aktualisierten Erweiterungen. Ok entfernt sie; du kannst sie im Store erneut installieren. Spielstände, die mit ihnen gespeichert wurden, laden eventuell nicht mehr. Abbrechen behält sie diesmal."
 store.removeOldVersions.off: "Automatisches Entfernen ist aus. Ok behält diese Versionen."
 store.removeOldVersions.progress: "Alte Versionen werden entfernt … {{done}}/{{total}}"
 store.removeOldVersions.saves: "Das Profil wird vorher gespeichert, damit es sie nicht mehr verwendet."

@@ -44,7 +44,7 @@ export const DontWarnAgain: Story = {
       name: "Don't show this again (to bring it back, switch the Store tab option off and on)",
     });
     await expect(checkboxMarkup(box)).toBe(
-      `label.discovery-sword.discovery-option[for] > input#${box.id} + span`,
+      `label.discovery-sword.discovery-option.text-wrap.flex-shrink-1[for] > input#${box.id} + span`,
     );
     await expect(box).not.toBeChecked();
     await userEvent.click(box);

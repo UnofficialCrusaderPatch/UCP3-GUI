@@ -29,7 +29,7 @@ function SettingBox({
   return (
     <Checkbox
       variant="caption"
-      className="discovery-sword discovery-option"
+      className="discovery-sword discovery-option text-wrap flex-shrink-1"
       id={id}
       label={localize(label)}
       checked={checked}

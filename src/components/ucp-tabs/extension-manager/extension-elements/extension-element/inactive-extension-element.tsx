@@ -17,9 +17,11 @@ export function InactiveExtensionsElement(props: {
   exts: Extension[];
   familyToggle?: ReactNode;
   familyRow?: FamilyRow;
+  displayName?: string;
   selectedExtension?: Extension;
 }) {
-  const { exts, familyToggle, familyRow, selectedExtension } = props;
+  const { exts, familyToggle, familyRow, displayName, selectedExtension } =
+    props;
 
   if (exts.length === 0) {
     throw Error(`no extensions`);
@@ -66,7 +68,7 @@ export function InactiveExtensionsElement(props: {
   return (
     <ExtensionElement
       familyToggle={familyToggle}
-      displayName={familyRow?.displayName}
+      displayName={displayName ?? familyRow?.displayName}
       actionDisabled={familyRow?.selected}
       ext={ext}
       fixedVersion={!!selectedExtension || availableVersions.length <= 1}

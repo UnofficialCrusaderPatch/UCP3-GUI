@@ -21,8 +21,23 @@ import { ErrorContentMutationResult } from '../../types/content-store-mutation-r
 import { GUI_LOCALIZATION_ATOM } from '../../../../../localization/localization';
 import { installOnlineContent } from './install-content';
 import { removeOldVersions } from './uninstall-content';
+import { moduleFamilyDefault } from '../../../../../function/extensions/dependency-management/families';
 
-/** Installs the selection with its missing dependencies; true when all installed. */
+/** The family root and default member that come with each selected module. */
+function moduleFamilies(
+  selected: ContentElement[],
+  elements: ContentElement[],
+) {
+  return selected.flatMap((ce) => {
+    const family = moduleFamilyDefault(ce, elements);
+    return family ? [family.root, family.member] : [];
+  });
+}
+
+/**
+ * Installs the selection with its missing dependencies, and each selected
+ * module's family; true when all installed.
+ */
 export async function installContentButtonCallback(
   interfaceState: ContentInterfaceState,
   contentElements: ContentElement[],
@@ -43,8 +58,14 @@ export async function installContentButtonCallback(
     changeCount(1);
 
     const ids = interfaceState.selected.map((ec) => createExtensionID(ec));
+    const families = moduleFamilies(interfaceState.selected, contentElements);
 
-    const solution = tree!.dependenciesForMultiple(ids);
+    // Without its family, a module still installs on its own.
+    let solution = tree!.dependenciesForMultiple([
+      ...new Set([...ids, ...families.map(createExtensionID)]),
+    ]);
+    if (solution.status !== 'OK' && families.length > 0)
+      solution = tree!.dependenciesForMultiple(ids);
 
     if (solution.status !== 'OK') {
       await showModalOk({
@@ -138,13 +159,22 @@ export function isUpdate(ce: ContentElement) {
 }
 
 /**
- * Installs newer Store versions with their missing dependencies. After the reload
+ * Installs newer Store versions, and newer versions of an updated module's family
+ * root and default member, with their missing dependencies. After the reload
  * that discovers them, active older versions are upgraded in place together with
  * the new versions' dependencies, and old versions are removed when "Remove old
  * versions after an update" is on.
  */
-export async function updateContentCallback(updates: ContentElement[]) {
+export async function updateContentCallback(selection: ContentElement[]) {
   const store = getStore();
+  const updates = [
+    ...selection,
+    ...moduleFamilies(selection, store.get(CONTENT_ELEMENTS_ATOM)).filter(
+      (ce) =>
+        isUpdate(ce) &&
+        !selection.some((s) => s.definition.name === ce.definition.name),
+    ),
+  ];
   const names = updates.map((update) => update.definition.name);
   const wasActive = store
     .get(EXTENSION_STATE_INTERFACE_ATOM)

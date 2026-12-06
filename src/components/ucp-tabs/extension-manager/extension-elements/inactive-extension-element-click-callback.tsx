@@ -10,7 +10,7 @@ import {
 } from '../../../../function/configuration/state';
 import Logger, { ConsoleLogger } from '../../../../util/scripts/logging';
 import { buildExtensionConfigurationDB } from '../../../../function/configuration/extension-configuration/build-extension-configuration-db';
-import { selectExtensionFamilyMember } from '../extensions-state-manipulation';
+import { activateExtension } from '../extensions-state-manipulation';
 import {
   chosenFamilyExtensions,
   FamilyConflictError,
@@ -43,10 +43,7 @@ async function inactiveExtensionElementClickCallback(ext: Extension) {
 
   try {
     // Resolves on copied trees: a cancelled confirmation leaves the live graph unchanged.
-    newExtensionsState = selectExtensionFamilyMember(
-      currentExtensionsState,
-      ext,
-    );
+    newExtensionsState = activateExtension(currentExtensionsState, ext);
   } catch (err: any) {
     await showModalOk({
       title:

@@ -24,8 +24,8 @@ import Result from '../../../../../util/structs/result';
 import {
   BUSY_CONTENT_COUNT,
   CONTENT_INTERFACE_STATE_ATOM,
-  contentUninstallErrorsAtoms,
   EXTENSIONS_STATE_IS_DISK_DIRTY_ATOM,
+  STORE_UNINSTALL_ERRORS_ATOM,
 } from '../../state/atoms';
 import { ContentElement } from '../../../../../function/content/types/content-element';
 import { ContentElementView } from '../../content-element/content-element-view';
@@ -196,10 +196,28 @@ const saveStateDialog = () =>
     .map(([spec]) => spec as OkCancelModalWindowProperties)
     .find((spec) => spec.title === SAVE_STATE_TITLE);
 it.each([
-  ['a provider an inactive installed package needs', state([files, applied]), 'Files@1.0.0', true, [applied]],
+  [
+    'a provider an inactive installed package needs',
+    state([files, applied]),
+    'Files@1.0.0',
+    true,
+    [applied],
+  ],
   ['a dependent', state([files, applied]), 'Applied@1.0.0', false, []],
-  ['a provider with another installed version', state([files, otherFiles, applied]), 'Files@1.0.0', false, []],
-  ['an active pinned provider version', state([files, otherFiles, applied], [applied, files], [applied]), 'Files@1.0.0', true, [applied]],
+  [
+    'a provider with another installed version',
+    state([files, otherFiles, applied]),
+    'Files@1.0.0',
+    false,
+    [],
+  ],
+  [
+    'an active pinned provider version',
+    state([files, otherFiles, applied], [applied, files], [applied]),
+    'Files@1.0.0',
+    true,
+    [applied],
+  ],
 ])('removing %s', (_, installed, id, blocked, dependents) => {
   expect(uninstallErrors(installed, [id]).length > 0).toBe(blocked);
   expect(planUninstall(installed, [id]).dependents).toEqual(dependents);
@@ -228,16 +246,20 @@ it('validates a provider/dependent batch as a whole', () => {
     ]),
   ).toEqual([]);
 });
-it('invalidates eligibility when installed packages change', () => {
+it('invalidates eligibility when installed packages change', async () => {
   const store = getStore();
+  const filesErrors = () =>
+    vi.waitFor(() => {
+      const errors = store.get(STORE_UNINSTALL_ERRORS_ATOM);
+      if (errors.state !== 'hasData') throw Error(errors.state);
+      return errors.data.get('Files@1.0.0');
+    });
   store.set(EXTENSION_STATE_INTERFACE_ATOM, state([files]));
-  expect(store.get(contentUninstallErrorsAtoms('Files@1.0.0'))).toEqual([]);
+  expect(await filesErrors()).toEqual([]);
   store.set(EXTENSION_STATE_INTERFACE_ATOM, state([files, applied]));
-  expect(
-    store.get(contentUninstallErrorsAtoms('Files@1.0.0')).length,
-  ).toBeGreaterThan(0);
+  expect((await filesErrors())?.length).toBeGreaterThan(0);
   store.set(EXTENSION_STATE_INTERFACE_ATOM, state([files]));
-  expect(store.get(contentUninstallErrorsAtoms('Files@1.0.0'))).toEqual([]);
+  expect(await filesErrors()).toEqual([]);
 });
 it('allows selecting active rows and reviewing dependent removal for a provider', () => {
   setup();
@@ -332,9 +354,9 @@ it.each([
       'C:/fixture/ucp/plugins/Applied-1.0.0',
       'C:/fixture/ucp/plugins/Files-1.0.0',
     ]);
-    expect(getStore().get(EXTENSION_STATE_INTERFACE_ATOM).extensions).toEqual(
-      [independent],
-    );
+    expect(getStore().get(EXTENSION_STATE_INTERFACE_ATOM).extensions).toEqual([
+      independent,
+    ]);
   },
 );
 it('expands a transitive installed dependent chain without unrelated packages', () => {
@@ -481,9 +503,7 @@ it('blocks removing a provider whose dependent would no longer fully resolve', (
   const { all } = coreVersions();
   expect(uninstallErrors(state(all), ['Core@2.0.0']).length).toBe(1);
   expect(
-    planUninstall(state(all), ['Core@2.0.0']).dependents.map(
-      (ext) => ext.name,
-    ),
+    planUninstall(state(all), ['Core@2.0.0']).dependents.map((ext) => ext.name),
   ).toEqual(['Client']);
 });
 it('keeps a provider when the dependent that needs it fails to uninstall', async () => {
@@ -588,26 +608,39 @@ function saveStateWarningText() {
 const declineSaveStateLoss = (spec: Partial<OkCancelModalWindowProperties>) =>
   Promise.resolve(spec.title !== SAVE_STATE_TITLE);
 it.each([
-  ['an inactive installed module', 'Tunnelers', () => [applied, files, independent], [applied, independent]],
-  ['a module that only drops out of the setup', 'Pack', () => [extension('Pack', { Tunnelers: '^1.0.0' }), independent], undefined],
-])('warns before removing %s, and cancel changes nothing', async (_, selected, others, explicit) => {
-  const tunnelers = saveStateModule('Tunnelers', 'required');
-  const rest = others();
-  const all = [...rest, tunnelers];
-  const before = explicit
-    ? setup(all, rest, explicit)
-    : setup(all, all, rest);
-  mocks.confirm.mockImplementation(declineSaveStateLoss);
-  const target = all.find((ext) => ext.name === selected)!;
-  await uninstallContentButtonCallback([content(target)], []);
-  const text = saveStateWarningText();
-  expect(text).toContain('Tunnelers (1.0.0)');
-  expect(text).toContain('extensions.savestate.loss.required');
-  expect(getStore().get(EXTENSION_STATE_INTERFACE_ATOM)).toBe(before);
-  expect(mocks.write).not.toHaveBeenCalled();
-  expect(mocks.remove).not.toHaveBeenCalled();
-  expect(mocks.removeFile).not.toHaveBeenCalled();
-});
+  [
+    'an inactive installed module',
+    'Tunnelers',
+    () => [applied, files, independent],
+    [applied, independent],
+  ],
+  [
+    'a module that only drops out of the setup',
+    'Pack',
+    () => [extension('Pack', { Tunnelers: '^1.0.0' }), independent],
+    undefined,
+  ],
+])(
+  'warns before removing %s, and cancel changes nothing',
+  async (_, selected, others, explicit) => {
+    const tunnelers = saveStateModule('Tunnelers', 'required');
+    const rest = others();
+    const all = [...rest, tunnelers];
+    const before = explicit
+      ? setup(all, rest, explicit)
+      : setup(all, all, rest);
+    mocks.confirm.mockImplementation(declineSaveStateLoss);
+    const target = all.find((ext) => ext.name === selected)!;
+    await uninstallContentButtonCallback([content(target)], []);
+    const text = saveStateWarningText();
+    expect(text).toContain('Tunnelers (1.0.0)');
+    expect(text).toContain('extensions.savestate.loss.required');
+    expect(getStore().get(EXTENSION_STATE_INTERFACE_ATOM)).toBe(before);
+    expect(mocks.write).not.toHaveBeenCalled();
+    expect(mocks.remove).not.toHaveBeenCalled();
+    expect(mocks.removeFile).not.toHaveBeenCalled();
+  },
+);
 it('removes a save-state module after the warning is confirmed', async () => {
   const fixes = saveStateModule('Fixes', 'optional');
   setup([applied, files, independent, fixes]);

@@ -9,3 +9,20 @@
 .ucp-modal .modal-footer {
   padding: calc(var(--bs-modal-padding) - var(--bs-modal-footer-gap));
 }
+
+/* Launcher frame and colours, for dialogs and boxes that opt in */
+.ucp-modal-textured {
+  background-color: var(--ucp-main-brown);
+  color: var(--bs-light);
+  border-radius: 0;
+}
+
+.ucp-modal-textured :is(.modal-header, .modal-footer) {
+  border: none;
+}
+
+.ucp-modal-textured .modal-footer .ucp-button {
+  min-width: 100px;
+  margin: 0 0 0 0.5rem;
+  padding: 2px 12px;
+}

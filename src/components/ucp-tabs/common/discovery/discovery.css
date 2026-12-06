@@ -172,3 +172,10 @@
     margin-inline-start: 12px;
   }
 }
+/* A wrapping option label keeps its box beside the first line. */
+.discovery-option.text-wrap span {
+  align-items: flex-start;
+}
+.discovery-option.text-wrap span::before {
+  margin-block-start: calc(0.5lh - 13px);
+}

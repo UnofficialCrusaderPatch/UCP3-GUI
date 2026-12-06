@@ -7,7 +7,11 @@ import {
   CONTENT_INTERFACE_STATE_ATOM,
 } from '../state/atoms';
 import { CONTENT_TREE_ATOM } from './callbacks/dependency-management';
-import { installContentButtonCallback } from './callbacks/install-button-callback';
+import {
+  installContentButtonCallback,
+  isUpdate,
+  updateContentCallback,
+} from './callbacks/install-button-callback';
 import Message from '../../../general/message';
 
 // eslint-disable-next-line import/prefer-default-export
@@ -66,7 +70,13 @@ export function InstallButton(
         disabled={tree === undefined || !enabled}
         type="button"
         onClick={async () =>
-          installContentButtonCallback(interfaceState, contentElements, tree!)
+          interfaceState.selected.some(isUpdate)
+            ? updateContentCallback(interfaceState.selected)
+            : installContentButtonCallback(
+                interfaceState,
+                contentElements,
+                tree!,
+              )
         }
         // eslint-disable-next-line react/jsx-props-no-spreading
         {...props}

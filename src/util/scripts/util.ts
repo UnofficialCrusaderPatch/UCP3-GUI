@@ -57,3 +57,25 @@ export async function sleep(ms: number) {
     setTimeout(resolve, ms);
   });
 }
+
+/**
+ * Runs `steps` to the end, letting the window draw after about 8 ms of work.
+ * Resolves undefined when `signal` aborted first.
+ */
+export async function runBetweenFrames<T>(
+  steps: Generator<void, T>,
+  signal?: AbortSignal,
+) {
+  let slice = performance.now();
+  let step = steps.next();
+  while (!step.done) {
+    if (performance.now() - slice > 8) {
+      // eslint-disable-next-line no-await-in-loop
+      await sleep(0);
+      if (signal?.aborted) return undefined;
+      slice = performance.now();
+    }
+    step = steps.next();
+  }
+  return step.value;
+}

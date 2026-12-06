@@ -239,6 +239,7 @@ store.toolbar.install.cannot: "La selección contiene instalado"
 store.toolbar.install.noselection: "Selecciona al menos uno"
 store.toolbar.install.notidle: "No instalar mientras se procesa"
 store.toolbar.install.selected: "Instalar seleccionado"
+store.toolbar.keepVersion: "Conservar esta versión"
 store.toolbar.removeOldVersions: "Eliminar versiones antiguas tras una actualización"
 store.toolbar.uninstall.cannot: "No se puede desinstalar contenido en línea"
 store.toolbar.uninstall.dependencies: "No se puede desinstalar: otras extensiones aún necesitan este contenido.\n{{lst}}"
@@ -272,8 +273,12 @@ content.installation.package.unsupported: "Ningún paquete de este contenido usa
 content.installation.report.row: "Error al instalar {{name}}: {{reason}}"
 
 # -- Store / Old versions (remove-old-versions dialog) --
-store.removeOldVersions.dontWarn: "No volver a mostrar"
-store.removeOldVersions.message: "Estas versiones ya no se usan y se eliminarán. Las partidas guardadas con ellas podrían no cargarse, y es posible que la tienda ya no las ofrezca. Cancelar las conserva esta vez."
+store.removeOldVersions.dontWarn: "No volver a mostrar (para recuperarlo, desactiva y activa la opción en la pestaña Tienda)"
+store.removeOldVersions.keep: "Conservar"
+store.removeOldVersions.message: "Versiones antiguas de las extensiones que acabas de actualizar. Ok las elimina; puedes volver a instalarlas desde la Tienda. Las partidas guardadas con ellas podrían no cargarse. Cancelar las conserva esta vez."
+store.removeOldVersions.off: "La eliminación automática está desactivada. Ok conserva estas versiones."
+store.removeOldVersions.progress: "Eliminando versiones antiguas… {{done}}/{{total}}"
+store.removeOldVersions.saves: "Primero se guarda el perfil para que ya no las use."
 store.removeOldVersions.title: "Eliminar versiones antiguas"
 
 # -- Store / Uninstall (uninstall review and errors) --

@@ -239,6 +239,7 @@ store.toolbar.install.cannot: "انتخاب شامل موارد نصب‌شده 
 store.toolbar.install.noselection: "حداقل یک آیتم انتخاب کنید"
 store.toolbar.install.notidle: "در حال پردازش نمی‌توان نصب کرد"
 store.toolbar.install.selected: "نصب موارد انتخاب‌شده"
+store.toolbar.keepVersion: "این نسخه را نگه دار"
 store.toolbar.removeOldVersions: "حذف نسخه‌های قدیمی پس از به‌روزرسانی"
 store.toolbar.uninstall.cannot: "محتوای آنلاین را نمی‌توان حذف کرد"
 store.toolbar.uninstall.dependencies: "حذف ممکن نیست: افزونه‌های دیگر هنوز به این محتوا نیاز دارند.\n{{lst}}"
@@ -272,8 +273,12 @@ content.installation.package.unsupported: "هیچ بسته‌ای از این م
 content.installation.report.row: "نصب {{name}} ناموفق بود: {{reason}}"
 
 # -- Store / Old versions (remove-old-versions dialog) --
-store.removeOldVersions.dontWarn: "دیگر نشان داده نشود"
-store.removeOldVersions.message: "این نسخه‌ها دیگر استفاده نمی‌شوند و حذف خواهند شد. ذخیره‌هایی که با آن‌ها ساخته شده‌اند ممکن است بارگذاری نشوند و فروشگاه ممکن است دیگر آن‌ها را ارائه ندهد. لغو، این بار آن‌ها را نگه می‌دارد."
+store.removeOldVersions.dontWarn: "دیگر نشان داده نشود (برای بازگرداندن، گزینه را در زبانهٔ فروشگاه خاموش و دوباره روشن کنید)"
+store.removeOldVersions.keep: "نگه داشتن"
+store.removeOldVersions.message: "نسخه‌های قدیمی افزونه‌هایی که همین حالا به‌روزرسانی کردید. «باشه» آن‌ها را حذف می‌کند؛ می‌توانید دوباره از فروشگاه نصبشان کنید. ذخیره‌هایی که با آن‌ها ساخته شده‌اند ممکن است بارگذاری نشوند. لغو، این بار آن‌ها را نگه می‌دارد."
+store.removeOldVersions.off: "حذف خودکار خاموش است. «باشه» این نسخه‌ها را نگه می‌دارد."
+store.removeOldVersions.progress: "در حال حذف نسخه‌های قدیمی… {{done}}/{{total}}"
+store.removeOldVersions.saves: "ابتدا پروفایل ذخیره می‌شود تا دیگر از آن‌ها استفاده نکند."
 store.removeOldVersions.title: "حذف نسخه‌های قدیمی"
 
 # -- Store / Uninstall (uninstall review and errors) --

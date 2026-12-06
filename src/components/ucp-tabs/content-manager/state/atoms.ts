@@ -1,7 +1,7 @@
 import { atom } from 'jotai';
 import { gt, valid } from 'semver';
 import { atomWithQuery } from 'jotai-tanstack-query';
-import { atomFamily } from 'jotai/utils';
+import { atomFamily, loadable } from 'jotai/utils';
 import { DEFAULT_CONTENT_STATE } from '../../../../function/content/state/content-state';
 import { DEFAULT_CONTENT_INTERFACE_STATE } from '../../../../function/content/state/content-interface-state';
 import { fetchStore } from '../../../../function/content/store/fetch';
@@ -20,8 +20,10 @@ import {
 } from '../../../../function/content/discovery/search';
 import {
   planUninstall,
-  uninstallErrors,
+  solveInstalledSteps,
+  uninstallErrorSteps,
 } from '../../../../function/extensions/dependency-management/uninstall';
+import { runBetweenFrames } from '../../../../util/scripts/util';
 import { withAcceptedFamilies } from '../../../../function/extensions/dependency-management/families';
 
 // eslint-disable-next-line import/prefer-default-export
@@ -232,15 +234,38 @@ export const isContentInUseAtom = atom((get) =>
   ),
 );
 
-/** Why the installed package `id` cannot be removed on its own; empty for other ids. */
-export const contentUninstallErrorsAtoms = atomFamily((id: string) =>
-  atom((get) => {
-    const state = get(EXTENSION_STATE_INTERFACE_ATOM);
-    return state.extensions.some((ext) => createExtensionID(ext) === id)
-      ? uninstallErrors(state, [id])
-      : [];
-  }),
-);
+/**
+ * Removal errors of every installed package for the Store rows, solved in short
+ * slices between frames so showing installed content keeps the launcher responsive.
+ */
+const storeUninstallErrorsAtom = atom(async (get, { signal }) => {
+  const errors = new Map<string, string[]>();
+  const state = get(EXTENSION_STATE_INTERFACE_ATOM);
+  await runBetweenFrames(
+    (function* rows() {
+      // eslint-disable-next-line no-restricted-syntax
+      for (const ext of state.extensions) {
+        const id = createExtensionID(ext);
+        errors.set(id, yield* uninstallErrorSteps(state, [id]));
+      }
+    })(),
+    signal,
+  );
+  return errors;
+});
+
+export const STORE_UNINSTALL_ERRORS_ATOM = loadable(storeUninstallErrorsAtom);
+
+/**
+ * The Store rows' removal errors, then every installed package's solve, for
+ * each install state while subscribed: later checks and states reuse them.
+ */
+export const REMOVAL_CHECKS_WARMUP_ATOM = atom(async (get, { signal }) => {
+  const state = get(EXTENSION_STATE_INTERFACE_ATOM);
+  await get(storeUninstallErrorsAtom);
+  if (!signal.aborted)
+    await runBetweenFrames(solveInstalledSteps(state), signal);
+});
 
 export const SELECTED_UNINSTALL_ERRORS_ATOM = atom((get) => {
   const ids = get(CONTENT_INTERFACE_STATE_ATOM)

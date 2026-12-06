@@ -212,9 +212,22 @@ export default function ExtensionManager() {
       label={({ ext }) => ext.definition['display-name'] || ext.name}
     />
   );
+  // A module whose family has an active choice is shown by that choice's row.
+  const chosenFamilies = new Set(
+    familyConfigurationMembers(extensionsState).flatMap((ext) =>
+      normalizeFamilies(ext.definition.family).map(({ name }) => name),
+    ),
+  );
   // Keep the active pane in load order; families only group available choices.
   const activated = displayedActiveExtensions
-    .filter((ext) => discovery.results.has(createExtensionID(ext)))
+    .filter(
+      (ext) =>
+        discovery.results.has(createExtensionID(ext)) &&
+        !(
+          familyModules.has(createExtensionID(ext)) &&
+          chosenFamilies.has(ext.name)
+        ),
+    )
     .map((ext) => (
       <Fragment key={createExtensionID(ext)}>
         {renderExtension({ ext })}

@@ -9,7 +9,12 @@ import { useMessage } from '../../../general/message';
 
 const EXPANSION = atom<Record<string, boolean>>({});
 
-export type FamilyRow = { displayName: string; selected: boolean };
+export type FamilyRow = {
+  displayName: string;
+  selected: boolean;
+  /** Ids whose install progress the row shows, when not only its own. */
+  progress?: string[];
+};
 
 export function familyRowName(family: string, configuration: string) {
   return family === configuration ? family : `${family}: ${configuration}`;
@@ -124,11 +129,14 @@ export function FamilyList<T extends FamilyItem>(props: {
         const choices = [group.root, ...group.members].filter(
           (item) => head.has(group.id) || item.id !== shown.id,
         );
+        // A module's header installs its family at once and shows its progress.
+        const header = head.get(group.id);
+        const progress = header && [header, ...choices].map(({ id }) => id);
         return (
           <div key={key} className="discovery-family">
             <div className="discovery-family-root">
               {render(
-                head.get(group.id) ?? shown,
+                header ?? shown,
                 <button
                   type="button"
                   className="minimal-button discovery-family-toggle"
@@ -148,7 +156,7 @@ export function FamilyList<T extends FamilyItem>(props: {
                 >
                   {expanded ? '▾' : '▸'}
                 </button>,
-                { displayName, selected: choice !== undefined },
+                { displayName, selected: choice !== undefined, progress },
               )}
             </div>
             {expanded && (
@@ -159,6 +167,7 @@ export function FamilyList<T extends FamilyItem>(props: {
                       displayName:
                         configurationLabel?.(group.id, item) ?? label(item),
                       selected: false,
+                      progress: progress && [],
                     })}
                   </div>
                 ))}

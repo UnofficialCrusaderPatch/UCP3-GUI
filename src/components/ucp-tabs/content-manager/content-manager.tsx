@@ -158,6 +158,7 @@ export function ContentManager() {
           data={entry.content}
           familyToggle={familyToggle}
           displayName={familyRow?.displayName}
+          progressIds={familyRow?.progress}
         />
       )}
     />

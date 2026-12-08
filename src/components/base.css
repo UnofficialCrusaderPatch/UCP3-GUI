@@ -16,8 +16,38 @@
 }
 
 body {
-  font-family: var(--ucp-main-font);
   overflow: hidden;
+}
+
+/* Bootstrap takes the launcher theme from variables.css */
+:root {
+  --bs-font-sans-serif: var(--ucp-main-font);
+}
+
+:is(.modal, .toast, .tooltip) {
+  --bs-body-bg: var(--ucp-menu-shade);
+  --bs-body-color: var(--ucp-main-text);
+  --bs-border-color: var(--ucp-leather);
+  --bs-border-radius: 0;
+  --bs-modal-bg: var(--ucp-main-brown);
+  --bs-modal-color: var(--ucp-main-text);
+  --bs-modal-border-radius: 0;
+  --bs-modal-header-border-width: 0;
+  --bs-modal-footer-border-width: 0;
+  --bs-toast-bg: var(--ucp-main-brown);
+  --bs-toast-color: var(--ucp-main-text);
+  --bs-toast-header-bg: transparent;
+  --bs-toast-header-color: var(--ucp-main-text);
+  --bs-toast-header-border-color: var(--ucp-leather);
+  --bs-toast-border-radius: 0;
+  --bs-tooltip-bg: var(--ucp-main-brown);
+  --bs-tooltip-color: var(--ucp-main-text);
+  --bs-tooltip-border-radius: 0;
+  --bs-tooltip-opacity: 1;
+}
+
+:is(.modal, .toast) .btn-close {
+  filter: var(--bs-btn-close-white-filter);
 }
 
 .fs-7 {
@@ -46,15 +76,6 @@ input[type='number']::-webkit-inner-spin-button {
   margin-inline-end: -0.375rem;
 }
 
-.light-shade-item {
-  background-color: rgba(245, 245, 227, 0.42);
-  border: 2px solid rgba(0, 0, 0, 0);
-  color: black;
-  margin: 2px;
-  margin-right: -1px;
-  overflow-x: visible;
-}
-
 /* full available size, column, centered */
 .flex-default {
   height: 100%;
@@ -76,7 +97,7 @@ input[type='number']::-webkit-inner-spin-button {
   border-color: transparent;
 
   background-color: transparent;
-  color: white;
+  color: var(--ucp-main-text);
 }
 
 .ucp-button[disabled] {
@@ -153,7 +174,9 @@ input[type='number']::-webkit-inner-spin-button {
   font-family: var(--ucp-main-font);
 }
 
-.ornament-border {
+.ornament-border,
+.modal-content,
+.toast {
   border-image: url('/src/assets/ucp3/ornament_border.png');
   border-image-slice: 8;
   border-image-repeat: round;
@@ -195,7 +218,8 @@ input[type='number']::-webkit-inner-spin-button {
   border-image-width: auto;
 }
 
-.outline-border {
+.outline-border,
+.tooltip-inner {
   border-image: url('/src/assets/ucp3/outline_border.png');
   border-image-slice: 2;
   border-image-repeat: stretch;

@@ -40,7 +40,7 @@
 .config-navbar__link {
   text-decoration: none;
   padding: 2px;
-  color: black;
+  color: var(--ucp-ink);
 }
 
 .config-container {
@@ -51,7 +51,7 @@
 
 .config-container__content {
   padding: 10px;
-  color: black;
+  color: var(--ucp-ink);
   flex-grow: 1;
 }
 
@@ -123,7 +123,7 @@
 
 .ucp-button-variant {
   background-color: transparent;
-  color: white;
+  color: var(--ucp-main-text);
   min-width: 150px;
   padding: 0px;
   margin: 0px;
@@ -223,7 +223,7 @@ input[type="checkbox"]:disabled + .label:before {
 
 .sword-checkbox input[type='checkbox']:focus-visible + label:before,
 .sword-checkbox input[type='radio']:focus-visible + label:before {
-  outline: 2px solid #684018;
+  outline: 2px solid var(--ucp-leather);
   outline-offset: 2px;
 }
 
@@ -273,13 +273,6 @@ input[type="checkbox"]:disabled + .label:before {
 }
 
 /** sword-checkbox end **/
-
-.transparent-white-bg {
-  background-color: rgba(255, 255, 255, 0.5);
-  padding: 3px 5px 3px 10px;
-  margin-bottom: 3px;
-  margin-top: 2px;
-}
 
 /** slider **/
 .ucp-slider {

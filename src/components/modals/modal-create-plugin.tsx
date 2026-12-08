@@ -61,7 +61,6 @@ function CreatePluginModal(props: CreatePluginModalWindowProperties) {
     <Modal
       show={show}
       onHide={internalHandleClose}
-      className="text-dark"
       style={{ whiteSpace: 'pre-line' }}
       // prevents escaping the modal:
       backdrop="static"
@@ -115,12 +114,10 @@ function CreatePluginModal(props: CreatePluginModalWindowProperties) {
             onBlur={() => {
               setVersionElementHasFocus(false);
             }}
-            style={
+            isInvalid={
               !versionElementHasFocus &&
               pluginVersion.length > 0 &&
               !pluginVersionValid
-                ? { backgroundColor: 'red' }
-                : {}
             }
           />
           <Form.Switch
@@ -137,7 +134,7 @@ function CreatePluginModal(props: CreatePluginModalWindowProperties) {
       </Modal.Body>
       <Modal.Footer>
         <Button
-          variant="primary"
+          bsPrefix="ucp-button"
           disabled={
             pluginName.length === 0 ||
             pluginAuthor.length === 0 ||

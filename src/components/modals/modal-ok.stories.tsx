@@ -28,14 +28,14 @@ export const Ok: Story = {
     const ok = await screen.findByRole('button', { name: 'Ok' });
     const dialog = screen.getByRole('dialog');
     await expect(markupOutline(dialog)).toEqual([
-      'div.text-dark.modal.ucp-modal',
+      'div.modal',
       '  div.modal-dialog',
       '    div.modal-content',
       '      div.modal-header',
       '        div.h5.modal-title.h4',
       '      div.fs-8.modal-body',
       '      div.modal-footer',
-      '        button.btn.btn-primary',
+      '        button.ucp-button.ucp-button-primary',
     ]);
     await expect(dialog).toHaveTextContent('Remove old versions');
     await expect(dialog).toHaveTextContent('Selected packages');
@@ -56,7 +56,7 @@ export const Wide: Story = {
       style: { wide: true },
     });
     const cancel = await screen.findByRole('button', { name: 'Cancel' });
-    await expect(screen.getByRole('dialog')).toHaveClass('ucp-modal', 'wide');
+    await expect(screen.getByRole('dialog')).toHaveClass('modal', 'wide');
     await userEvent.click(cancel);
     await result;
     await modalClosed();

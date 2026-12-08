@@ -16,10 +16,10 @@
   min-width: 0;
   min-height: 32px;
   padding: 3px 8px;
-  border: 1px solid #6f5a39;
+  border: 1px solid var(--ucp-leather);
   border-radius: 3px;
   background: #eee4c9;
-  color: #21170c;
+  color: var(--ucp-ink);
   font: inherit;
 }
 .discovery-option {
@@ -39,7 +39,7 @@
   max-width: calc(100vw - 16px);
   overflow: auto;
   padding: 8px;
-  color: #21170c;
+  color: var(--ucp-ink);
   box-shadow: 0 3px 12px #0008;
 }
 .discovery-tag-mode {
@@ -50,7 +50,8 @@
   padding-bottom: 5px;
 }
 .discovery-filter-categories {
-  border-block: 1px solid #755a3980;
+  border-block: 1px solid
+    color-mix(in srgb, var(--ucp-leather) 50%, transparent);
   margin-bottom: 4px;
   padding-block: 3px;
 }
@@ -94,7 +95,7 @@
   flex: 0 0 1.5rem;
   min-height: 24px;
   padding: 0;
-  color: #4c351b;
+  color: var(--ucp-ink);
   text-align: center;
   font-family: sans-serif;
 }
@@ -108,7 +109,7 @@
   min-width: 0;
 }
 .discovery-priority {
-  color: #4c351b;
+  color: var(--ucp-ink);
   font-size: 0.75rem;
   width: 1.5rem;
   flex-shrink: 0;
@@ -116,11 +117,12 @@
 }
 .discovery-family-members {
   margin-inline-start: 20px;
-  border-inline-start: 1px solid #755a3980;
+  border-inline-start: 1px solid
+    color-mix(in srgb, var(--ucp-leather) 50%, transparent);
   padding-inline-start: 3px;
 }
 .discovery-empty {
-  color: #382a18;
+  color: var(--ucp-ink);
   padding: 8px;
 }
 .discovery-store-columns {

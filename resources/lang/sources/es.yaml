@@ -127,6 +127,11 @@ extensions.extension.shell.parent: "Abrir la carpeta que contiene la extensión 
 extensions.extension.shell.reveal: "Mostrar extensión instalada en el Explorador de archivos"
 extensions.update.available: "Actualización disponible: {{version}}"
 extensions.update.statusbar: "Instalar esta versión con sus dependencias y cambiar a ella"
+extensions.update.all: "Actualizar todo"
+extensions.update.all.statusbar: "Instalar todas las actualizaciones disponibles con sus dependencias y cambiar a ellas"
+extensions.update.all.none: "Todo el contenido instalado está actualizado"
+extensions.update.all.confirm: "Estas actualizaciones se instalan con sus dependencias y luego la GUI se recarga:\n\n{{list}}"
+extensions.update.all.done: "Actualizaciones instaladas"
 
 # -- Content / Conflict overlay (opened from the exclamation mark on an extension row) --
 extensions.conflict.qualifier.unspecified: "Sin especificar"

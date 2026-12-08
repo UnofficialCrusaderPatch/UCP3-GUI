@@ -33,6 +33,24 @@
   cursor: default;
 }
 
+.extension-update-button {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: smaller;
+  white-space: nowrap;
+  color: var(--ucp-success);
+}
+
+.extension-update-button svg {
+  stroke: currentColor;
+  stroke-width: 0.6;
+}
+
+.extension-update-button:disabled {
+  opacity: 40%;
+}
+
 .extension-version-dropdown {
   margin: 0rem 0rem 0rem 0rem;
   font-size: smaller;

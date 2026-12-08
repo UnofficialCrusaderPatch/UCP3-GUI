@@ -127,6 +127,11 @@ extensions.extension.shell.parent: "A telepített bővítményt tartalmazó mapp
 extensions.extension.shell.reveal: "Telepített bővítmény megjelenítése a Fájlkezelőben"
 extensions.update.available: "Frissítés elérhető: {{version}}"
 extensions.update.statusbar: "Ennek a verziónak a telepítése a függőségeivel, és átváltás rá"
+extensions.update.all: "Összes frissítése"
+extensions.update.all.statusbar: "Az összes elérhető frissítés telepítése a függőségeivel, és átváltás rájuk"
+extensions.update.all.none: "Minden telepített tartalom naprakész"
+extensions.update.all.confirm: "Ezek a frissítések a függőségeikkel együtt települnek, majd a GUI újratölt:\n\n{{list}}"
+extensions.update.all.done: "Frissítések telepítve"
 
 # -- Content / Conflict overlay (opened from the exclamation mark on an extension row) --
 extensions.conflict.qualifier.unspecified: "Nincs megadva"

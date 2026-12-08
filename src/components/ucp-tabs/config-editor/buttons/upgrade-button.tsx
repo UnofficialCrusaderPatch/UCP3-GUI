@@ -21,11 +21,15 @@ import { saveStateChanges } from 'function/extensions/save-state';
 import { makeToast, ToastType } from 'components/toasts/toasts-display';
 import { STATUS_BAR_MESSAGE_ATOM } from 'components/footer/footer';
 
-/** `names` are resolved to their highest versions; other active versions stay. */
+/**
+ * `names` are resolved to their highest versions; other active versions stay.
+ * `confirmed` skips the list question and the toast of a caller that has its own.
+ */
 async function upgradeExtensionsCallback(
   availableUpgrades: { extension: Extension; upgrades: Extension[] }[],
   interactive?: boolean,
   names = availableUpgrades.map((au) => au.extension.name),
+  confirmed = false,
 ) {
   // Nothing to be done
   if (availableUpgrades.length === 0) return;
@@ -36,7 +40,7 @@ async function upgradeExtensionsCallback(
       `${au.extension.name}@${au.extension.version} => ${au.upgrades[0].version}`,
   );
   // TODO: list config changes to occur and dependency changes to occur
-  if (interactive) {
+  if (interactive && !confirmed) {
     const confirmation = await showModalOkCancel({
       title: 'extensions.upgrade.confirmation.title',
       message: {
@@ -114,11 +118,12 @@ async function upgradeExtensionsCallback(
   getStore().set(EXTENSION_STATE_INTERFACE_ATOM, res);
   getStore().set(CONFIG_EXTENSIONS_DIRTY_STATE_ATOM, true);
 
-  makeToast({
-    title: 'extensions.upgrade.toast.success.title',
-    body: 'extensions.upgrade.toast.success.body',
-    type: ToastType.INFO,
-  });
+  if (!confirmed)
+    makeToast({
+      title: 'extensions.upgrade.toast.success.title',
+      body: 'extensions.upgrade.toast.success.body',
+      type: ToastType.INFO,
+    });
 }
 
 function UpgradeButton(props: React.ButtonHTMLAttributes<HTMLButtonElement>) {

@@ -127,6 +127,11 @@ extensions.extension.shell.parent: "打开已安装扩展所在的文件夹"
 extensions.extension.shell.reveal: "在文件资源管理器中显示已安装的扩展"
 extensions.update.available: "有可用更新：{{version}}"
 extensions.update.statusbar: "安装此版本及其依赖项并切换到该版本"
+extensions.update.all: "全部更新"
+extensions.update.all.statusbar: "安装所有可用更新及其依赖项并切换到新版本"
+extensions.update.all.none: "所有已安装内容均为最新"
+extensions.update.all.confirm: "将安装以下更新及其依赖项，然后 GUI 会重新加载：\n\n{{list}}"
+extensions.update.all.done: "更新已安装"
 
 # -- Content / Conflict overlay (opened from the exclamation mark on an extension row) --
 extensions.conflict.qualifier.unspecified: "未指定"

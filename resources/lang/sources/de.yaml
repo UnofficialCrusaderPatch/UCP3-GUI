@@ -127,6 +127,11 @@ extensions.extension.shell.parent: Übergeordneten Ordner der installierten Erwe
 extensions.extension.shell.reveal: Installierte Erweiterung im Explorer anzeigen
 extensions.update.available: "Update verfügbar: {{version}}"
 extensions.update.statusbar: "Diese Version mit Abhängigkeiten installieren und darauf wechseln"
+extensions.update.all: "Alle aktualisieren"
+extensions.update.all.statusbar: "Alle verfügbaren Updates mit Abhängigkeiten installieren und darauf wechseln"
+extensions.update.all.none: "Alle installierten Inhalte sind aktuell"
+extensions.update.all.confirm: "Diese Updates werden mit ihren Abhängigkeiten installiert, danach lädt die GUI neu:\n\n{{list}}"
+extensions.update.all.done: "Updates installiert"
 
 # -- Content / Conflict overlay (opened from the exclamation mark on an extension row) --
 extensions.conflict.qualifier.unspecified: "Nicht festgelegt"

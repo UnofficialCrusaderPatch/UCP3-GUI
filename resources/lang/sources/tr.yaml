@@ -127,6 +127,11 @@ extensions.extension.shell.parent: "Kurulu uzantının bulunduğu klasörü aç"
 extensions.extension.shell.reveal: "Kurulu uzantıyı Dosya Gezgini’nde göster"
 extensions.update.available: "Güncelleme mevcut: {{version}}"
 extensions.update.statusbar: "Bu sürümü bağımlılıklarıyla kur ve ona geç"
+extensions.update.all: "Tümünü güncelle"
+extensions.update.all.statusbar: "Mevcut tüm güncellemeleri bağımlılıklarıyla kur ve onlara geç"
+extensions.update.all.none: "Kurulu tüm içerik güncel"
+extensions.update.all.confirm: "Bu güncellemeler bağımlılıklarıyla kurulur, ardından GUI yeniden yüklenir:\n\n{{list}}"
+extensions.update.all.done: "Güncellemeler kuruldu"
 
 # -- Content / Conflict overlay (opened from the exclamation mark on an extension row) --
 extensions.conflict.qualifier.unspecified: "Belirtilmemiş"

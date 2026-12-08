@@ -127,6 +127,11 @@ extensions.extension.shell.parent: "باز کردن پوشهٔ دربرگیرن�
 extensions.extension.shell.reveal: "نمایش افزونهٔ نصب‌شده در مرورگر فایل"
 extensions.update.available: "به‌روزرسانی موجود است: {{version}}"
 extensions.update.statusbar: "نصب این نسخه با وابستگی‌هایش و جایگزینی نسخهٔ فعلی"
+extensions.update.all: "به‌روزرسانی همه"
+extensions.update.all.statusbar: "نصب همهٔ به‌روزرسانی‌های موجود با وابستگی‌هایشان و جایگزینی نسخه‌های فعلی"
+extensions.update.all.none: "همهٔ محتوای نصب‌شده به‌روز است"
+extensions.update.all.confirm: "این به‌روزرسانی‌ها با وابستگی‌هایشان نصب می‌شوند و سپس GUI دوباره بارگذاری می‌شود:\n\n{{list}}"
+extensions.update.all.done: "به‌روزرسانی‌ها نصب شدند"
 
 # -- Content / Conflict overlay (opened from the exclamation mark on an extension row) --
 extensions.conflict.qualifier.unspecified: "نامشخص"

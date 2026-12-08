@@ -127,6 +127,11 @@ extensions.extension.shell.parent: "Открыть папку с установ�
 extensions.extension.shell.reveal: "Показать установленное расширение в Проводнике"
 extensions.update.available: "Доступно обновление: {{version}}"
 extensions.update.statusbar: "Установить эту версию с зависимостями и переключиться на неё"
+extensions.update.all: "Обновить всё"
+extensions.update.all.statusbar: "Установить все доступные обновления с зависимостями и переключиться на них"
+extensions.update.all.none: "Всё установленное содержимое актуально"
+extensions.update.all.confirm: "Эти обновления будут установлены с зависимостями, затем GUI перезагрузится:\n\n{{list}}"
+extensions.update.all.done: "Обновления установлены"
 
 # -- Content / Conflict overlay (opened from the exclamation mark on an extension row) --
 extensions.conflict.qualifier.unspecified: "Не указано"

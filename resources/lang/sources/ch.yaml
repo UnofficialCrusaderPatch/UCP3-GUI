@@ -456,6 +456,8 @@ discovery.tag.sounds: "音效"
 discovery.tag.textures: "纹理"
 discovery.tag.tools: "工具"
 discovery.tagFilter: "标签筛选"
+discovery.versions.collapse: "隐藏 {{name}} 的其他版本"
+discovery.versions.expand: "显示 {{name}} 的其他版本"
 discovery.wholeWords: "整词"
 discovery.wholeWords.help: "仅匹配完整词语，不匹配词语片段或拼写错误"
 

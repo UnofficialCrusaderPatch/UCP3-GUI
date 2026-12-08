@@ -1,5 +1,6 @@
 import { useEffect, useMemo } from 'react';
 import { useAtom, useAtomValue } from 'jotai';
+import { rcompare, valid } from 'semver';
 import { ExclamationCircleFill } from 'react-bootstrap-icons';
 import { ContentManagerToolbar } from './content-manager-toolbar';
 import { ContentElementView } from './content-element/content-element-view';
@@ -51,6 +52,24 @@ function StatusElement({ children }: { children: any }) {
   );
 }
 
+/** One entry per name, newest version first, in the order the names first appear. */
+function byName(elements: ContentElement[]) {
+  const names = new Map<string, ContentElement[]>();
+  elements.forEach((element) =>
+    names.set(element.definition.name, [
+      ...(names.get(element.definition.name) ?? []),
+      element,
+    ]),
+  );
+  return [...names.values()].map((versions) =>
+    versions.sort((a, b) =>
+      valid(a.definition.version) && valid(b.definition.version)
+        ? rcompare(a.definition.version, b.definition.version)
+        : 0,
+    ),
+  );
+}
+
 /* eslint-disable import/prefer-default-export */
 export function ContentManager() {
   // Removal checks run in the background for each install state
@@ -78,13 +97,22 @@ export function ContentManager() {
     family: content.definition.family,
     content,
   });
-  const visible = filteredElements
-    .filter((element) => discovery.results.has(createExtensionID(element)))
-    .sort(
-      (a, b) =>
-        discovery.results.get(createExtensionID(b))!.score -
-        discovery.results.get(createExtensionID(a))!.score,
-    );
+  const visibleVersions = byName(
+    filteredElements
+      .filter((element) => discovery.results.has(createExtensionID(element)))
+      .sort(
+        (a, b) =>
+          discovery.results.get(createExtensionID(b))!.score -
+          discovery.results.get(createExtensionID(a))!.score,
+      ),
+  );
+  const visible = visibleVersions.map(([newest]) => newest);
+  const olderVersions = new Map(
+    visibleVersions.map(([newest, ...older]) => [
+      createExtensionID(newest),
+      older.map(item),
+    ]),
+  );
   const interfaceState = useAtomValue(CONTENT_INTERFACE_STATE_ATOM);
 
   const [{ isPending, isError, isPaused, isFetching, error }] =
@@ -130,11 +158,14 @@ export function ContentManager() {
   const elements = (
     <FamilyList
       items={visible.map(item)}
-      available={allElements
-        .filter((element) => shownTypes.includes(element.definition.type))
-        .map(item)}
+      available={byName(
+        allElements.filter((element) =>
+          shownTypes.includes(element.definition.type),
+        ),
+      ).map(([newest]) => item(newest))}
       scope="store"
       heads={({ id }) => familyModules.has(id)}
+      versions={({ id }) => olderVersions.get(id) ?? []}
       searching={Boolean(
         contentFilters.search.trim() || contentFilters.tags.length,
       )}

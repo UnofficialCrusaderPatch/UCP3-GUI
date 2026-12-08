@@ -456,6 +456,8 @@ discovery.tag.sounds: "Hangok"
 discovery.tag.textures: "Textúrák"
 discovery.tag.tools: "Eszközök"
 discovery.tagFilter: "Címkeszűrő"
+discovery.versions.collapse: "{{name}} további verzióinak elrejtése"
+discovery.versions.expand: "{{name}} további verzióinak megjelenítése"
 discovery.wholeWords: "Egész szavak"
 discovery.wholeWords.help: "Csak teljes szavak keresése, szórészletek és elírások nélkül"
 

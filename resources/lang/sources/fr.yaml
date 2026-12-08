@@ -456,6 +456,8 @@ discovery.tag.sounds: "Sons"
 discovery.tag.textures: "Textures"
 discovery.tag.tools: "Outils"
 discovery.tagFilter: "Étiquettes"
+discovery.versions.collapse: "Masquer les autres versions de {{name}}"
+discovery.versions.expand: "Afficher les autres versions de {{name}}"
 discovery.wholeWords: "Mots entiers"
 discovery.wholeWords.help: "Rechercher des mots entiers, sans fragments ni fautes de frappe"
 

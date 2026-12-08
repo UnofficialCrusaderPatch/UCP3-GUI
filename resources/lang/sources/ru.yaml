@@ -456,6 +456,8 @@ discovery.tag.sounds: "Звуки"
 discovery.tag.textures: "Текстуры"
 discovery.tag.tools: "Инструменты"
 discovery.tagFilter: "Метки"
+discovery.versions.collapse: "Скрыть другие версии {{name}}"
+discovery.versions.expand: "Показать другие версии {{name}}"
 discovery.wholeWords: "Целые слова"
 discovery.wholeWords.help: "Искать только целые слова, без частей слов и опечаток"
 

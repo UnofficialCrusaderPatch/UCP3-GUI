@@ -456,6 +456,8 @@ discovery.tag.sounds: "صداها"
 discovery.tag.textures: "بافت‌ها"
 discovery.tag.tools: "ابزارها"
 discovery.tagFilter: "فیلتر برچسب"
+discovery.versions.collapse: "پنهان کردن نسخه‌های دیگر {{name}}"
+discovery.versions.expand: "نمایش نسخه‌های دیگر {{name}}"
 discovery.wholeWords: "واژهٔ کامل"
 discovery.wholeWords.help: "فقط واژه‌های کامل؛ بدون بخش‌های واژه یا غلط املایی"
 

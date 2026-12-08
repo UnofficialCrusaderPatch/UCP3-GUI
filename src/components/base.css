@@ -24,7 +24,7 @@ body {
   --bs-font-sans-serif: var(--ucp-main-font);
 }
 
-:is(.modal, .toast, .tooltip) {
+:is(.modal, .toast, .tooltip, .form-control, .form-select) {
   --bs-body-bg: var(--ucp-menu-shade);
   --bs-body-color: var(--ucp-main-text);
   --bs-border-color: var(--ucp-leather);

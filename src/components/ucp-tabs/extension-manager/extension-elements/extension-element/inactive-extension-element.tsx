@@ -19,9 +19,17 @@ export function InactiveExtensionsElement(props: {
   familyRow?: FamilyRow;
   displayName?: string;
   selectedExtension?: Extension;
+  /** The extension whose version and update the row shows, instead of its own. */
+  versionOf?: Extension;
 }) {
-  const { exts, familyToggle, familyRow, displayName, selectedExtension } =
-    props;
+  const {
+    exts,
+    familyToggle,
+    familyRow,
+    displayName,
+    selectedExtension,
+    versionOf,
+  } = props;
 
   if (exts.length === 0) {
     throw Error(`no extensions`);
@@ -71,7 +79,10 @@ export function InactiveExtensionsElement(props: {
       displayName={displayName ?? familyRow?.displayName}
       actionDisabled={familyRow?.selected}
       ext={ext}
-      fixedVersion={!!selectedExtension || availableVersions.length <= 1}
+      fixedVersion={
+        !!selectedExtension || !!versionOf || availableVersions.length <= 1
+      }
+      versionOf={versionOf}
       active={false}
       movability={{ up: false, down: false }}
       buttonText={familyRow ? familyButtonText : 'activate'}

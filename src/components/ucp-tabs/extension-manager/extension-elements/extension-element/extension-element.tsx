@@ -48,6 +48,8 @@ export function ExtensionElement(props: {
   familyToggle?: ReactNode;
   displayName?: string;
   actionDisabled?: boolean;
+  /** The extension whose version and update the row shows, instead of `ext`. */
+  versionOf?: Extension;
 }) {
   const {
     ext,
@@ -64,8 +66,10 @@ export function ExtensionElement(props: {
     familyToggle,
     displayName: displayNameOverride,
     actionDisabled,
+    versionOf,
   } = props;
   const { name, version, author } = ext.definition;
+  const shown = versionOf ?? ext;
   const displayName = displayNameOverride ?? ext.definition['display-name'];
 
   const arrows = active ? (
@@ -116,7 +120,7 @@ export function ExtensionElement(props: {
   );
 
   const availableVersions = fixedVersion
-    ? versions[name].filter((v) => v === ext.version)
+    ? versions[shown.name].filter((v) => v === shown.version)
     : versions[name];
 
   const [preferredVersions, setPreferredVersions] = useAtom(
@@ -124,10 +128,10 @@ export function ExtensionElement(props: {
   );
 
   const preferredVersion = fixedVersion
-    ? ext.version
+    ? shown.version
     : (preferredVersions[name] ?? availableVersions[0]);
 
-  const update = useAtomValue(CONTENT_UPDATES_ATOM).get(name);
+  const update = useAtomValue(CONTENT_UPDATES_ATOM).get(shown.name);
   const busy = useAtomValue(BUSY_CONTENT_COUNT) > 0;
   const setStatusBarMessage = useSetAtom(STATUS_BAR_MESSAGE_ATOM);
   const updateButton = update ? (
@@ -161,7 +165,7 @@ export function ExtensionElement(props: {
         }}
       >
         {availableVersions.map((v) => (
-          <option key={`${name}-${v}`} value={v}>
+          <option key={`${shown.name}-${v}`} value={v}>
             {v}
           </option>
         ))}

@@ -2,7 +2,7 @@
 .description-page-back {
   margin: 0.2rem;
   padding: 0.3rem 0.6rem;
-  border: 1px solid #65543d;
+  border: 1px solid var(--ucp-leather);
   border-radius: 4px;
   background: rgba(255, 255, 255, 0.35);
   color: inherit;
@@ -38,7 +38,7 @@
 }
 
 .description-hint {
-  --hint-ink: #65543d;
+  --hint-ink: var(--ucp-leather);
   --hint-scroll: #f1dfb0;
   --hint-scroll-open: #d9b35a;
   --hint-cord-open: #8b2a1d;
@@ -82,7 +82,7 @@
   display: block;
   margin: 0.2rem 0.2rem 0.5rem;
   padding: 0.3rem 0.6rem;
-  border-left: 3px solid #65543d;
+  border-left: 3px solid var(--ucp-leather);
   background: rgba(255, 255, 255, 0.35);
 }
 

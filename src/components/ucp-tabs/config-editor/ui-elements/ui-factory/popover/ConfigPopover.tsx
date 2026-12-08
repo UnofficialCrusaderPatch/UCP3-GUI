@@ -68,13 +68,7 @@ export function ConfigPopover(props: {
           {...prps}
           onMouseEnter={hover.enter}
           onMouseLeave={hover.leave}
-          style={{
-            position: 'absolute',
-            backgroundColor: '#c7a464',
-            borderRadius: '5px',
-            // backgroundColor: 'white',
-            ...prps.style,
-          }}
+          style={{ position: 'absolute', ...prps.style }}
         >
           {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events,
       jsx-a11y/click-events-have-key-events, jsx-a11y/interactive-supports-focus */}

@@ -6,7 +6,7 @@
   font-size: 16px;
   padding: 4px 16px;
   margin-right: 5px;
-  color: white !important;
+  color: var(--ucp-main-text) !important;
   border: none !important;
 }
 
@@ -15,16 +15,16 @@
   width: 1.2em;
   margin-top: auto;
   margin-bottom: auto;
-  color: white;
+  color: var(--ucp-main-text);
 }
 
 .dark-dropdown {
   background-color: var(--ucp-menu-shade);
-  color: white !important;
+  color: var(--ucp-main-text) !important;
   border: none !important;
 }
 
 .dark-dropdown option {
   background-color: rgba(0, 0, 0, 0.8) !important;
-  color: white;
+  color: var(--ucp-main-text);
 }

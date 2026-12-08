@@ -11,8 +11,9 @@ export function warnLoadedConfigurationChanges(
   savedFull: Configuration | undefined,
   full: Configuration,
 ) {
+  // Only saved values count; keys the saved file lacks are filled silently.
   const changedUrls = (before: Configuration, after: Configuration) =>
-    [...new Set([...Object.keys(before), ...Object.keys(after)])].filter(
+    Object.keys(before).filter(
       (url) => !deepEqual(before[url], after[url], { strict: true }),
     );
   const preferenceChanges = changedUrls(savedPreferences, preferences);

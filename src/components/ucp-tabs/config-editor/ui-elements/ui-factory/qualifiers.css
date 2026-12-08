@@ -5,7 +5,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: #000;
+  color: var(--ucp-ink);
   margin: 0;
   display: inline-flex;
   align-items: center;
@@ -83,7 +83,7 @@
   border: 0;
   border-radius: 5px;
   background: transparent;
-  color: #000;
+  color: var(--ucp-ink);
   display: flex;
 }
 .qualifier-reset svg {
@@ -101,8 +101,8 @@
 .qualifier-reset-overlay[data-row-hovered='true'] > .qualifier-reset,
 .qualifier-reset:hover,
 .qualifier-reset:focus-visible {
-  color: #000;
-  background: #c7a464;
+  color: var(--ucp-ink);
+  background: var(--ucp-gold);
 }
 
 .qualifier-control img {

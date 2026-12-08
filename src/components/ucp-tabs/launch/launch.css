@@ -26,7 +26,7 @@
   padding: 8px;
   display: flex;
   flex-direction: column;
-  color: black;
+  color: var(--ucp-ink);
 
   & input {
     height: 2em;

@@ -468,7 +468,7 @@ extensions.config.viewer.title: "نمایشگر فایل پیکربندی"
 
 # -- Shared / Profiles and Apply (loading, importing, exporting and applying a configuration) --
 config.load.changed.game: "تنظیم بازی"
-config.load.changed.message: "برخی تنظیمات ذخیره‌شده با پیکربندی افزونه‌های فعال متفاوت است. ترجیحات ناسازگار اصلاح شده‌اند. تغییرات زیر را بررسی کنید؛ بخش شخصی‌سازی اکنون تنظیماتی را نشان می‌دهد که برای بازی ذخیره خواهند شد. برای به‌روزرسانی فایل روی دیسک، اعمال یا ذخیره کنید."
+config.load.changed.message: "افزونه‌های فعال برخی از تنظیمات ذخیره‌شده شما را تغییر دادند. بخش شخصی‌سازی مقادیر جدید را نشان می‌دهد؛ اعمال یا ذخیره آن‌ها را در فایل می‌نویسد."
 config.load.changed.preference: "ترجیح ذخیره‌شده"
 config.load.changed.title: "تنظیمات بارگذاری‌شده تغییر کرد"
 config.load.changed.unset: "تنظیم نشده"

@@ -163,9 +163,13 @@ export function isUpdate(ce: ContentElement) {
  * root and default member, with their missing dependencies. After the reload
  * that discovers them, active older versions are upgraded in place together with
  * the new versions' dependencies, and old versions are removed when "Remove old
- * versions after an update" is on.
+ * versions after an update" is on. `confirmed` skips the reload and upgrade
+ * questions; true when the updates installed.
  */
-export async function updateContentCallback(selection: ContentElement[]) {
+export async function updateContentCallback(
+  selection: ContentElement[],
+  confirmed = false,
+) {
   const store = getStore();
   const updates = [
     ...selection,
@@ -186,12 +190,13 @@ export async function updateContentCallback(selection: ContentElement[]) {
   );
   if (
     !installed ||
-    !(await showModalOkCancel({
-      title: 'extensions.reload.required.title',
-      message: 'extensions.reload.required.message',
-    }))
+    (!confirmed &&
+      !(await showModalOkCancel({
+        title: 'extensions.reload.required.title',
+        message: 'extensions.reload.required.message',
+      })))
   )
-    return;
+    return false;
   await reloadCurrentGameFolder();
   // A profile waiting for a family choice is not loaded yet; the Upgrade button covers it.
   if (wasActive && !store.get(PROFILE_NOT_LOADED_ATOM)) {
@@ -209,10 +214,16 @@ export async function updateContentCallback(selection: ContentElement[]) {
       ({ upgrades: [next] }) =>
         state.tree.copy().extensionDependenciesFor(next).extensions ?? [],
     );
-    await upgradeExtensionsCallback(upgrades, true, [
-      ...upgrades.map(({ extension }) => extension.name),
-      ...closure.map((ext) => ext.name),
-    ]);
+    await upgradeExtensionsCallback(
+      upgrades,
+      true,
+      [
+        ...upgrades.map(({ extension }) => extension.name),
+        ...closure.map((ext) => ext.name),
+      ],
+      confirmed,
+    );
   }
   await removeOldVersions(names);
+  return true;
 }

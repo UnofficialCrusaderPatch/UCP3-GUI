@@ -6,6 +6,7 @@ import {
   LAST_CLICKED_CONTENT_ATOM,
 } from './state/atoms';
 import { UninstallButton } from './buttons/uninstall-button';
+import { UpdateAllButton } from './buttons/update-all-button';
 import {
   KEPT_VERSIONS_ATOM,
   REMOVE_OLD_VERSIONS_ATOM,
@@ -60,7 +61,8 @@ export function ContentManagerToolbar() {
           }}
         />
       )}
-      <div className="extension-manager-control__box__buttons--apply-button">
+      <div className="extension-manager-control__box__buttons--apply-button d-flex gap-2">
+        <UpdateAllButton />
         {containsInstalled ? <UninstallButton /> : <InstallButton />}
       </div>
     </div>

@@ -213,6 +213,14 @@ config.qualifier.suggested: "Рекомендуется"
 config.search: "Поиск"
 config.table.of.contents: "Содержание"
 
+# -- Customisations / Categories (section names that extensions share) --
+config.category.ai: "ИИ"
+config.category.balance_changes: "Изменения баланса"
+config.category.bugfixes: "Исправления ошибок"
+config.category.fixes: "Исправления"
+config.category.improvements: "Улучшения"
+config.category.qol: "Удобство игры"
+
 # -- Customisations / Plugin export (create-plugin dialog) --
 modal.create.plugin.author: "Автор плагина:"
 modal.create.plugin.modpack: "Также создайть модпак"

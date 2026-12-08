@@ -213,6 +213,14 @@ config.qualifier.suggested: "پیشنهادی"
 config.search: "جستجو"
 config.table.of.contents: "فهرست مطالب"
 
+# -- Customisations / Categories (section names that extensions share) --
+config.category.ai: "هوش مصنوعی"
+config.category.balance_changes: "تغییرات توازن"
+config.category.bugfixes: "رفع خطاها"
+config.category.fixes: "اصلاحات"
+config.category.improvements: "بهبودها"
+config.category.qol: "سهولت استفاده"
+
 # -- Customisations / Plugin export (create-plugin dialog) --
 modal.create.plugin.author: "سازندهٔ پلاگین:"
 modal.create.plugin.modpack: "همچنین یک بستهٔ مود ایجاد کن"

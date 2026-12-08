@@ -213,6 +213,14 @@ config.qualifier.suggested: "建议"
 config.search: "搜索"
 config.table.of.contents: "目录"
 
+# -- Customisations / Categories (section names that extensions share) --
+config.category.ai: "AI"
+config.category.balance_changes: "平衡调整"
+config.category.bugfixes: "错误修复"
+config.category.fixes: "修正"
+config.category.improvements: "改进"
+config.category.qol: "便利性改进"
+
 # -- Customisations / Plugin export (create-plugin dialog) --
 modal.create.plugin.author: "插件作者："
 modal.create.plugin.modpack: "同时创建模组包"

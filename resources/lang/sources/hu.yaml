@@ -213,6 +213,14 @@ config.qualifier.suggested: "Javasolt"
 config.search: "Keresés"
 config.table.of.contents: "Tartalomjegyzék"
 
+# -- Customisations / Categories (section names that extensions share) --
+config.category.ai: "MI"
+config.category.balance_changes: "Egyensúlymódosítások"
+config.category.bugfixes: "Hibajavítások"
+config.category.fixes: "Javítások"
+config.category.improvements: "Fejlesztések"
+config.category.qol: "Kényelmi funkciók"
+
 # -- Customisations / Plugin export (create-plugin dialog) --
 modal.create.plugin.author: "Bővítmény szerzője:"
 modal.create.plugin.modpack: "Modcsomag létrehozása is"

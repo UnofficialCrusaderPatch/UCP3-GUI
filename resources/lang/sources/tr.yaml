@@ -213,6 +213,14 @@ config.qualifier.suggested: "Önerilen"
 config.search: "Ara"
 config.table.of.contents: "İçindekiler"
 
+# -- Customisations / Categories (section names that extensions share) --
+config.category.ai: "Yapay zekâ"
+config.category.balance_changes: "Denge değişiklikleri"
+config.category.bugfixes: "Hata düzeltmeleri"
+config.category.fixes: "Düzeltmeler"
+config.category.improvements: "İyileştirmeler"
+config.category.qol: "Kullanım kolaylığı"
+
 # -- Customisations / Plugin export (create-plugin dialog) --
 modal.create.plugin.author: "Eklenti yazarı:"
 modal.create.plugin.modpack: "Ayrıca bir mod paketi oluştur"

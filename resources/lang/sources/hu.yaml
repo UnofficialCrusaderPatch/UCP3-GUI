@@ -468,7 +468,7 @@ extensions.config.viewer.title: "Konfigurációs fájl nézet"
 
 # -- Shared / Profiles and Apply (loading, importing, exporting and applying a configuration) --
 config.load.changed.game: "Játékbeállítás"
-config.load.changed.message: "Egyes mentett beállítások eltérnek az aktív bővítmények konfigurációjától. Az ütköző beállításokat javítottuk. Ellenőrizd az alábbi változásokat; a Testreszabás most a játékhoz mentendő értékeket mutatja. Alkalmazd vagy mentsd a beállításokat a lemezen lévő fájl frissítéséhez."
+config.load.changed.message: "Az aktív bővítmények módosították néhány mentett beállításodat. A Testreszabás mutatja az új értékeket; az Alkalmazás vagy a Mentés beírja őket a fájlba."
 config.load.changed.preference: "Mentett beállítás"
 config.load.changed.title: "A betöltött beállítások megváltoztak"
 config.load.changed.unset: "nincs megadva"

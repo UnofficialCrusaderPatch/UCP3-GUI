@@ -468,7 +468,7 @@ extensions.config.viewer.title: "Config File Viewer"
 
 # -- Shared / Profiles and Apply (loading, importing, exporting and applying a configuration) --
 config.load.changed.game: "Game setting"
-config.load.changed.message: "Some saved settings differ from the configuration produced by the active extensions. Conflicting saved preferences have been repaired. Review the changes below; Customisations now shows the settings that will be saved for the game. Apply or save to update the file on disk."
+config.load.changed.message: "The active extensions changed some of your saved settings. Customisations shows the new values; Apply or Save writes them to the file."
 config.load.changed.preference: "Saved preference"
 config.load.changed.title: "Loaded settings changed"
 config.load.changed.unset: "not set"

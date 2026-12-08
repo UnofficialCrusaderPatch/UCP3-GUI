@@ -208,6 +208,14 @@ config.qualifier.suggested: "Suggéré"
 config.search: "Chercher"
 config.table.of.contents: "Table des matières"
 
+# -- Customisations / Categories (section names that extensions share) --
+config.category.ai: "IA"
+config.category.balance_changes: "Modifications de l'équilibrage"
+config.category.bugfixes: "Corrections de bugs"
+config.category.fixes: "Correctifs"
+config.category.improvements: "Améliorations"
+config.category.qol: "Qualité de vie"
+
 # -- Customisations / Plugin export (create-plugin dialog) --
 modal.create.plugin.author: "Auteur du plugin :"
 modal.create.plugin.modpack: "Créer aussi un modpack"

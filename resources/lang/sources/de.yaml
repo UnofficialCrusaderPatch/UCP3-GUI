@@ -208,6 +208,14 @@ config.qualifier.suggested: "Vorgeschlagen"
 config.search: "Suchen"
 config.table.of.contents: "Inhaltsverzeichnis"
 
+# -- Customisations / Categories (section names that extensions share) --
+config.category.ai: "KI"
+config.category.balance_changes: "Balance-Änderungen"
+config.category.bugfixes: "Fehlerkorrekturen"
+config.category.fixes: "Korrekturen"
+config.category.improvements: "Verbesserungen"
+config.category.qol: "Komfort"
+
 # -- Customisations / Plugin export (create-plugin dialog) --
 modal.create.plugin.author: "Plugin-Autor:"
 modal.create.plugin.modpack: "Auch Mod-Pack erstellen"

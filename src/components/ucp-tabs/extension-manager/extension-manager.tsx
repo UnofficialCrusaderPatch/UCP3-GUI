@@ -172,6 +172,11 @@ export default function ExtensionManager() {
         familyRow={ext.type === 'module' ? undefined : familyRow}
         displayName={familyRow?.displayName}
         selectedExtension={familyRow && ext.type !== 'module' ? ext : undefined}
+        versionOf={
+          familyRow && ext.type === 'module'
+            ? moduleFamilyDefault(ext, extensionsState.extensions)?.member
+            : undefined
+        }
         exts={extensionsState.extensions.filter(
           (entry) => entry.name === ext.name,
         )}

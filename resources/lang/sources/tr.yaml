@@ -456,6 +456,8 @@ discovery.tag.sounds: "Sesler"
 discovery.tag.textures: "Dokular"
 discovery.tag.tools: "Araçlar"
 discovery.tagFilter: "Etiket filtresi"
+discovery.versions.collapse: "{{name}} için diğer sürümleri gizle"
+discovery.versions.expand: "{{name}} için diğer sürümleri göster"
 discovery.wholeWords: "Tam sözcük"
 discovery.wholeWords.help: "Yalnızca tam sözcükleri eşleştir; sözcük parçalarını ve yazım hatalarını eşleştirme"
 

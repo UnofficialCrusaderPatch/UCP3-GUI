@@ -1,17 +1,15 @@
-.toast {
-}
-
-.toast-info {
+.toast a {
+  color: inherit;
 }
 
 .toast-warn {
-  background-color: color-mix(in srgb, lightsalmon, transparent 15%);
+  --bs-toast-header-bg: var(--ucp-warning);
 }
 
 .toast-error {
-  background-color: color-mix(in srgb, lightcoral, transparent 15%);
+  --bs-toast-header-bg: var(--ucp-danger);
 }
 
 .toast-success {
-  background-color: color-mix(in srgb, lightgreen, transparent 15%);
+  --bs-toast-header-bg: var(--ucp-success);
 }

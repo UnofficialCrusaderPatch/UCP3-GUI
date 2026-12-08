@@ -1,28 +1,10 @@
-:root {
-  --bs-modal-width-wide: 750px;
+.modal.wide .modal-dialog {
+  max-width: 750px;
 }
 
-.ucp-modal.wide .modal-dialog {
-  max-width: var(--bs-modal-width-wide);
-}
-
-.ucp-modal .modal-footer {
-  padding: calc(var(--bs-modal-padding) - var(--bs-modal-footer-gap));
-}
-
-/* Launcher frame and colours, for dialogs and boxes that opt in */
-.ucp-modal-textured {
-  background-color: var(--ucp-main-brown);
-  color: var(--bs-light);
-  border-radius: 0;
-}
-
-.ucp-modal-textured :is(.modal-header, .modal-footer) {
-  border: none;
-}
-
-.ucp-modal-textured .modal-footer .ucp-button {
+.modal-footer .ucp-button {
   min-width: 100px;
-  margin: 0 0 0 0.5rem;
+  margin: 0;
+  margin-inline-start: 0.5rem;
   padding: 2px 12px;
 }

@@ -4,7 +4,7 @@
 
   background-color: rgba(245, 245, 227, 0.42);
   border: 2px solid rgba(0, 0, 0, 0);
-  color: black;
+  color: var(--ucp-ink);
   margin: 2px 0 2px 0;
   padding: 0 2px 0 2px;
 }
@@ -43,7 +43,7 @@
 
 .extension-version-dropdown:disabled {
   appearance: none;
-  color: black;
+  color: var(--ucp-ink);
 }
 
 .disable-arrow-trash-button {

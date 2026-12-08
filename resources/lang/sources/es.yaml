@@ -476,7 +476,7 @@ extensions.config.viewer.title: "Visor del archivo de configuración"
 
 # -- Shared / Profiles and Apply (loading, importing, exporting and applying a configuration) --
 config.load.changed.game: "Ajuste del juego"
-config.load.changed.message: "Algunos ajustes guardados difieren de la configuración de las extensiones activas. Se han corregido las preferencias incompatibles. Revisa los cambios siguientes; Personalizaciones muestra los ajustes que se guardarán para el juego. Aplica o guarda para actualizar el archivo en disco."
+config.load.changed.message: "Las extensiones activas cambiaron algunos de tus ajustes guardados. Personalizaciones muestra los valores nuevos; Aplicar o Guardar los escribe en el archivo."
 config.load.changed.preference: "Preferencia guardada"
 config.load.changed.title: "Ajustes cargados modificados"
 config.load.changed.unset: "sin definir"

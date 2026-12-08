@@ -16,7 +16,7 @@
 }
 
 .credits-title {
-  color: white;
+  color: var(--ucp-main-text);
 }
 
 .credits-text-box {
@@ -28,7 +28,7 @@
 /* TODO: The current text is really hard to read, so either the font or the background need changes. */
 .credits-text {
   padding: 15px 10px;
-  color: black;
+  color: var(--ucp-ink);
 }
 
 .credits-close {

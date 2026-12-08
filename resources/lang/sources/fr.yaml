@@ -476,7 +476,7 @@ extensions.config.viewer.title: "Visionneuse du fichier de config"
 
 # -- Shared / Profiles and Apply (loading, importing, exporting and applying a configuration) --
 config.load.changed.game: "Paramètre du jeu"
-config.load.changed.message: "Certains paramètres enregistrés diffèrent de la configuration des extensions actives. Les préférences incompatibles ont été corrigées. Vérifiez les changements ci-dessous ; Personnalisation affiche les paramètres qui seront enregistrés pour le jeu. Appliquez ou enregistrez pour mettre à jour le fichier sur le disque."
+config.load.changed.message: "Les extensions actives ont modifié certains de vos paramètres enregistrés. Personnalisation affiche les nouvelles valeurs ; Appliquer ou Enregistrer les écrit dans le fichier."
 config.load.changed.preference: "Préférence enregistrée"
 config.load.changed.title: "Paramètres chargés modifiés"
 config.load.changed.unset: "non défini"

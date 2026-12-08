@@ -112,7 +112,7 @@ function TheToast(props: { id: string; state: ToastState }) {
           />
         </strong>
       </Toast.Header>
-      <Toast.Body className="text-dark">
+      <Toast.Body>
         {onClick ? (
           // eslint-disable-next-line jsx-a11y/anchor-is-valid, jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
           <a onClick={onClick} href="#">

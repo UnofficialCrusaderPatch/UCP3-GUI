@@ -476,7 +476,7 @@ extensions.config.viewer.title: "Konfigurationsdatei-Ansicht"
 
 # -- Shared / Profiles and Apply (loading, importing, exporting and applying a configuration) --
 config.load.changed.game: "Spieleinstellung"
-config.load.changed.message: "Einige gespeicherte Einstellungen weichen von der Konfiguration der aktiven Erweiterungen ab. Widersprüchliche Vorgaben wurden korrigiert. Prüfe die Änderungen unten; Anpassungen zeigt jetzt die Einstellungen, die für das Spiel gespeichert werden. Klicke auf Anwenden oder Speichern, um die Datei auf dem Datenträger zu aktualisieren."
+config.load.changed.message: "Die aktiven Erweiterungen haben einige deiner gespeicherten Einstellungen geändert. Anpassungen zeigt die neuen Werte; Anwenden oder Speichern schreibt sie in die Datei."
 config.load.changed.preference: "Gespeicherte Vorgabe"
 config.load.changed.title: "Geladene Einstellungen geändert"
 config.load.changed.unset: "nicht gesetzt"

@@ -288,7 +288,7 @@ content.installation.report.row: "Не удалось установить {{nam
 # -- Store / Old versions (remove-old-versions dialog) --
 store.removeOldVersions.dontWarn: "Больше не показывать (чтобы вернуть, выключите и снова включите опцию на вкладке «Магазин»)"
 store.removeOldVersions.keep: "Оставить"
-store.removeOldVersions.message: "Старые версии только что обновлённых расширений. «Ок» удалит их; их можно снова установить из Магазина. Сохранения, сделанные с ними, могут не загрузиться. «Отмена» сохранит их в этот раз."
+store.removeOldVersions.message: "Старые версии, которые ваша конфигурация не использует. «Ок» удалит их. Сохранения, сделанные с ними, могут не загрузиться. «Отмена» сохранит их в этот раз."
 store.removeOldVersions.off: "Автоматическое удаление выключено. «Ок» сохранит эти версии."
 store.removeOldVersions.progress: "Удаление старых версий… {{done}}/{{total}}"
 store.removeOldVersions.saves: "Сначала профиль будет сохранён, чтобы он их больше не использовал."

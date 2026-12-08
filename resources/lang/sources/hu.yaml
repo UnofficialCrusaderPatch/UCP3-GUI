@@ -288,7 +288,7 @@ content.installation.report.row: "{{name}} telepítése sikertelen: {{reason}}"
 # -- Store / Old versions (remove-old-versions dialog) --
 store.removeOldVersions.dontWarn: "Ne jelenjen meg többé (visszakapcsoláshoz kapcsold ki, majd be az opciót az Áruház lapon)"
 store.removeOldVersions.keep: "Megtartás"
-store.removeOldVersions.message: "A most frissített bővítmények régebbi verziói. A Rendben eltávolítja őket; az Áruházból újra telepítheted őket. A velük készült mentések lehet, hogy nem töltődnek be. A Mégse ezúttal megtartja őket."
+store.removeOldVersions.message: "Régebbi verziók, amelyeket a beállításaid nem használnak. A Rendben eltávolítja őket. A velük készült mentések lehet, hogy nem töltődnek be. A Mégse ezúttal megtartja őket."
 store.removeOldVersions.off: "Az automatikus eltávolítás ki van kapcsolva. A Rendben megtartja ezeket a verziókat."
 store.removeOldVersions.progress: "Régi verziók eltávolítása… {{done}}/{{total}}"
 store.removeOldVersions.saves: "Előbb a profil mentésre kerül, hogy ne használja őket."

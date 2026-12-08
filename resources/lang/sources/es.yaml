@@ -288,7 +288,7 @@ content.installation.report.row: "Error al instalar {{name}}: {{reason}}"
 # -- Store / Old versions (remove-old-versions dialog) --
 store.removeOldVersions.dontWarn: "No volver a mostrar (para recuperarlo, desactiva y activa la opción en la pestaña Tienda)"
 store.removeOldVersions.keep: "Conservar"
-store.removeOldVersions.message: "Versiones antiguas de las extensiones que acabas de actualizar. Ok las elimina; puedes volver a instalarlas desde la Tienda. Las partidas guardadas con ellas podrían no cargarse. Cancelar las conserva esta vez."
+store.removeOldVersions.message: "Versiones antiguas que tu configuración no usa. Ok las elimina. Las partidas guardadas con ellas podrían no cargarse. Cancelar las conserva esta vez."
 store.removeOldVersions.off: "La eliminación automática está desactivada. Ok conserva estas versiones."
 store.removeOldVersions.progress: "Eliminando versiones antiguas… {{done}}/{{total}}"
 store.removeOldVersions.saves: "Primero se guarda el perfil para que ya no las use."

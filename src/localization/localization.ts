@@ -1,5 +1,6 @@
 import { atom } from 'jotai';
 import { Atom } from 'jotai/vanilla';
+import { unwrap } from 'jotai/utils';
 import { ReactNode } from 'react';
 import {
   AVAILABLE_LANGUAGES_FILENAME,
@@ -154,6 +155,15 @@ const CURRENT_LOCALIZATION_ATOM = atom((get) => {
 
 // currently no reset without GUI reload
 export const AVAILABLE_LANGUAGES_ATOM = atom(loadAvailableLanguages);
+
+/** The GUI's texts in its language, English where it lacks a key; empty until loaded. */
+export const GUI_TEXTS_ATOM = unwrap(
+  atom(async (get) => ({
+    ...(await get(DEFAULT_LOCALIZATION_ATOM)),
+    ...(await get(CURRENT_LOCALIZATION_ATOM)),
+  })),
+  (previous): Record<string, string> => previous ?? {},
+);
 
 export const GUI_LOCALIZATION_ATOM: MessageResolverAtom = atom(async (get) =>
   createMessageResolver(

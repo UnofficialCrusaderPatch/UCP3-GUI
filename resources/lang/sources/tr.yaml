@@ -288,7 +288,7 @@ content.installation.report.row: "{{name}} kurulamadı: {{reason}}"
 # -- Store / Old versions (remove-old-versions dialog) --
 store.removeOldVersions.dontWarn: "Bunu bir daha gösterme (geri getirmek için Mağaza sekmesindeki seçeneği kapatıp açın)"
 store.removeOldVersions.keep: "Koru"
-store.removeOldVersions.message: "Az önce güncellediğiniz uzantıların eski sürümleri. Tamam bunları kaldırır; Mağaza'dan yeniden yükleyebilirsiniz. Bunlarla yapılan kayıtlar yüklenmeyebilir. İptal, bu sefer onları korur."
+store.removeOldVersions.message: "Yapılandırmanızın kullanmadığı eski sürümler. Tamam bunları kaldırır. Bunlarla yapılan kayıtlar yüklenmeyebilir. İptal, bu sefer onları korur."
 store.removeOldVersions.off: "Otomatik kaldırma kapalı. Tamam bu sürümleri korur."
 store.removeOldVersions.progress: "Eski sürümler kaldırılıyor… {{done}}/{{total}}"
 store.removeOldVersions.saves: "Profil önce kaydedilir, böylece artık bunları kullanmaz."

@@ -288,7 +288,7 @@ content.installation.report.row: "Installation of {{name}} failed: {{reason}}"
 # -- Store / Old versions (remove-old-versions dialog) --
 store.removeOldVersions.dontWarn: "Don't show this again (to bring it back, switch the Store tab option off and on)"
 store.removeOldVersions.keep: "Keep"
-store.removeOldVersions.message: "Older versions of the extensions you just updated. Ok removes them; you can install them again from the Store. Saves made with them may not load. Cancel keeps them this time."
+store.removeOldVersions.message: "Older versions your setup doesn't use. Ok removes them. Saves made with them may not load. Cancel keeps them this time."
 store.removeOldVersions.off: "Automatic removal is off. Ok keeps these versions."
 store.removeOldVersions.progress: "Removing old versions… {{done}}/{{total}}"
 store.removeOldVersions.saves: "The profile is saved first, so it no longer uses them."

@@ -127,6 +127,11 @@ extensions.extension.shell.parent: "打开已安装扩展所在的文件夹"
 extensions.extension.shell.reveal: "在文件资源管理器中显示已安装的扩展"
 extensions.update.available: "有可用更新：{{version}}"
 extensions.update.statusbar: "安装此版本及其依赖项并切换到该版本"
+extensions.update.all: "全部更新"
+extensions.update.all.statusbar: "安装所有可用更新及其依赖项并切换到新版本"
+extensions.update.all.none: "所有已安装内容均为最新"
+extensions.update.all.confirm: "将安装以下更新及其依赖项，然后 GUI 会重新加载：\n\n{{list}}"
+extensions.update.all.done: "更新已安装"
 
 # -- Content / Conflict overlay (opened from the exclamation mark on an extension row) --
 extensions.conflict.qualifier.unspecified: "未指定"
@@ -208,6 +213,14 @@ config.qualifier.suggested: "建议"
 config.search: "搜索"
 config.table.of.contents: "目录"
 
+# -- Customisations / Categories (section names that extensions share) --
+config.category.ai: "AI"
+config.category.balance_changes: "平衡调整"
+config.category.bugfixes: "错误修复"
+config.category.fixes: "修正"
+config.category.improvements: "改进"
+config.category.qol: "便利性改进"
+
 # -- Customisations / Plugin export (create-plugin dialog) --
 modal.create.plugin.author: "插件作者："
 modal.create.plugin.modpack: "同时创建模组包"
@@ -275,7 +288,7 @@ content.installation.report.row: "{{name}} 安装失败：{{reason}}"
 # -- Store / Old versions (remove-old-versions dialog) --
 store.removeOldVersions.dontWarn: "不再显示（如需恢复，请在商店选项卡中关闭再打开该选项）"
 store.removeOldVersions.keep: "保留"
-store.removeOldVersions.message: "这些是你刚更新的扩展的旧版本。点击确定将删除它们；你可以从商店重新安装。用它们创建的存档可能无法加载。点击取消则本次保留。"
+store.removeOldVersions.message: "这些是你的配置未使用的旧版本。点击确定将删除它们。用它们创建的存档可能无法加载。点击取消则本次保留。"
 store.removeOldVersions.off: "自动删除已关闭。点击确定将保留这些版本。"
 store.removeOldVersions.progress: "正在删除旧版本… {{done}}/{{total}}"
 store.removeOldVersions.saves: "会先保存配置，使其不再使用这些版本。"
@@ -443,6 +456,8 @@ discovery.tag.sounds: "音效"
 discovery.tag.textures: "纹理"
 discovery.tag.tools: "工具"
 discovery.tagFilter: "标签筛选"
+discovery.versions.collapse: "隐藏 {{name}} 的其他版本"
+discovery.versions.expand: "显示 {{name}} 的其他版本"
 discovery.wholeWords: "整词"
 discovery.wholeWords.help: "仅匹配完整词语，不匹配词语片段或拼写错误"
 
@@ -468,7 +483,7 @@ extensions.config.viewer.title: "配置文件查看器"
 
 # -- Shared / Profiles and Apply (loading, importing, exporting and applying a configuration) --
 config.load.changed.game: "游戏设置"
-config.load.changed.message: "部分已保存的设置与当前启用扩展生成的配置不同。冲突的偏好设置已修正。请检查以下更改；自定义页面现在显示将为游戏保存的设置。请应用或保存以更新磁盘上的文件。"
+config.load.changed.message: "当前启用的扩展更改了你已保存的部分设置。自定义页面显示新值；应用或保存会将其写入文件。"
 config.load.changed.preference: "已保存的偏好设置"
 config.load.changed.title: "已加载的设置发生变化"
 config.load.changed.unset: "未设置"

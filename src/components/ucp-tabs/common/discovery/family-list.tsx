@@ -33,6 +33,8 @@ export function FamilyList<T extends FamilyItem>(props: {
   activation?: boolean;
   /** Whether a module's row stands for the family named after it. */
   heads?: (item: T) => boolean;
+  /** Other versions of an item's name, listed under its row. */
+  versions?: (item: T) => T[];
 }) {
   const {
     items,
@@ -46,6 +48,7 @@ export function FamilyList<T extends FamilyItem>(props: {
     familyLabel,
     configurationLabel,
     heads,
+    versions,
   } = props;
   const [expansion, setExpansion] = useAtom(EXPANSION);
   const localize = useMessage();
@@ -91,6 +94,57 @@ export function FamilyList<T extends FamilyItem>(props: {
         (item) => (item && positions.get(item.id)) ?? Infinity,
       ),
     );
+  const toggle = (key: string, expanded: boolean, help: string) => (
+    <button
+      type="button"
+      className="minimal-button discovery-family-toggle"
+      aria-expanded={expanded}
+      aria-label={help}
+      onClick={(event) => {
+        event.stopPropagation();
+        setExpansion({ ...expansion, [key]: !expanded });
+      }}
+    >
+      {expanded ? '▾' : '▸'}
+    </button>
+  );
+  const versionRows = (item: T, row?: FamilyRow) =>
+    versions?.(item).map((version) => (
+      <div key={version.id}>
+        {render(version, undefined, row && { ...row, progress: undefined })}
+      </div>
+    ));
+  // A row with other versions opens them with the family toggle; a family row's
+  // own toggle already opens a list, so its versions lead that list.
+  const row = (key: string, item: T, familyRow?: FamilyRow) => {
+    const versionKey = `${key}:versions:${item.name}`;
+    const expanded = expansion[versionKey] ?? false;
+    return versions?.(item).length ? (
+      <>
+        {render(
+          item,
+          toggle(
+            versionKey,
+            expanded,
+            localize({
+              key: expanded
+                ? 'discovery.versions.collapse'
+                : 'discovery.versions.expand',
+              args: { name: label(item) },
+            }),
+          ),
+          familyRow,
+        )}
+        {expanded && (
+          <div className="discovery-family-members">
+            {versionRows(item, familyRow)}
+          </div>
+        )}
+      </>
+    ) : (
+      render(item, undefined, familyRow)
+    );
+  };
   const entries = [
     ...groups,
     ...ungrouped
@@ -107,13 +161,9 @@ export function FamilyList<T extends FamilyItem>(props: {
       {entries.map((group) => {
         const key = `${scope}:${searching ? 'search:' : ''}${group.id}`;
         const expanded = expansion[key] ?? searching;
-        if (group.id.startsWith('flat:'))
+        if (group.id.startsWith('flat:') || !hasMembers(group))
           return selected && group.root.active ? null : (
-            <div key={key}>{render(group.root)}</div>
-          );
-        if (!hasMembers(group))
-          return selected && group.root.active ? null : (
-            <div key={key}>{render(group.root)}</div>
+            <div key={key}>{row(key, group.root)}</div>
           );
         const choice = selected?.find((item) =>
           item.family?.some((family) => family.name === group.id),
@@ -122,8 +172,10 @@ export function FamilyList<T extends FamilyItem>(props: {
           choice ??
           group.members.find((item) => item.name === offered(group)) ??
           group.root;
+        const familyName =
+          familyLabel?.(group.id, group.root) ?? label(group.root);
         const displayName = familyRowName(
-          familyLabel?.(group.id, group.root) ?? label(group.root),
+          familyName,
           configurationLabel?.(group.id, shown) ?? label(shown),
         );
         const choices = [group.root, ...group.members].filter(
@@ -137,33 +189,28 @@ export function FamilyList<T extends FamilyItem>(props: {
             <div className="discovery-family-root">
               {render(
                 header ?? shown,
-                <button
-                  type="button"
-                  className="minimal-button discovery-family-toggle"
-                  aria-expanded={expanded}
-                  aria-label={localize({
+                toggle(
+                  key,
+                  expanded,
+                  localize({
                     key: expanded ? 'discovery.collapse' : 'discovery.expand',
-                    args: {
-                      name:
-                        familyLabel?.(group.id, group.root) ??
-                        label(group.root),
-                    },
-                  })}
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    setExpansion({ ...expansion, [key]: !expanded });
-                  }}
-                >
-                  {expanded ? '▾' : '▸'}
-                </button>,
+                    args: { name: familyName },
+                  }),
+                ),
                 { displayName, selected: choice !== undefined, progress },
               )}
             </div>
             {expanded && (
               <div className="discovery-family-members">
+                {versionRows(header ?? shown, {
+                  displayName: header
+                    ? label(header)
+                    : (configurationLabel?.(group.id, shown) ?? label(shown)),
+                  selected: false,
+                })}
                 {choices.map((item) => (
                   <div key={item.id}>
-                    {render(item, undefined, {
+                    {row(key, item, {
                       displayName:
                         configurationLabel?.(group.id, item) ?? label(item),
                       selected: false,

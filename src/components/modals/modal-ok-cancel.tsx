@@ -10,8 +10,6 @@ export interface OkCancelModalWindowProperties
   children?: ReactNode;
   /** OK does nothing while this returns false, e.g. until a required choice is made. */
   confirmable?: () => boolean;
-  /** The launcher's frame and buttons instead of a plain dialog. */
-  textured?: boolean;
 }
 
 const DEFAULT_OK_CANCEL_MODAL_PROPERTIES: OkCancelModalWindowProperties = {
@@ -30,7 +28,6 @@ function ModalOkCancel(props: OkCancelModalWindowProperties) {
     alternativeMessageSource,
     children,
     confirmable,
-    textured,
   } = props;
 
   const [show, setShow] = useState(true);
@@ -50,8 +47,6 @@ function ModalOkCancel(props: OkCancelModalWindowProperties) {
     <ModalFrame
       show={show}
       onHide={internalHandleClose}
-      className={textured ? 'ucp-modal' : 'text-dark'}
-      textured={textured}
       title={title}
       message={message}
       alternativeMessageSource={alternativeMessageSource}

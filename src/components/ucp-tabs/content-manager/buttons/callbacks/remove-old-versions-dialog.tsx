@@ -100,7 +100,6 @@ export async function confirmOldVersionRemoval(
 ) {
   const keep = new Set<string>();
   const confirmed = await showModalOkCancel({
-    textured: true,
     title: 'store.removeOldVersions.title',
     message: () => (
       <>

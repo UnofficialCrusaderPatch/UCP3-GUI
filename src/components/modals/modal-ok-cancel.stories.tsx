@@ -28,15 +28,15 @@ export const Ok: Story = {
     });
     const ok = await screen.findByRole('button', { name: 'Ok' });
     await expect(markupOutline(screen.getByRole('dialog'))).toEqual([
-      'div.text-dark.modal',
+      'div.modal',
       '  div.modal-dialog',
       '    div.modal-content',
       '      div.modal-header',
       '        div.modal-title.h4',
       '      div.modal-body',
       '      div.modal-footer',
-      '        button.btn.btn-secondary',
-      '        button.btn.btn-primary',
+      '        button.ucp-button.ucp-button-secondary',
+      '        button.ucp-button.ucp-button-primary',
     ]);
     await userEvent.keyboard('{Escape}');
     await expect(screen.getByRole('dialog')).toBeInTheDocument();

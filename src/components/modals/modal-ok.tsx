@@ -13,7 +13,8 @@ const DEFAULT_OK_MODAL_PROPERTIES: AbstractModalWindowProperties<void, void> = {
 };
 
 function ModalOk(props: OkModalWindowProperties) {
-  const { handleAction, title, message, ok, alternativeMessageSource } = props;
+  const { handleAction, title, message, ok, alternativeMessageSource, style } =
+    props;
 
   const [show, setShow] = useState(true);
 
@@ -22,21 +23,11 @@ function ModalOk(props: OkModalWindowProperties) {
     handleAction();
   };
 
-  const { style } = props;
-
-  let extraClassInfo = '';
-  if (style !== undefined) {
-    if (style.wide) {
-      extraClassInfo = 'wide';
-    }
-  }
-
   return (
     <ModalFrame
-      bsPrefix="modal ucp-modal"
       show={show}
       onHide={internalHandleAction}
-      className={`text-dark ${extraClassInfo}`}
+      className={style?.wide ? 'wide' : undefined}
       titleClassName="h5"
       bodyClassName="fs-8"
       title={title}

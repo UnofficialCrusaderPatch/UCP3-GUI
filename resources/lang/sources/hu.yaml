@@ -127,6 +127,11 @@ extensions.extension.shell.parent: "A telepített bővítményt tartalmazó mapp
 extensions.extension.shell.reveal: "Telepített bővítmény megjelenítése a Fájlkezelőben"
 extensions.update.available: "Frissítés elérhető: {{version}}"
 extensions.update.statusbar: "Ennek a verziónak a telepítése a függőségeivel, és átváltás rá"
+extensions.update.all: "Összes frissítése"
+extensions.update.all.statusbar: "Az összes elérhető frissítés telepítése a függőségeivel, és átváltás rájuk"
+extensions.update.all.none: "Minden telepített tartalom naprakész"
+extensions.update.all.confirm: "Ezek a frissítések a függőségeikkel együtt települnek, majd a GUI újratölt:\n\n{{list}}"
+extensions.update.all.done: "Frissítések telepítve"
 
 # -- Content / Conflict overlay (opened from the exclamation mark on an extension row) --
 extensions.conflict.qualifier.unspecified: "Nincs megadva"
@@ -208,6 +213,14 @@ config.qualifier.suggested: "Javasolt"
 config.search: "Keresés"
 config.table.of.contents: "Tartalomjegyzék"
 
+# -- Customisations / Categories (section names that extensions share) --
+config.category.ai: "MI"
+config.category.balance_changes: "Egyensúlymódosítások"
+config.category.bugfixes: "Hibajavítások"
+config.category.fixes: "Javítások"
+config.category.improvements: "Fejlesztések"
+config.category.qol: "Kényelmi funkciók"
+
 # -- Customisations / Plugin export (create-plugin dialog) --
 modal.create.plugin.author: "Bővítmény szerzője:"
 modal.create.plugin.modpack: "Modcsomag létrehozása is"
@@ -275,7 +288,7 @@ content.installation.report.row: "{{name}} telepítése sikertelen: {{reason}}"
 # -- Store / Old versions (remove-old-versions dialog) --
 store.removeOldVersions.dontWarn: "Ne jelenjen meg többé (visszakapcsoláshoz kapcsold ki, majd be az opciót az Áruház lapon)"
 store.removeOldVersions.keep: "Megtartás"
-store.removeOldVersions.message: "A most frissített bővítmények régebbi verziói. A Rendben eltávolítja őket; az Áruházból újra telepítheted őket. A velük készült mentések lehet, hogy nem töltődnek be. A Mégse ezúttal megtartja őket."
+store.removeOldVersions.message: "Régebbi verziók, amelyeket a beállításaid nem használnak. A Rendben eltávolítja őket. A velük készült mentések lehet, hogy nem töltődnek be. A Mégse ezúttal megtartja őket."
 store.removeOldVersions.off: "Az automatikus eltávolítás ki van kapcsolva. A Rendben megtartja ezeket a verziókat."
 store.removeOldVersions.progress: "Régi verziók eltávolítása… {{done}}/{{total}}"
 store.removeOldVersions.saves: "Előbb a profil mentésre kerül, hogy ne használja őket."
@@ -443,6 +456,8 @@ discovery.tag.sounds: "Hangok"
 discovery.tag.textures: "Textúrák"
 discovery.tag.tools: "Eszközök"
 discovery.tagFilter: "Címkeszűrő"
+discovery.versions.collapse: "{{name}} további verzióinak elrejtése"
+discovery.versions.expand: "{{name}} további verzióinak megjelenítése"
 discovery.wholeWords: "Egész szavak"
 discovery.wholeWords.help: "Csak teljes szavak keresése, szórészletek és elírások nélkül"
 
@@ -468,7 +483,7 @@ extensions.config.viewer.title: "Konfigurációs fájl nézet"
 
 # -- Shared / Profiles and Apply (loading, importing, exporting and applying a configuration) --
 config.load.changed.game: "Játékbeállítás"
-config.load.changed.message: "Egyes mentett beállítások eltérnek az aktív bővítmények konfigurációjától. Az ütköző beállításokat javítottuk. Ellenőrizd az alábbi változásokat; a Testreszabás most a játékhoz mentendő értékeket mutatja. Alkalmazd vagy mentsd a beállításokat a lemezen lévő fájl frissítéséhez."
+config.load.changed.message: "Az aktív bővítmények módosították néhány mentett beállításodat. A Testreszabás mutatja az új értékeket; az Alkalmazás vagy a Mentés beírja őket a fájlba."
 config.load.changed.preference: "Mentett beállítás"
 config.load.changed.title: "A betöltött beállítások megváltoztak"
 config.load.changed.unset: "nincs megadva"

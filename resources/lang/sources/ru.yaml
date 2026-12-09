@@ -127,6 +127,11 @@ extensions.extension.shell.parent: "Открыть папку с установ�
 extensions.extension.shell.reveal: "Показать установленное расширение в Проводнике"
 extensions.update.available: "Доступно обновление: {{version}}"
 extensions.update.statusbar: "Установить эту версию с зависимостями и переключиться на неё"
+extensions.update.all: "Обновить всё"
+extensions.update.all.statusbar: "Установить все доступные обновления с зависимостями и переключиться на них"
+extensions.update.all.none: "Всё установленное содержимое актуально"
+extensions.update.all.confirm: "Эти обновления будут установлены с зависимостями, затем GUI перезагрузится:\n\n{{list}}"
+extensions.update.all.done: "Обновления установлены"
 
 # -- Content / Conflict overlay (opened from the exclamation mark on an extension row) --
 extensions.conflict.qualifier.unspecified: "Не указано"
@@ -208,6 +213,14 @@ config.qualifier.suggested: "Рекомендуется"
 config.search: "Поиск"
 config.table.of.contents: "Содержание"
 
+# -- Customisations / Categories (section names that extensions share) --
+config.category.ai: "ИИ"
+config.category.balance_changes: "Изменения баланса"
+config.category.bugfixes: "Исправления ошибок"
+config.category.fixes: "Исправления"
+config.category.improvements: "Улучшения"
+config.category.qol: "Удобство игры"
+
 # -- Customisations / Plugin export (create-plugin dialog) --
 modal.create.plugin.author: "Автор плагина:"
 modal.create.plugin.modpack: "Также создайть модпак"
@@ -275,7 +288,7 @@ content.installation.report.row: "Не удалось установить {{nam
 # -- Store / Old versions (remove-old-versions dialog) --
 store.removeOldVersions.dontWarn: "Больше не показывать (чтобы вернуть, выключите и снова включите опцию на вкладке «Магазин»)"
 store.removeOldVersions.keep: "Оставить"
-store.removeOldVersions.message: "Старые версии только что обновлённых расширений. «Ок» удалит их; их можно снова установить из Магазина. Сохранения, сделанные с ними, могут не загрузиться. «Отмена» сохранит их в этот раз."
+store.removeOldVersions.message: "Старые версии, которые ваша конфигурация не использует. «Ок» удалит их. Сохранения, сделанные с ними, могут не загрузиться. «Отмена» сохранит их в этот раз."
 store.removeOldVersions.off: "Автоматическое удаление выключено. «Ок» сохранит эти версии."
 store.removeOldVersions.progress: "Удаление старых версий… {{done}}/{{total}}"
 store.removeOldVersions.saves: "Сначала профиль будет сохранён, чтобы он их больше не использовал."
@@ -443,6 +456,8 @@ discovery.tag.sounds: "Звуки"
 discovery.tag.textures: "Текстуры"
 discovery.tag.tools: "Инструменты"
 discovery.tagFilter: "Метки"
+discovery.versions.collapse: "Скрыть другие версии {{name}}"
+discovery.versions.expand: "Показать другие версии {{name}}"
 discovery.wholeWords: "Целые слова"
 discovery.wholeWords.help: "Искать только целые слова, без частей слов и опечаток"
 
@@ -468,7 +483,7 @@ extensions.config.viewer.title: "Просмотр файла конфигура�
 
 # -- Shared / Profiles and Apply (loading, importing, exporting and applying a configuration) --
 config.load.changed.game: "Настройка игры"
-config.load.changed.message: "Некоторые сохранённые настройки отличаются от конфигурации активных расширений. Конфликтующие предпочтения исправлены. Проверьте изменения ниже: раздел настроек теперь показывает значения, которые будут сохранены для игры. Нажмите «Применить» или сохраните, чтобы обновить файл на диске."
+config.load.changed.message: "Активные расширения изменили некоторые ваши сохранённые настройки. Раздел настроек показывает новые значения; «Применить» или «Сохранить» записывает их в файл."
 config.load.changed.preference: "Сохранённое предпочтение"
 config.load.changed.title: "Загруженные настройки изменены"
 config.load.changed.unset: "не задано"

@@ -4,7 +4,7 @@
 
   background-color: rgba(245, 245, 227, 0.42);
   border: 2px solid rgba(0, 0, 0, 0);
-  color: black;
+  color: var(--ucp-ink);
   margin: 2px 0 2px 0;
   padding: 0 2px 0 2px;
 }
@@ -33,6 +33,24 @@
   cursor: default;
 }
 
+.extension-update-button {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: smaller;
+  white-space: nowrap;
+  color: var(--ucp-success);
+}
+
+.extension-update-button svg {
+  stroke: currentColor;
+  stroke-width: 0.6;
+}
+
+.extension-update-button:disabled {
+  opacity: 40%;
+}
+
 .extension-version-dropdown {
   margin: 0rem 0rem 0rem 0rem;
   font-size: smaller;
@@ -43,7 +61,7 @@
 
 .extension-version-dropdown:disabled {
   appearance: none;
-  color: black;
+  color: var(--ucp-ink);
 }
 
 .disable-arrow-trash-button {

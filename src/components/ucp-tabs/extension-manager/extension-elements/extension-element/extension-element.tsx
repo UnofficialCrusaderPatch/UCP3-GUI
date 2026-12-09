@@ -5,7 +5,7 @@ import '../../../../common/minimal.css';
 
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { ReactNode } from 'react';
-import { ExclamationCircleFill } from 'react-bootstrap-icons';
+import { Download, ExclamationCircleFill } from 'react-bootstrap-icons';
 import {
   AvailableExtensionVersionsDictionary,
   AVAILABLE_EXTENSION_VERSIONS_ATOM,
@@ -30,7 +30,7 @@ import {
 } from '../../../content-manager/state/atoms';
 import { updateContentCallback } from '../../../content-manager/buttons/callbacks/install-button-callback';
 import { STATUS_BAR_MESSAGE_ATOM } from '../../../../footer/footer';
-import Message from '../../../../general/message';
+import { useMessage } from '../../../../general/message';
 
 // eslint-disable-next-line import/prefer-default-export
 export function ExtensionElement(props: {
@@ -48,6 +48,8 @@ export function ExtensionElement(props: {
   familyToggle?: ReactNode;
   displayName?: string;
   actionDisabled?: boolean;
+  /** The extension whose version and update the row shows, instead of `ext`. */
+  versionOf?: Extension;
 }) {
   const {
     ext,
@@ -64,8 +66,10 @@ export function ExtensionElement(props: {
     familyToggle,
     displayName: displayNameOverride,
     actionDisabled,
+    versionOf,
   } = props;
   const { name, version, author } = ext.definition;
+  const shown = versionOf ?? ext;
   const displayName = displayNameOverride ?? ext.definition['display-name'];
 
   const arrows = active ? (
@@ -116,7 +120,7 @@ export function ExtensionElement(props: {
   );
 
   const availableVersions = fixedVersion
-    ? versions[name].filter((v) => v === ext.version)
+    ? versions[shown.name].filter((v) => v === shown.version)
     : versions[name];
 
   const [preferredVersions, setPreferredVersions] = useAtom(
@@ -124,27 +128,34 @@ export function ExtensionElement(props: {
   );
 
   const preferredVersion = fixedVersion
-    ? ext.version
+    ? shown.version
     : (preferredVersions[name] ?? availableVersions[0]);
 
-  const update = useAtomValue(CONTENT_UPDATES_ATOM).get(name);
+  const update = useAtomValue(CONTENT_UPDATES_ATOM).get(shown.name);
   const busy = useAtomValue(BUSY_CONTENT_COUNT) > 0;
   const setStatusBarMessage = useSetAtom(STATUS_BAR_MESSAGE_ATOM);
+  const localize = useMessage();
+  const showUpdateHelp = () =>
+    setStatusBarMessage('extensions.update.statusbar');
+  const hideUpdateHelp = () => setStatusBarMessage(undefined);
   const updateButton = update ? (
     <button
       type="button"
-      className="fs-8 customize-extension-button"
+      className="customize-extension-button extension-update-button"
       disabled={busy}
+      aria-label={localize({
+        key: 'extensions.update.available',
+        args: { version: update.definition.version },
+      })}
+      title={localize('extensions.update.statusbar')}
       onClick={() => updateContentCallback([update])}
-      onMouseEnter={() => setStatusBarMessage('extensions.update.statusbar')}
-      onMouseLeave={() => setStatusBarMessage(undefined)}
+      onMouseEnter={showUpdateHelp}
+      onMouseLeave={hideUpdateHelp}
+      onFocus={showUpdateHelp}
+      onBlur={hideUpdateHelp}
     >
-      <Message
-        message={{
-          key: 'extensions.update.available',
-          args: { version: update.definition.version },
-        }}
-      />
+      <Download aria-hidden />
+      {update.definition.version}
     </button>
   ) : null;
 
@@ -161,7 +172,7 @@ export function ExtensionElement(props: {
         }}
       >
         {availableVersions.map((v) => (
-          <option key={`${name}-${v}`} value={v}>
+          <option key={`${shown.name}-${v}`} value={v}>
             {v}
           </option>
         ))}

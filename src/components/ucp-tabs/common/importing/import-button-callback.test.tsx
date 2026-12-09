@@ -95,17 +95,20 @@ describe('loading saved configuration', () => {
     expect(screen.queryByText(/config.load.changed.game:/)).toBeNull();
   });
 
-  test('reports changed, added and removed game values without sparse overrides', () => {
+  test('reports changed and removed game values and fills unsaved ones silently', () => {
     const config = savedConfig(
       {},
       { [HOTKEYS]: true, 'ucp2-legacy.removed': '' },
     );
     importUcpConfig(config, vi.fn());
     expect(getStore().get(CONFIGURATION_USER_REDUCER_ATOM)).toEqual({});
-    warningContent();
+    expect(getStore().get(CONFIGURATION_FULL_REDUCER_ATOM)[UNRELATED]).toBe(
+      'suggested',
+    );
+    const { container } = warningContent();
+    expect(container.querySelectorAll('li')).toHaveLength(2);
     [
       'config.load.changed.game: true → false',
-      'config.load.changed.game: config.load.changed.unset → "suggested"',
       'config.load.changed.game: "" → config.load.changed.unset',
     ].forEach((text) => expect(screen.getByText(text)).toBeDefined());
     expect(screen.queryByText(/config.load.changed.preference:/)).toBeNull();
@@ -158,11 +161,20 @@ describe('loading saved configuration', () => {
   });
 
   test.each([
-    ['no config-full', (config: ConfigFile) => delete config['config-full']],
+    [
+      'no config-full',
+      (config: ConfigFile) => {
+        const file = config as unknown as Record<string, unknown>;
+        delete file['config-full'];
+      },
+    ],
     [
       'a config-full with only a load order',
       (config: ConfigFile) => {
-        const full = config['config-full'] as unknown as Record<string, unknown>;
+        const full = config['config-full'] as unknown as Record<
+          string,
+          unknown
+        >;
         delete full.modules;
         delete full.plugins;
       },

@@ -127,6 +127,11 @@ extensions.extension.shell.parent: Übergeordneten Ordner der installierten Erwe
 extensions.extension.shell.reveal: Installierte Erweiterung im Explorer anzeigen
 extensions.update.available: "Update verfügbar: {{version}}"
 extensions.update.statusbar: "Diese Version mit Abhängigkeiten installieren und darauf wechseln"
+extensions.update.all: "Alle aktualisieren"
+extensions.update.all.statusbar: "Alle verfügbaren Updates mit Abhängigkeiten installieren und darauf wechseln"
+extensions.update.all.none: "Alle installierten Inhalte sind aktuell"
+extensions.update.all.confirm: "Diese Updates werden mit ihren Abhängigkeiten installiert, danach lädt die GUI neu:\n\n{{list}}"
+extensions.update.all.done: "Updates installiert"
 
 # -- Content / Conflict overlay (opened from the exclamation mark on an extension row) --
 extensions.conflict.qualifier.unspecified: "Nicht festgelegt"
@@ -208,6 +213,14 @@ config.qualifier.suggested: "Vorgeschlagen"
 config.search: "Suchen"
 config.table.of.contents: "Inhaltsverzeichnis"
 
+# -- Customisations / Categories (section names that extensions share) --
+config.category.ai: "KI"
+config.category.balance_changes: "Balance-Änderungen"
+config.category.bugfixes: "Fehlerkorrekturen"
+config.category.fixes: "Korrekturen"
+config.category.improvements: "Verbesserungen"
+config.category.qol: "Komfort"
+
 # -- Customisations / Plugin export (create-plugin dialog) --
 modal.create.plugin.author: "Plugin-Autor:"
 modal.create.plugin.modpack: "Auch Mod-Pack erstellen"
@@ -275,7 +288,7 @@ content.installation.report.row: "Installation von {{name}} fehlgeschlagen: {{re
 # -- Store / Old versions (remove-old-versions dialog) --
 store.removeOldVersions.dontWarn: "Nicht mehr anzeigen (zum Zurückholen die Option im Store-Tab aus- und wieder einschalten)"
 store.removeOldVersions.keep: "Behalten"
-store.removeOldVersions.message: "Ältere Versionen der gerade aktualisierten Erweiterungen. Ok entfernt sie; du kannst sie im Store erneut installieren. Spielstände, die mit ihnen gespeichert wurden, laden eventuell nicht mehr. Abbrechen behält sie diesmal."
+store.removeOldVersions.message: "Ältere Versionen, die deine Konfiguration nicht nutzt. Ok entfernt sie. Spielstände, die mit ihnen gespeichert wurden, laden eventuell nicht mehr. Abbrechen behält sie diesmal."
 store.removeOldVersions.off: "Automatisches Entfernen ist aus. Ok behält diese Versionen."
 store.removeOldVersions.progress: "Alte Versionen werden entfernt … {{done}}/{{total}}"
 store.removeOldVersions.saves: "Das Profil wird vorher gespeichert, damit es sie nicht mehr verwendet."
@@ -443,6 +456,8 @@ discovery.tag.sounds: "Sounds"
 discovery.tag.textures: "Texturen"
 discovery.tag.tools: "Werkzeuge"
 discovery.tagFilter: "Tagfilter"
+discovery.versions.collapse: "Weitere Versionen von {{name}} ausblenden"
+discovery.versions.expand: "Weitere Versionen von {{name}} zeigen"
 discovery.wholeWords: "Ganze Wörter"
 discovery.wholeWords.help: "Nur ganze Wörter finden; keine Wortteile oder Tippfehler"
 
@@ -468,7 +483,7 @@ extensions.config.viewer.title: "Konfigurationsdatei-Ansicht"
 
 # -- Shared / Profiles and Apply (loading, importing, exporting and applying a configuration) --
 config.load.changed.game: "Spieleinstellung"
-config.load.changed.message: "Einige gespeicherte Einstellungen weichen von der Konfiguration der aktiven Erweiterungen ab. Widersprüchliche Vorgaben wurden korrigiert. Prüfe die Änderungen unten; Anpassungen zeigt jetzt die Einstellungen, die für das Spiel gespeichert werden. Klicke auf Anwenden oder Speichern, um die Datei auf dem Datenträger zu aktualisieren."
+config.load.changed.message: "Die aktiven Erweiterungen haben einige deiner gespeicherten Einstellungen geändert. Anpassungen zeigt die neuen Werte; Anwenden oder Speichern schreibt sie in die Datei."
 config.load.changed.preference: "Gespeicherte Vorgabe"
 config.load.changed.title: "Geladene Einstellungen geändert"
 config.load.changed.unset: "nicht gesetzt"

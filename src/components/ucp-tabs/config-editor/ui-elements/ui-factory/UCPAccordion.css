@@ -97,6 +97,6 @@
 }
 
 .config-section-toggle:focus-visible {
-  outline: 2px solid #684018;
+  outline: 2px solid var(--ucp-leather);
   outline-offset: 2px;
 }

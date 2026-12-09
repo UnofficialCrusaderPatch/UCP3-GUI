@@ -127,6 +127,11 @@ extensions.extension.shell.parent: Open the installed extension’s containing f
 extensions.extension.shell.reveal: Show installed extension in File Explorer
 extensions.update.available: "Update available: {{version}}"
 extensions.update.statusbar: "Install this version with its dependencies and switch to it"
+extensions.update.all: "Update all"
+extensions.update.all.statusbar: "Install every available update with its dependencies and switch to it"
+extensions.update.all.none: "All installed content is up to date"
+extensions.update.all.confirm: "These updates are installed with their dependencies, then the GUI reloads:\n\n{{list}}"
+extensions.update.all.done: "Updates installed"
 
 # -- Content / Conflict overlay (opened from the exclamation mark on an extension row) --
 extensions.conflict.qualifier.unspecified: "Unspecified"
@@ -208,6 +213,14 @@ config.qualifier.suggested: "Suggested"
 config.search: "Search"
 config.table.of.contents: "Table of Contents"
 
+# -- Customisations / Categories (section names that extensions share) --
+config.category.ai: "AI"
+config.category.balance_changes: "Balance Changes"
+config.category.bugfixes: "Bugfixes"
+config.category.fixes: "Fixes"
+config.category.improvements: "Improvements"
+config.category.qol: "Quality of Life"
+
 # -- Customisations / Plugin export (create-plugin dialog) --
 modal.create.plugin.author: "Plugin author:"
 modal.create.plugin.modpack: "Also create a modpack"
@@ -275,7 +288,7 @@ content.installation.report.row: "Installation of {{name}} failed: {{reason}}"
 # -- Store / Old versions (remove-old-versions dialog) --
 store.removeOldVersions.dontWarn: "Don't show this again (to bring it back, switch the Store tab option off and on)"
 store.removeOldVersions.keep: "Keep"
-store.removeOldVersions.message: "Older versions of the extensions you just updated. Ok removes them; you can install them again from the Store. Saves made with them may not load. Cancel keeps them this time."
+store.removeOldVersions.message: "Older versions your setup doesn't use. Ok removes them. Saves made with them may not load. Cancel keeps them this time."
 store.removeOldVersions.off: "Automatic removal is off. Ok keeps these versions."
 store.removeOldVersions.progress: "Removing old versions… {{done}}/{{total}}"
 store.removeOldVersions.saves: "The profile is saved first, so it no longer uses them."
@@ -443,6 +456,8 @@ discovery.tag.sounds: "Sounds"
 discovery.tag.textures: "Textures"
 discovery.tag.tools: "Tools"
 discovery.tagFilter: "Tag filter"
+discovery.versions.collapse: "Hide other versions of {{name}}"
+discovery.versions.expand: "Show other versions of {{name}}"
 discovery.wholeWords: "Whole words"
 discovery.wholeWords.help: "Match whole words only; ignore partial words and typing mistakes"
 
@@ -468,7 +483,7 @@ extensions.config.viewer.title: "Config File Viewer"
 
 # -- Shared / Profiles and Apply (loading, importing, exporting and applying a configuration) --
 config.load.changed.game: "Game setting"
-config.load.changed.message: "Some saved settings differ from the configuration produced by the active extensions. Conflicting saved preferences have been repaired. Review the changes below; Customisations now shows the settings that will be saved for the game. Apply or save to update the file on disk."
+config.load.changed.message: "The active extensions changed some of your saved settings. Customisations shows the new values; Apply or Save writes them to the file."
 config.load.changed.preference: "Saved preference"
 config.load.changed.title: "Loaded settings changed"
 config.load.changed.unset: "not set"

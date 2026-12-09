@@ -1,4 +1,6 @@
 .ucp-popover {
+  background-color: var(--ucp-gold);
+  border-radius: 5px;
   display: flex;
   justify-content: center;
   align-items: center;

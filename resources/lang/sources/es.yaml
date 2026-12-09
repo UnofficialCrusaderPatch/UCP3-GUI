@@ -127,6 +127,11 @@ extensions.extension.shell.parent: "Abrir la carpeta que contiene la extensión 
 extensions.extension.shell.reveal: "Mostrar extensión instalada en el Explorador de archivos"
 extensions.update.available: "Actualización disponible: {{version}}"
 extensions.update.statusbar: "Instalar esta versión con sus dependencias y cambiar a ella"
+extensions.update.all: "Actualizar todo"
+extensions.update.all.statusbar: "Instalar todas las actualizaciones disponibles con sus dependencias y cambiar a ellas"
+extensions.update.all.none: "Todo el contenido instalado está actualizado"
+extensions.update.all.confirm: "Estas actualizaciones se instalan con sus dependencias y luego la GUI se recarga:\n\n{{list}}"
+extensions.update.all.done: "Actualizaciones instaladas"
 
 # -- Content / Conflict overlay (opened from the exclamation mark on an extension row) --
 extensions.conflict.qualifier.unspecified: "Sin especificar"
@@ -208,6 +213,14 @@ config.qualifier.suggested: "Sugerido"
 config.search: "Buscar"
 config.table.of.contents: "Tabla de contenidos"
 
+# -- Customisations / Categories (section names that extensions share) --
+config.category.ai: "IA"
+config.category.balance_changes: "Cambios de equilibrio"
+config.category.bugfixes: "Correcciones de errores"
+config.category.fixes: "Correcciones"
+config.category.improvements: "Mejoras"
+config.category.qol: "Comodidad de juego"
+
 # -- Customisations / Plugin export (create-plugin dialog) --
 modal.create.plugin.author: "Autor del plugin:"
 modal.create.plugin.modpack: "Crear también un modpack"
@@ -275,7 +288,7 @@ content.installation.report.row: "Error al instalar {{name}}: {{reason}}"
 # -- Store / Old versions (remove-old-versions dialog) --
 store.removeOldVersions.dontWarn: "No volver a mostrar (para recuperarlo, desactiva y activa la opción en la pestaña Tienda)"
 store.removeOldVersions.keep: "Conservar"
-store.removeOldVersions.message: "Versiones antiguas de las extensiones que acabas de actualizar. Ok las elimina; puedes volver a instalarlas desde la Tienda. Las partidas guardadas con ellas podrían no cargarse. Cancelar las conserva esta vez."
+store.removeOldVersions.message: "Versiones antiguas que tu configuración no usa. Ok las elimina. Las partidas guardadas con ellas podrían no cargarse. Cancelar las conserva esta vez."
 store.removeOldVersions.off: "La eliminación automática está desactivada. Ok conserva estas versiones."
 store.removeOldVersions.progress: "Eliminando versiones antiguas… {{done}}/{{total}}"
 store.removeOldVersions.saves: "Primero se guarda el perfil para que ya no las use."
@@ -443,6 +456,8 @@ discovery.tag.sounds: "Sonidos"
 discovery.tag.textures: "Texturas"
 discovery.tag.tools: "Herramientas"
 discovery.tagFilter: "Etiquetas"
+discovery.versions.collapse: "Ocultar otras versiones de {{name}}"
+discovery.versions.expand: "Mostrar otras versiones de {{name}}"
 discovery.wholeWords: "Palabras completas"
 discovery.wholeWords.help: "Buscar palabras completas, sin fragmentos ni errores de escritura"
 
@@ -468,7 +483,7 @@ extensions.config.viewer.title: "Visor del archivo de configuración"
 
 # -- Shared / Profiles and Apply (loading, importing, exporting and applying a configuration) --
 config.load.changed.game: "Ajuste del juego"
-config.load.changed.message: "Algunos ajustes guardados difieren de la configuración de las extensiones activas. Se han corregido las preferencias incompatibles. Revisa los cambios siguientes; Personalizaciones muestra los ajustes que se guardarán para el juego. Aplica o guarda para actualizar el archivo en disco."
+config.load.changed.message: "Las extensiones activas cambiaron algunos de tus ajustes guardados. Personalizaciones muestra los valores nuevos; Aplicar o Guardar los escribe en el archivo."
 config.load.changed.preference: "Preferencia guardada"
 config.load.changed.title: "Ajustes cargados modificados"
 config.load.changed.unset: "sin definir"

@@ -127,6 +127,11 @@ extensions.extension.shell.parent: "باز کردن پوشهٔ دربرگیرن�
 extensions.extension.shell.reveal: "نمایش افزونهٔ نصب‌شده در مرورگر فایل"
 extensions.update.available: "به‌روزرسانی موجود است: {{version}}"
 extensions.update.statusbar: "نصب این نسخه با وابستگی‌هایش و جایگزینی نسخهٔ فعلی"
+extensions.update.all: "به‌روزرسانی همه"
+extensions.update.all.statusbar: "نصب همهٔ به‌روزرسانی‌های موجود با وابستگی‌هایشان و جایگزینی نسخه‌های فعلی"
+extensions.update.all.none: "همهٔ محتوای نصب‌شده به‌روز است"
+extensions.update.all.confirm: "این به‌روزرسانی‌ها با وابستگی‌هایشان نصب می‌شوند و سپس GUI دوباره بارگذاری می‌شود:\n\n{{list}}"
+extensions.update.all.done: "به‌روزرسانی‌ها نصب شدند"
 
 # -- Content / Conflict overlay (opened from the exclamation mark on an extension row) --
 extensions.conflict.qualifier.unspecified: "نامشخص"
@@ -208,6 +213,14 @@ config.qualifier.suggested: "پیشنهادی"
 config.search: "جستجو"
 config.table.of.contents: "فهرست مطالب"
 
+# -- Customisations / Categories (section names that extensions share) --
+config.category.ai: "هوش مصنوعی"
+config.category.balance_changes: "تغییرات توازن"
+config.category.bugfixes: "رفع خطاها"
+config.category.fixes: "اصلاحات"
+config.category.improvements: "بهبودها"
+config.category.qol: "سهولت استفاده"
+
 # -- Customisations / Plugin export (create-plugin dialog) --
 modal.create.plugin.author: "سازندهٔ پلاگین:"
 modal.create.plugin.modpack: "همچنین یک بستهٔ مود ایجاد کن"
@@ -275,7 +288,7 @@ content.installation.report.row: "نصب {{name}} ناموفق بود: {{reason}
 # -- Store / Old versions (remove-old-versions dialog) --
 store.removeOldVersions.dontWarn: "دیگر نشان داده نشود (برای بازگرداندن، گزینه را در زبانهٔ فروشگاه خاموش و دوباره روشن کنید)"
 store.removeOldVersions.keep: "نگه داشتن"
-store.removeOldVersions.message: "نسخه‌های قدیمی افزونه‌هایی که همین حالا به‌روزرسانی کردید. «باشه» آن‌ها را حذف می‌کند؛ می‌توانید دوباره از فروشگاه نصبشان کنید. ذخیره‌هایی که با آن‌ها ساخته شده‌اند ممکن است بارگذاری نشوند. لغو، این بار آن‌ها را نگه می‌دارد."
+store.removeOldVersions.message: "نسخه‌های قدیمی که تنظیمات شما از آن‌ها استفاده نمی‌کند. «باشه» آن‌ها را حذف می‌کند. ذخیره‌هایی که با آن‌ها ساخته شده‌اند ممکن است بارگذاری نشوند. لغو، این بار آن‌ها را نگه می‌دارد."
 store.removeOldVersions.off: "حذف خودکار خاموش است. «باشه» این نسخه‌ها را نگه می‌دارد."
 store.removeOldVersions.progress: "در حال حذف نسخه‌های قدیمی… {{done}}/{{total}}"
 store.removeOldVersions.saves: "ابتدا پروفایل ذخیره می‌شود تا دیگر از آن‌ها استفاده نکند."
@@ -443,6 +456,8 @@ discovery.tag.sounds: "صداها"
 discovery.tag.textures: "بافت‌ها"
 discovery.tag.tools: "ابزارها"
 discovery.tagFilter: "فیلتر برچسب"
+discovery.versions.collapse: "پنهان کردن نسخه‌های دیگر {{name}}"
+discovery.versions.expand: "نمایش نسخه‌های دیگر {{name}}"
 discovery.wholeWords: "واژهٔ کامل"
 discovery.wholeWords.help: "فقط واژه‌های کامل؛ بدون بخش‌های واژه یا غلط املایی"
 
@@ -468,7 +483,7 @@ extensions.config.viewer.title: "نمایشگر فایل پیکربندی"
 
 # -- Shared / Profiles and Apply (loading, importing, exporting and applying a configuration) --
 config.load.changed.game: "تنظیم بازی"
-config.load.changed.message: "برخی تنظیمات ذخیره‌شده با پیکربندی افزونه‌های فعال متفاوت است. ترجیحات ناسازگار اصلاح شده‌اند. تغییرات زیر را بررسی کنید؛ بخش شخصی‌سازی اکنون تنظیماتی را نشان می‌دهد که برای بازی ذخیره خواهند شد. برای به‌روزرسانی فایل روی دیسک، اعمال یا ذخیره کنید."
+config.load.changed.message: "افزونه‌های فعال برخی از تنظیمات ذخیره‌شده شما را تغییر دادند. بخش شخصی‌سازی مقادیر جدید را نشان می‌دهد؛ اعمال یا ذخیره آن‌ها را در فایل می‌نویسد."
 config.load.changed.preference: "ترجیح ذخیره‌شده"
 config.load.changed.title: "تنظیمات بارگذاری‌شده تغییر کرد"
 config.load.changed.unset: "تنظیم نشده"

@@ -127,6 +127,11 @@ extensions.extension.shell.parent: "Ouvrir le dossier contenant l’extension in
 extensions.extension.shell.reveal: "Afficher l’extension installée dans l’Explorateur de fichiers"
 extensions.update.available: "Mise à jour disponible : {{version}}"
 extensions.update.statusbar: "Installer cette version avec ses dépendances et l'utiliser"
+extensions.update.all: "Tout mettre à jour"
+extensions.update.all.statusbar: "Installer toutes les mises à jour disponibles avec leurs dépendances et les utiliser"
+extensions.update.all.none: "Tout le contenu installé est à jour"
+extensions.update.all.confirm: "Ces mises à jour sont installées avec leurs dépendances, puis la GUI se recharge :\n\n{{list}}"
+extensions.update.all.done: "Mises à jour installées"
 
 # -- Content / Conflict overlay (opened from the exclamation mark on an extension row) --
 extensions.conflict.qualifier.unspecified: "Non spécifié"
@@ -208,6 +213,14 @@ config.qualifier.suggested: "Suggéré"
 config.search: "Chercher"
 config.table.of.contents: "Table des matières"
 
+# -- Customisations / Categories (section names that extensions share) --
+config.category.ai: "IA"
+config.category.balance_changes: "Modifications de l'équilibrage"
+config.category.bugfixes: "Corrections de bugs"
+config.category.fixes: "Correctifs"
+config.category.improvements: "Améliorations"
+config.category.qol: "Qualité de vie"
+
 # -- Customisations / Plugin export (create-plugin dialog) --
 modal.create.plugin.author: "Auteur du plugin :"
 modal.create.plugin.modpack: "Créer aussi un modpack"
@@ -275,7 +288,7 @@ content.installation.report.row: "Échec de l’installation de {{name}} : {{rea
 # -- Store / Old versions (remove-old-versions dialog) --
 store.removeOldVersions.dontWarn: "Ne plus afficher (pour le réafficher, désactivez puis réactivez l’option dans l’onglet Magasin)"
 store.removeOldVersions.keep: "Conserver"
-store.removeOldVersions.message: "Anciennes versions des extensions que vous venez de mettre à jour. Ok les supprime ; vous pouvez les réinstaller depuis le Magasin. Les sauvegardes faites avec elles risquent de ne plus se charger. Annuler les conserve cette fois-ci."
+store.removeOldVersions.message: "Anciennes versions que votre configuration n'utilise pas. Ok les supprime. Les sauvegardes faites avec elles risquent de ne plus se charger. Annuler les conserve cette fois-ci."
 store.removeOldVersions.off: "La suppression automatique est désactivée. Ok conserve ces versions."
 store.removeOldVersions.progress: "Suppression des anciennes versions… {{done}}/{{total}}"
 store.removeOldVersions.saves: "Le profil est d'abord enregistré pour qu'il ne les utilise plus."
@@ -443,6 +456,8 @@ discovery.tag.sounds: "Sons"
 discovery.tag.textures: "Textures"
 discovery.tag.tools: "Outils"
 discovery.tagFilter: "Étiquettes"
+discovery.versions.collapse: "Masquer les autres versions de {{name}}"
+discovery.versions.expand: "Afficher les autres versions de {{name}}"
 discovery.wholeWords: "Mots entiers"
 discovery.wholeWords.help: "Rechercher des mots entiers, sans fragments ni fautes de frappe"
 
@@ -468,7 +483,7 @@ extensions.config.viewer.title: "Visionneuse du fichier de config"
 
 # -- Shared / Profiles and Apply (loading, importing, exporting and applying a configuration) --
 config.load.changed.game: "Paramètre du jeu"
-config.load.changed.message: "Certains paramètres enregistrés diffèrent de la configuration des extensions actives. Les préférences incompatibles ont été corrigées. Vérifiez les changements ci-dessous ; Personnalisation affiche les paramètres qui seront enregistrés pour le jeu. Appliquez ou enregistrez pour mettre à jour le fichier sur le disque."
+config.load.changed.message: "Les extensions actives ont modifié certains de vos paramètres enregistrés. Personnalisation affiche les nouvelles valeurs ; Appliquer ou Enregistrer les écrit dans le fichier."
 config.load.changed.preference: "Préférence enregistrée"
 config.load.changed.title: "Paramètres chargés modifiés"
 config.load.changed.unset: "non défini"

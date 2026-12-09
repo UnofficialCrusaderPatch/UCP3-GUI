@@ -20,7 +20,7 @@
 }
 .config-table thead th {
   text-align: center;
-  border-bottom: 1px solid #806238;
+  border-bottom: 1px solid var(--ucp-leather);
   overflow-wrap: normal;
 }
 .config-table tbody th,

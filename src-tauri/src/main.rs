@@ -10,6 +10,7 @@ mod hash_utils;
 mod logging;
 mod run_program;
 mod utils;
+mod updater;
 mod zip_support;
 
 /// Without `/D`, the updater's NSIS setup installs into the folder stored in the registry.
@@ -25,18 +26,20 @@ fn update_installer_args() -> Result<Vec<String>, String> {
 }
 
 fn main() {
-    let mut context = tauri::generate_context!();
     let update_installer_args = update_installer_args();
-    let updater_config = &mut context.config_mut().tauri.updater;
-    match &update_installer_args {
-        Ok(args) => updater_config
-            .windows
-            .installer_args
-            .extend_from_slice(args),
-        Err(_) => updater_config.active = false,
-    }
 
     let tauri_app = tauri::Builder::default()
+        .plugin(tauri_plugin_dialog::init())
+        .plugin(tauri_plugin_http::init())
+        .plugin(tauri_plugin_shell::init())
+        .plugin(tauri_plugin_fs::init())
+        .plugin(
+            tauri_plugin_updater::Builder::new()
+                .installer_args(update_installer_args.clone().unwrap_or_default())
+                .build(),
+        )
+        .plugin(tauri_plugin_os::init())
+        .plugin(tauri_plugin_clipboard_manager::init())
         .plugin(logging::init()) // logging is loaded first, currently using INFO until set by config
         .plugin(gui_config::init())
         .plugin(zip_support::init())
@@ -51,12 +54,17 @@ fn main() {
             file_support::read_file_bytes,
             file_support::open_extension_path
         ])
-        .build(context)
+        .setup(move |app| {
+            match update_installer_args {
+                Ok(_) => updater::check_on_startup(app.handle()),
+                Err(error) => {
+                    log::error!("GUI self-update is off, the install folder is unknown: {error}")
+                }
+            }
+            Ok(())
+        })
+        .build(tauri::generate_context!())
         .expect("error while running tauri application");
-
-    if let Err(error) = update_installer_args {
-        log::error!("GUI self-update is off, the install folder is unknown: {error}");
-    }
 
     tauri_app.run(|_app_handle, _event| {});
 }

@@ -13,6 +13,7 @@ import {
   writeFile,
   writeTextFile as v2WriteTextFile,
 } from '@tauri-apps/plugin-fs';
+import { invoke } from '@tauri-apps/api/core';
 import { join } from '@tauri-apps/api/path';
 
 export { BaseDirectory };
@@ -117,14 +118,22 @@ export async function readDir(
   dir: string,
   options?: FsDirOptions,
 ): Promise<FileEntry[]> {
-  const entries = await v2ReadDir(dir, base(options));
+  // the same command the `@tauri-apps/api/path` directory functions use
+  const root =
+    options?.dir === undefined
+      ? dir
+      : await invoke<string>('plugin:path|resolve_directory', {
+          directory: options.dir,
+          path: dir,
+        });
+  const entries = await v2ReadDir(root);
   return Promise.all(
     entries.map(async (entry): Promise<FileEntry> => {
-      const path = await join(dir, entry.name);
+      const path = await join(root, entry.name);
       let { isDirectory } = entry;
       if (entry.isSymlink) {
         try {
-          isDirectory = (await stat(path, base(options))).isDirectory;
+          isDirectory = (await stat(path)).isDirectory;
         } catch {
           isDirectory = false; // dangling link
         }
@@ -133,7 +142,9 @@ export async function readDir(
       return {
         path,
         name: entry.name,
-        children: options?.recursive ? await readDir(path, options) : [],
+        children: options?.recursive
+          ? await readDir(path, { recursive: true })
+          : [],
       };
     }),
   );

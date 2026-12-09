@@ -13,6 +13,9 @@ mod utils;
 mod updater;
 mod zip_support;
 
+use tauri::Manager;
+use tauri_plugin_fs::FsExt;
+
 /// Without `/D`, the updater's NSIS setup installs into the folder stored in the registry.
 fn update_installer_args() -> Result<Vec<String>, String> {
     if !cfg!(target_os = "windows") {
@@ -55,6 +58,8 @@ fn main() {
             file_support::open_extension_path
         ])
         .setup(move |app| {
+            // Extension packs unpack into the temp folder through the Rust zip commands.
+            app.fs_scope().allow_directory(app.path().temp_dir()?, true)?;
             match update_installer_args {
                 Ok(_) => updater::check_on_startup(app.handle()),
                 Err(error) => {

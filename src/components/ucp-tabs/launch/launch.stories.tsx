@@ -25,16 +25,13 @@ const meta = {
   beforeEach: ({ loaded }) => {
     // No game folder: the game starters show empty versions.
     const ipc = testingMockIPC();
-    const { __TAURI_IPC__: previous } = window;
     mockIPC((cmd, args) =>
       cmd.endsWith('|get_config_recent_folders') ? [] : ipc(cmd, args),
     );
     loaded.store.set(LAUNCH_SETTINGS_ATOM, structuredClone(SETTINGS));
     loaded.store.set(AUTOSAVE_ON_LAUNCH, true);
     // Later stories get the IPC handler they had before.
-    return () => {
-      Object.assign(window, { __TAURI_IPC__: previous });
-    };
+    return () => mockIPC(ipc);
   },
 } satisfies Meta<typeof Launch>;
 

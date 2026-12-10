@@ -18,6 +18,7 @@ import { LANGUAGE_ATOM } from '../src/function/gui-settings/settings';
 import languages from '../resources/lang/languages.yaml?raw';
 
 sb.mock('../src/tauri/tauri-files.ts', { spy: true });
+sb.mock('../src/tauri/compat/fs.ts', { spy: true });
 sb.mock('../src/hooks/jotai/base.ts', { spy: true });
 sb.mock('../src/function/game-folder/utils.ts', { spy: true });
 

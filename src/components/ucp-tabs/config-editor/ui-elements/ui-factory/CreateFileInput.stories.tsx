@@ -27,15 +27,14 @@ const meta = {
   beforeEach: () => {
     const gameFolder = mocked(useCurrentGameFolder).mockReturnValue('C:/game');
     const ipc = testingMockIPC();
-    const { __TAURI_IPC__: previous } = window;
-    mockIPC((cmd, args) => {
-      const { message } = args as { message?: { cmd?: string } };
-      if (message?.cmd !== 'openDialog') return ipc(cmd, args);
-      return 'C:\\game\\ucp\\resources\\new.map';
-    });
+    mockIPC((cmd, args) =>
+      cmd === 'plugin:dialog|open'
+        ? 'C:\\game\\ucp\\resources\\new.map'
+        : ipc(cmd, args),
+    );
     // Later stories get the IPC handler they had before.
     return () => {
-      Object.assign(window, { __TAURI_IPC__: previous });
+      mockIPC(ipc);
       gameFolder.mockReset();
     };
   },

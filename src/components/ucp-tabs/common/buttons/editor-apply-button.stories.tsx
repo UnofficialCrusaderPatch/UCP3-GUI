@@ -1,6 +1,13 @@
 import type { Meta, StoryContext, StoryObj } from '@storybook/react-vite';
-import { mockIPC } from '@tauri-apps/api/mocks';
-import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test';
+import {
+  expect,
+  fn,
+  mocked,
+  screen,
+  userEvent,
+  waitFor,
+  within,
+} from 'storybook/test';
 import { parse } from 'yaml';
 import EditorApplyButton from './editor-apply-button';
 import { ModalWindow } from '../../../modals/abstract-modal';
@@ -12,7 +19,7 @@ import {
 import { EXTENSION_STATE_REDUCER_ATOM } from '../../../../function/extensions/state/state';
 import { EXTENSION_EDITOR_STATE_ATOM } from '../extension-editor/extension-editor-state';
 import { Extension } from '../../../../config/ucp/common';
-import { testingMockIPC } from '../../../../testing/mocks';
+import { writeTextFile } from '../../../../tauri/compat/fs';
 import {
   applyCaption,
   modalClosed,
@@ -40,7 +47,7 @@ const ARCHER = {
   definition: { dependencies: {} },
 } as unknown as Extension;
 
-/** Files the save wrote through Tauri's file API, by path. */
+/** Files the save wrote through the file API, by path. */
 const written: { [path: string]: string } = {};
 
 /** The editor is open on an extension while Archer is active. */
@@ -69,24 +76,12 @@ function editingExtension({ loaded }: Pick<StoryContext, 'loaded'>) {
   });
 }
 
-/** Answers file writes through Tauri's IPC with `onWrite`. */
-function answerFileWrites(onWrite: (path: string, text: string) => unknown) {
-  const ipc = testingMockIPC();
-  const { __TAURI_IPC__: previous } = window;
-  mockIPC((cmd, args) => {
-    const { message } = args as {
-      message?: { cmd?: string; path?: string; contents?: number[] };
-    };
-    if (message?.cmd !== 'writeFile') return ipc(cmd, args);
-    return onWrite(
-      message.path!,
-      new TextDecoder().decode(Uint8Array.from(message.contents!)),
-    );
-  });
-  // Later stories get the IPC handler they had before.
-  return () => {
-    Object.assign(window, { __TAURI_IPC__: previous });
-  };
+/** Answers text file writes with `onWrite`. */
+function answerFileWrites(onWrite: (path: string, text: string) => void) {
+  const write = mocked(writeTextFile).mockImplementation(async (path, text) =>
+    onWrite(path, text),
+  );
+  return () => write.mockReset();
 }
 
 export const Active: Story = {
@@ -98,7 +93,6 @@ export const Active: Story = {
       Object.keys(written).forEach((path) => delete written[path]);
       return answerFileWrites((path, text) => {
         written[path] = text;
-        return null;
       });
     },
   ],

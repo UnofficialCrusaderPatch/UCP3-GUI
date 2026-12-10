@@ -165,9 +165,11 @@ it('offers the default member, switches to Bare and deactivates while the active
       .get(EXTENSION_STATE_INTERFACE_ATOM)
       .explicitlyActivatedExtensions.map((e) => e.name),
   ).toEqual([APPLIED]);
-  // Bare stays a provider in the flat active list.
-  expect(right.getByTestId(BARE)).toBeTruthy();
-  expect(right.getByTestId(APPLIED)).toBeTruthy();
+  // Bare stays a provider in the flat active list, which renders after the left pane.
+  await waitFor(() => {
+    expect(right.getByTestId(BARE)).toBeTruthy();
+    expect(right.getByTestId(APPLIED)).toBeTruthy();
+  });
   expect(right.queryByRole('button', { name: /discovery.expand/ })).toBeNull();
 
   fireEvent.click(
@@ -176,8 +178,10 @@ it('offers the default member, switches to Bare and deactivates while the active
     }),
   );
   fireEvent.click(switchButton(left.getByTestId(BARE)));
-  await waitFor(() => expect(right.queryByTestId(APPLIED)).toBeNull());
-  expect(left.getByText('Aggressive AI Behaviour: Bare')).toBeTruthy();
+  await waitFor(() => {
+    expect(right.queryByTestId(APPLIED)).toBeNull();
+    expect(left.getByText('Aggressive AI Behaviour: Bare')).toBeTruthy();
+  });
   const selected = store.get(EXTENSION_STATE_INTERFACE_ATOM);
   expect(
     serializeLoadOrder(selected.activeExtensions).some(

@@ -55,9 +55,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: UCP3-GUI-${{matrix.os}}.zip
+          if-no-files-found: error
           path: |
             src-tauri/target/release/UCP3-GUI.exe
             src-tauri/target/release/bundle/nsis/UCP3-GUI*-setup.exe
-            src-tauri/target/release/bundle/appimage/ucp3-gui*.AppImage
-            src-tauri/target/release/bundle/deb/ucp3-gui*.deb
-            src-tauri/target/release/bundle/appimage/ucp3-gui*.AppImage.tar.gz
+            src-tauri/target/release/bundle/appimage/UCP3-GUI*.AppImage
+            src-tauri/target/release/bundle/deb/UCP3-GUI*.deb
+            src-tauri/target/release/bundle/appimage/UCP3-GUI*.AppImage.tar.gz
